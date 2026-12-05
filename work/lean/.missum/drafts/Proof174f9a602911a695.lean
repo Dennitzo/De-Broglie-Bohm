@@ -1,0 +1,245 @@
+import Mathlib
+
+/-
+Gewichtete Symmetrie des Differenzenschemas und Normerhaltung der
+Crank-Nicolson-Zeitentwicklung
+
+Diese Datei formalisiert zwei algebraische Tatsachen, auf denen die numerische
+Wellenfeldrechnung des reduzierten Modells in work/phase10_quantisierung.py
+beruht.
+
+Erstens: Die Koeffizienten der effektiven eindimensionalen Gleichung haben die
+Form A(n) = hbar^2 beta / 2 * exp(-3n) als kinetischer Vorfaktor und
+mu(n) = exp(3n) als Gewichtsdichte. Fuer sie gilt die Produktidentitaet
+
+    mu(n) * A(n) = hbar^2 beta / 2,
+
+die nicht von n abhaengt. Da das Produkt konstant ist, ist die zugehoerige
+Dreidiagonalmatrix selbstadjungiert zum Gewicht mu, und zwar unabhaengig von
+der konkreten Form des Potentials V.
+
+Zweitens: Fuer eine reell symmetrische Matrix H erfuellt der implizite
+Crank-Nicolson-Schritt y - x = (t/2) * i * H (y + x) die Relation
+
+    sum_i normSq (y i) = sum_i normSq (x i).
+
+Zusammen liefern beide Saetze die Normerhaltung der verwendeten Zeitintegration
+auf dem reduzierten Konfigurationsraum. Die Aussagen sind rein algebraisch; sie
+behaupten nichts ueber das physikalische Modell, sondern nur ueber die
+Diskretisierung seines Operators.
+-/
+
+namespace Phase10
+
+/- Abschnitt 0: Produkt aus Massendichte und kinetischem Koeffizient -/
+
+/-- Produkt der Exponentialfaktoren. -/
+theorem exp_kehrwert (n : Real) : Real.exp (-(3 * n)) * Real.exp (3 * n) = 1 := by
+  rw [Real.exp_neg (3 * n)]
+  field_simp [Real.exp_ne_zero (3 * n)]
+
+/-- Die divisionsfreie Produktidentitaet des reduzierten Modells: fuer alle
+reellen beta, hbar und n gilt exp(3n) * (hbar^2 beta / 2 * exp(-3n))
+= hbar^2 beta / 2. -/
+theorem produkt_konstant (beta hbar : Real) (n : Real) :
+    Real.exp (3 * n) * (hbar ^ 2 * beta / 2 * Real.exp (-(3 * n))) = hbar ^ 2 * beta / 2 := by
+  rw [mul_comm (Real.exp (3 * n)) _, mul_assoc, exp_kehrwert n, mul_one]
+
+/- Abschnitt 1: Entscheidbare Nachbarschaft und Dreidiagonalmatrix -/
+
+variable {N : Nat}
+
+/-- Gitterabstand der Indizes als natuerliche Zahl. -/
+def abstand (i j : Fin N) : Nat := Nat.max i.val j.val - Nat.min i.val j.val
+
+theorem abstand_symm (i j : Fin N) : abstand i j = abstand j i := by
+  unfold abstand
+  omega
+
+/-- Zwei Gitterpunkte sind benachbart, wenn ihre Indizes sich um eins
+unterscheiden. -/
+def benachbart (i j : Fin N) : Prop := abstand i j = 1
+
+instance (i j : Fin N) : Decidable (benachbart i j) := Nat.decEq (abstand i j) 1
+
+theorem benachbart_symm (i j : Fin N) : benachbart i j <-> benachbart j i := by
+  unfold benachbart
+  rw [abstand_symm]
+
+/-- Die Dreidiagonalmatrix der Diskretisierung von A(n) d^2 + V(n) auf dem
+Gitter mit Weite h: Diagonale -2 A_i / h^2 + V_i, Nachbarzeile A_i / h^2,
+sonst Null. -/
+noncomputable def H_diskret (A V : Fin N -> Real) (h : Real) :
+    Fin N -> Fin N -> Real := fun i j =>
+  if i = j then -2 * A i / h ^ 2 + V i
+  else if benachbart i j then A i / h ^ 2
+  else 0
+
+theorem H_diag (A V : Fin N -> Real) (h : Real) (i : Fin N) :
+    H_diskret A V h i i = -2 * A i / h ^ 2 + V i := by
+  simp [H_diskret]
+
+theorem H_off_yes (A V : Fin N -> Real) (h : Real) (i j : Fin N)
+    (hij : i ≠ j) (hb : benachbart i j) : H_diskret A V h i j = A i / h ^ 2 := by
+  simp [H_diskret, hij, hb]
+
+theorem H_off_not (A V : Fin N -> Real) (h : Real) (i j : Fin N)
+    (hij : i ≠ j) (hb : ¬ benachbart i j) : H_diskret A V h i j = 0 := by
+  simp [H_diskret, hij, hb]
+
+/-- Multiplikative Balance: A_j H_ij = A_i H_ji fuer alle Indizes. Diese
+Eigenschaft haengt nur an der Bauart der Matrix, nicht an den Koeffizienten. -/
+theorem H_balance (A V : Fin N -> Real) (h : Real) :
+    ∀ i j, A j * H_diskret A V h i j = A i * H_diskret A V h j i := by
+  intro i j
+  by_cases hij : i = j
+  · subst hij
+    rw [H_diag]
+  · by_cases hb : benachbart i j
+    · rw [H_off_yes A V h i j hij hb,
+        H_off_yes A V h j i (Ne.symm hij) (benachbart_symm.mp hb)]
+      ring
+    · rw [H_off_not A V h i j hij hb, H_off_not A V h j i (Ne.symm hij)
+        (fun hh => hb (benachbart_symm.mpr hh))]
+      simp
+
+/-- Gewichtete Symmetrie: ist mu_i * A_i = c unabhaengig von i und ist jedes
+A_i von Null verschieden, so gilt mu_i H_ij = mu_j H_ji. Genau das ist die
+algebraische Form der Selbstadjungiertheit des Differenzoperators zum Gewicht
+mu, hier ohne Verteilungen und ohne Randterme. -/
+theorem gewichtete_symmetrie (A V mu : Fin N -> Real) (h c : Real)
+    (hA : ∀ i, A i ≠ 0) (hmu : ∀ i, mu i * A i = c) :
+    ∀ i j, mu i * H_diskret A V h i j = mu j * H_diskret A V h j i := by
+  have hbal := H_balance (A := A) (V := V) h
+  intro i j
+  have hi : mu i = c / A i := (eq_div_iff (hA i)).mpr (hmu i)
+  have hj : mu j = c / A j := (eq_div_iff (hA j)).mpr (hmu j)
+  rw [hi, hj]
+  have hbalij := hbal i j
+  field_simp [hA i, hA j]
+  linear_combination (norm := ring) c * hbalij
+
+/-- Instanziierung auf das reduzierte Modell: mit A_i = hbar^2 beta / 2 *
+exp(-3 n_i) und mu_i = exp(3 n_i) erfuellt das Gewicht die Voraussetzung der
+gewichteten Symmetrie, sofern beta und hbar positiv sind. -/
+theorem symmetrie_reduzierter_Operator (beta hbar : Real) (hbeta : 0 < beta)
+    (hbarpos : 0 < hbar) (n : Fin N -> Real) (V : Fin N -> Real) :
+    let A := fun i => hbar ^ 2 * beta / 2 * Real.exp (-(3 * n i))
+    let mu := fun i => Real.exp (3 * n i)
+    ∀ i j, mu i * H_diskret A V 1 i j = mu j * H_diskret A V 1 j i := by
+  intro A mu
+  refine gewichtete_symmetrie A V mu 1 (hbar ^ 2 * beta / 2) ?_ ?_
+  · intro i
+    positivity
+  · intro i
+    exact produkt_konstant beta hbar (n i)
+
+/- Abschnitt 2: Normerhaltung des Crank-Nicolson-Schritts -/
+
+/-- Punktuell: die Differenz der Betragsquadrate ist der Realteil von
+(y - x) * conj (y + x). -/
+theorem normSq_diff_re (x y : Complex) :
+    Complex.normSq y - Complex.normSq x = ((y - x) * star (y + x)).re := by
+  obtain ⟨a, b⟩ := x
+  obtain ⟨c, d⟩ := y
+  simp
+  ring
+
+/-- Der Realteil vertauscht mit endlichen Summen. -/
+theorem re_map_sum (f : Fin N -> Complex) :
+    (Finset.sum Finset.univ f).re = Finset.sum Finset.univ (fun i => (f i).re) := by
+  simpa using (Complex.reAddHom.map_sum f)
+
+/-- Der Doppelsummand H_ij u_j conj(u_i) ist reell, wenn H symmetrisch ist. -/
+theorem mischung_reell (H : Fin N -> Fin N -> Real) (hH : ∀ i j, H i j = H j i)
+    (u : Fin N -> Complex) :
+    (Finset.sum Finset.univ (fun i => Finset.sum Finset.univ
+        (fun j => (H i j : Complex) * u j * star (u i)))).im = 0 := by
+  set T : Complex := Finset.sum Finset.univ (fun i => Finset.sum Finset.univ
+      (fun j => (H i j : Complex) * u j * star (u i))) with hTdef
+  have hst : star T = Finset.sum Finset.univ (fun i => Finset.sum Finset.univ
+      (fun j => (H i j : Complex) * star (u j) * u i)) := by
+    rw [hTdef]
+    have h1 : star (Finset.sum Finset.univ (fun i => Finset.sum Finset.univ
+        (fun j => (H i j : Complex) * u j * star (u i))))
+        = Finset.sum Finset.univ (fun i => star (Finset.sum Finset.univ
+          (fun j => (H i j : Complex) * u j * star (u i)))) := by
+      simpa using (starRingEnd Complex).map_sum (fun i => Finset.sum Finset.univ
+        (fun j => (H i j : Complex) * u j * star (u i)))
+    rw [h1]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    have h2 : star (Finset.sum Finset.univ (fun j => (H i j : Complex) * u j * star (u i)))
+        = Finset.sum Finset.univ (fun j => star ((H i j : Complex) * u j * star (u i))) := by
+      simpa using (starRingEnd Complex).map_sum
+        (fun j => (H i j : Complex) * u j * star (u i))
+    rw [h2]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    simp
+  have hswap : (Finset.sum Finset.univ (fun i => Finset.sum Finset.univ
+      (fun j => (H i j : Complex) * star (u j) * u i))) = T := by
+    rw [← hTdef, Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
+    rw [hH b a]
+    ring
+  have hT : T = star T := by rw [← hst, hswap]
+  have hz := congrArg Complex.im hT
+  rw [Complex.star_def, Complex.conj_im] at hz
+  linarith
+
+/-- Der Realteil des Produkts einer reellen Zahl mit i und einer reellen
+komplexen Zahl ist Null. -/
+theorem re_imaginaer_null (c : Real) (e : Complex) (he : e.im = 0) :
+    (((c : Complex) * Complex.I) * e).re = 0 := by
+  have h1 : (((c : Complex) * Complex.I) * e).re = -((c : Real) * e.im) := by
+    show (((c : Complex) * Complex.I) * e).re = -((c : Real) * e.im)
+    simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
+      Complex.ofReal_re, Complex.ofReal_im]
+    ring
+  rw [h1, he]
+  ring
+
+/-- Hauptsatz: ist H reell symmetrisch und erfuellen x und y die
+Crank-Nicolson-Beziehung y - x = (t/2) * i * H (y + x), so sind die Summen der
+Betragsquadrate von x und y gleich. -/
+theorem cn_norm_erhaltend (H : Fin N -> Fin N -> Real) (hH : ∀ i j, H i j = H j i)
+    (t : Real) (x y : Fin N -> Complex)
+    (sys : ∀ i, y i - x i = ((t / 2 : Complex) * Complex.I) * Finset.sum Finset.univ
+        (fun j => (H i j : Complex) * (y j + x j))) :
+    Finset.sum Finset.univ (fun i => Complex.normSq (y i))
+      = Finset.sum Finset.univ (fun i => Complex.normSq (x i)) := by
+  let u : Fin N -> Complex := fun i => y i + x i
+  have hu (i : Fin N) : u i = y i + x i := rfl
+  set T2 : Complex := Finset.sum Finset.univ (fun i => Finset.sum Finset.univ
+      (fun j => (H i j : Complex) * u j * star (u i))) with hT2def
+  have hre : (Finset.sum Finset.univ (fun i => (y i - x i) * star (u i))).re
+      = Finset.sum Finset.univ (fun i => Complex.normSq (y i) - Complex.normSq (x i)) := by
+    rw [re_map_sum]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [hu i]
+    exact (normSq_diff_re (x i) (y i)).symm
+  have hsum : Finset.sum Finset.univ (fun i => (y i - x i) * star (u i))
+      = ((t / 2 : Complex) * Complex.I) * T2 := by
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    have hfu : (fun j => (H i j : Complex) * (y j + x j))
+        = (fun j => (H i j : Complex) * u j) := by
+      funext j
+      rw [hu j]
+    rw [sys i, hfu, mul_assoc, Finset.sum_mul]
+    rw [← hT2def]
+    refine (Finset.sum_congr rfl (fun a _ => ?_)).symm
+    refine Finset.sum_congr rfl (fun b _ => ?_)
+    rfl
+  have hzero : (((t / 2 : Complex) * Complex.I) * T2).re = 0 :=
+    re_imaginaer_null (t / 2) T2 (mischung_reell H hH u)
+  have hdiff : Finset.sum Finset.univ (fun i => Complex.normSq (y i) - Complex.normSq (x i)) = 0 := by
+    have h1 : (Finset.sum Finset.univ (fun i => (y i - x i) * star (u i))).re = 0 := by
+      rw [hsum, hzero]
+    rw [← hre]
+    exact h1
+  have hfin : Finset.sum Finset.univ (fun i => Complex.normSq (y i))
+      - Finset.sum Finset.univ (fun i => Complex.normSq (x i)) = 0 := by
+    rw [← Finset.sum_sub_distrib]
+    exact hdiff
+  linarith
+
+end Phase10
