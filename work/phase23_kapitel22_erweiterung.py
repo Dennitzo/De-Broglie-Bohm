@@ -198,7 +198,7 @@ dQy = [sp.Symbol("dQy0"), sp.Symbol("dQy1")]
 
 
 def dW(Gm, dQ):
-    """Totale q-Ableitung der HJ-Identitaet: d_A(C+Q) = -d_A Q - G^{BC} dS_C S_AB."""
+    """Partielle Ableitung (d_A C)_p der klassischen Constraint auf dem Graphen: -d_A Q - G^{BC} dS_C S_AB (aus der HJ-Identitaet C + Q = 0); mit dQ = 0 die von C + Q."""
     out = []
     for A in range(2):
         term = -dQ[A]
@@ -226,11 +226,17 @@ def erwartet():
     return val
 
 
-# D1: Klammer unter den beiden HJ-Identitaeten
+# D1: Klammer der KLASSISCHEN Constraints unter den beiden HJ-Identitaeten
 kl = klammer(dW(Gxm, dQx), dW(Gym, dQy))
-check("D1", "Satz 8a: unter beiden HJ-Identitaeten gilt "
-            "{C_x+Q_x,C_y+Q_y}|_{p=dS} = -Gy^{AB} dS_B dQ_xA + Gx^{AB} dS_B dQ_yA",
+check("D1", "Satz 8a (berichtigt): unter beiden HJ-Identitaeten ist die Klammer der klassischen Constraints "
+            "{C_x,C_y}|_{p=dS} = -Gy^{AB} dS_B dQ_xA + Gx^{AB} dS_B dQ_yA",
       zero(kl - erwartet()))
+
+# D1b: die volle quantenkorrigierte Klammer {C_x+Q_x, C_y+Q_y} ist auf dem Graphen null:
+# d_A(C_x+Q_x) = -G_x^{BC} dS_C S_AB, die Potentialgradienten fallen heraus
+kl_voll = klammer(dW(Gxm, [0, 0]), dW(Gym, [0, 0]))
+check("D1b", "volle Klammer {C_x+Q_x,C_y+Q_y}|_{p=dS} ist identisch null (Symmetrie von S_AB)",
+      zero(kl_voll), detail=str(sp.simplify(sp.expand(kl_voll))))
 
 # D2: Der Paarterm der Klammer verschwindet: die beiden Anordnungen
 # Gy^{AB}Gx^{CD} dS_B dS_C S_{AB} und Gx^{AB}Gy^{CD} dS_B dS_C S_{AB} sind
@@ -247,64 +253,27 @@ check("D2", "Paarterm der Klammer verschwindet: Gy^{AB}Gx^{CD} dS_B dS_C S_{AB} 
             "und Gx^{AB}Gy^{CD} dS_B dS_C S_{AB} stimmen ueberein",
       zero(paar - paar2), detail=str(sp.simplify(sp.expand(paar - paar2))))
 
-# D3: Gegenbeispiel zur "genau dann"-Richtung (i): gleiche Metrik,
-# verschiedene Potentiale: Klammer != 0, fuehrende Geschwindigkeit gleich
+# D3: gleiche Metrik und beide HJ-Identitaeten erzwingen gleiche Gesamtpotentiale
+# (das fruehere Gegenbeispiel "gleiche Metrik, verschiedene Quantenpotentiale" war widerspruechlich)
 ident = {gx[0]: 1, gx[1]: 0, gx[2]: 1, gy[0]: 1, gy[1]: 0, gy[2]: 1}
-kl_d3 = klammer([-dQx[0], -dQx[1]], [-dQy[0], -dQy[1]], Gxm, Gym).subs(ident)
-vx = (Gxm * sp.Matrix(gS))
-vy = (Gym * sp.Matrix(gS))
-check("D3", "Gegenbeispiel: gleiche Metrik, verschiedene Quantenpotentiale: "
-            "Klammer != 0, aber fuehrende Geschwindigkeit identisch",
-      nonzero(kl_d3) and zero(vx.subs(ident) - vy.subs(ident)),
-      detail=str(sp.simplify(sp.expand(kl_d3))))
+dWx_id = [e.subs(ident) for e in dW(Gxm, [0, 0])]
+dWy_id = [e.subs(ident) for e in dW(Gym, [0, 0])]
+check("D3", "gleiche Metrik: aus beiden HJ-Identitaeten folgt d_A U_x = d_A U_y (kein Gegenbeispiel mit verschiedenen Potentialen)",
+      zero(dWx_id[0] - dWy_id[0]) and zero(dWx_id[1] - dWy_id[1]))
 
 # D4: Die Fuehrung haengt von G ab, nicht von U
+vx = (Gxm * sp.Matrix(gS))
+vy = (Gym * sp.Matrix(gS))
 check("D4", "Fuehrung v^A = N G^{AB} dS_B ist unabhaengig vom Potential U_x",
       zero(vx.subs(ident)[0] - vy.subs(ident)[0]))
 
-# D5: Parallelitaetskriterium fuer Blaetterungsunabhaengigkeit
-par = vx[0] * vy[1] - vx[1] * vy[0]
-check("D5", "Blaetterungsunabhaengigkeit der unparametrisierten Bahn verlangt "
-            "Parallelitaet der Vektoren G_x^{AB}dS_B und G_y^{AB}dS_B",
-      zero(par.subs({**ident, gy[0]: 2, gy[1]: 0, gy[2]: 2}))
-      and nonzero(par))
-
-# D6: Zwei Lapses bei gleicher Metrik: gleiche Integralkurven
+# D6: Zwei Lapses bei gleicher Metrik: proportionale Fuehrungsfelder
 Nx, Ny = sp.symbols("Nx Ny")
 vx6 = Nx * (Gxm * sp.Matrix(gS)).subs(ident)
 vy6 = Ny * (Gxm * sp.Matrix(gS)).subs(ident)
-check("D6", "Zwei Blaetterungen mit gleicher Metrik: vx = (Nx/Ny) vy, also "
-            "dieselbe Integralkurve mit anderer Parametrisierung",
+check("D6", "zwei konstante Lapses bei gleicher Metrik: vx = (Nx/Ny) vy (Umparametrisierung, kein Blaetterungstest)",
       zero(vx6 - (Nx / Ny) * vy6) and nonzero(vx6 - vy6),
       detail=str(sp.simplify(sp.expand(vx6 - (Nx / Ny) * vy6))))
-
-# D7: Zweipunktmodell G = diag(-1,1), Nx != Ny
-zw = sp.Matrix([[-1, 0], [0, 1]])
-wz = zw * sp.Matrix(gS)
-vz_x = Nx * wz
-vz_y = Ny * wz
-check("D7", "Zweipunktmodell G=diag(-1,1), Nx != Ny: vx = (Nx/Ny) vy, also "
-            "dieselbe Integralkurve mit anderer Parametrisierung",
-      zero(vz_x - (Nx / Ny) * vz_y) and nonzero(vz_x - vz_y),
-      detail=str(sp.simplify(sp.expand(vz_x - (Nx / Ny) * vz_y))))
-
-# D8: Gegenbeispiel zur "genau dann"-Richtung (ii): Klammer null, Bahnen verschieden
-Gx8 = sp.Matrix([[-1, 0], [0, 1]])
-d8 = sp.Symbol("delta", nonzero=True)
-Gy8 = sp.Matrix([[-1, 0], [0, 1 + d8]])
-dQ8 = sp.Symbol("dQ", nonzero=True)
-gS8 = [sp.Symbol("gS8a"), sp.Symbol("gS8b")]
-dQ8v = [dQ8, sp.Integer(0)]
-kl8 = 0
-for i in range(2):
-    for j in range(2):
-        kl8 = kl8 + Gx8[i, j] * gS8[j] * dQ8v[i] - Gy8[i, j] * gS8[j] * dQ8v[i]
-v8x = Nsym * (Gx8 * sp.Matrix(gS8))
-v8y = Nsym * (Gy8 * sp.Matrix(gS8))
-check("D8", "Gegenbeispiel: dQ_x=dQ_y=(dQ,0), Gx=diag(-1,1), Gy=diag(-1,1+delta) "
-            "ergeben verschwindende Klammer, aber verschiedene "
-            "Fuehrungsgeschwindigkeit",
-      zero(kl8) and nonzero(v8x[1] - v8y[1]))
 
 # D9: Bianchi-Sektor G(tau) = e^{3 alpha(tau)} eta
 alpha = sp.Function("alpha")(tau)
@@ -317,6 +286,9 @@ check("D9", "Bianchi-Sektor: v = N e^{-3 alpha(tau)} eta dS, also fuer jedes tau
       and nonzero(Nsym * (sp.exp(-3 * alpha) - 1) * (eta * sp.Matrix(gS))[1]),
       detail=str(sp.simplify(sp.expand(v9 - Nsym * sp.exp(-3 * alpha)
                                        * (eta * sp.Matrix(gS))))) )
+
+# Hinweis: Das Kriterium fuer die Wegunabhaengigkeit der Mehrzeitenfuehrung ist der Kommutator
+# der Fuehrungsfelder (work/phase29_satz8_integrabilitaet.py), nicht die Parallelitaet.
 
 # ----------------------------------------------------------------------
 n_pass = sum(1 for c in CHECKS if c["pass"])

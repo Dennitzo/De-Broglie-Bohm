@@ -2558,7 +2558,7 @@ $$\longrightarrow\text{kontrollierte Zustandsfortsetzung (Kap. 12\text{--}13)}\l
 
 **Offene vollständige Funktionaltheorie.** Die vollständige Funktionaltheorie (eindeutige Quantisierung, Funktionalmaß-Limes, volle lokale Quanten-Constraintalgebra, kovariante Einzelkonfigurationsquelle des Vollmodells, universelle Kausalität, Born-Regel ohne Gleichgewichtsannahme) bleibt offen; die endlichen und lokalen Ergebnisse dieses Baus ersetzen sie nicht und werden nicht als deren Abschluss ausgegeben.
 
-**Feldtheoretische Instanz und offene Blätterungsfrage.** An das endliche System schließt die Instanz im polarisierten $T^2$-symmetrischen Gowdy-$T^3$-Midisuperspace mit Skalarfeld an: gewählte Flächenzeit-Blätterung $e^{b+c}=t$, aus der Eicherhaltung folgende Lapse, Modenabschneidung $|k|\le K$ mit erhaltener $SO(2)$-Struktur, Operatorordnung im Modesektor, Gaußzustand mit gequetschter Breite, Bohmsche Führung $\dot q^A=NG^{AB}P_B$ und die Rückwirkung durch Quadratur für $a(t,\theta)$. Die Statustabelle in §22.9 weist für jede Zeile des endlichen Kernsystems den Herleitungsstatus aus. Vier Punkte bleiben offen: die volle $3{+}1$-Funktionaltheorie ohne Symmetrie; das Funktionalmaß; die Blätterungsunabhängigkeit im Allgemeinen — sie ist hier nur als Parallelitätskriterium der Führungsvektoren gesichert, und die Äquivalenz zur Klammerbedingung ist widerlegt; und die globale Existenz der Bahnen bei indefiniter Konfigurationsmetrik.
+**Feldtheoretische Instanz und offene Blätterungsfrage.** An das endliche System schließt die Instanz im polarisierten Gowdy-$T^3$-Modell mit masselosem Skalarfeld an (Abschnitte nach §19.25): Flächenzeit $R=t$ mit konformer Eichung, zulässig nur für $V=0$; Modenabschneidung $1\le k\le K$ mit exakt erhaltener Translationssymmetrie; Laplace-Beltrami-Ordnung im Modensektor; das Vakuum aus $w=H_0^{(1)}(kt)$; Bohmsche Führung mit den Bahnen $x_k(t)=x_k(t_0)\,\rho_k(t)/\rho_k(t_0)$ und der Quantenkraft aus der Ermakov-Gleichung. Die Rückwirkung auf die Geometriefunktion $\nu$ ist hergeleitet, aber in der Flächenzeit nicht integrabel: Der Defekt $\mathcal D=\partial_t\nu_{,\theta}-\partial_\theta\nu_{,t}$ ist für den Bohmschen Vakuumzustand von null verschieden, für typische Konfigurationen linear in $\hbar$ und UV-empfindlich, und nach Satz 8 (§22.13) ist die Mehrzeitenführung dort nicht wegunabhängig. Konsistent wird das System nur mit einer gewählten Zuordnung: ausgezeichnete Flächenzeit mit Rest im Impulsconstraint oder nichtlokale Energiedichte. Die Statustabelle in §22.9 weist für jede Zeile den Herleitungsstatus aus. Offen bleiben die volle $3{+}1$-Funktionaltheorie ohne Symmetrie, ein Potential $V\neq0$ (es verlangt im konformen Sektor eine dynamische Lapse; die konforme Flächenzeit $\lambda\equiv1$ erzwingt $V=0$), das Funktionalmaß, die Renormierung der Quantenpotentialdichte jenseits der Modenabschneidung, die physikalische Auswahl zwischen den beiden Zuordnungen und die globale Existenz der Bahnen bei indefiniter Konfigurationsmetrik.
 
 **Stand.** Das endliche homogene Modell ist konsistent hergeleitet und belegt, aber die vollständige Funktionaltheorie und die globalen Reichweiten sind offen. Die koordinatenfreie Zusammenfassung des gesamten endlichen Systems — mit Eichpotential, Krümmungskopplung, kovarianter Bewegungsgleichung, Lapse-Reskalierung und linearen Constraints — steht in §22; dort ist auch gezeigt, dass die Laplace-Beltrami-Ordnung für $n=1$ lapse-invariant ist, für $n\ge2$ dagegen nicht (*formaler Teilbeleg:* `work/lean/Funktional/Synthese/GeneralizedBohmCore.lean`, Koeffizientenidentitäten `xi_coeff_laplace`, `xi_coeff_gradient`, `xi_minisuperspace`; die Transformationsformeln von Laplace-Operator und Krümmung sind nicht formal geprüft).
 
@@ -4614,128 +4614,243 @@ unabhängig von den Impulsen $P,p$ (§19.6, §19.24, dort mit $\partial_s r|_*=2
 
 **Weichenstellung.** Der konforme Strang endet hier. Die Verallgemeinerung verlangt einen konsistenten Träger, der räumliche Diffeomorphismen erhält, die Impulsconstraints erstklassig schließt und die Killing-Struktur für die Regularisierung bewahrt. Das ist das polarisierte $T^2$-symmetrische Gowdy-$T^3$-Midisuperspace mit Skalarfeld, das in den folgenden Abschnitten hergeleitet wird.
 
-## Polarisiertes Gowdy-$T^3$-Midisuperspace mit Skalarfeld als konsistenter Träger
+## Polarisiertes Gowdy-$T^3$-Modell mit masselosem Skalarfeld als konsistenter Träger
 
-**Fragestellung und Anschluss.** §§19.15–19.25 haben gezeigt, dass der konform flache Ansatz $h_{ij}=e^{2\alpha}\delta_{ij}$ keine inhomogene Bohmsche Feldtheorie trägt: räumliche Diffeomorphismen verlassen die Ansatzklasse, $\partial_s r$ ist impulsunabhängig und der Dirac-Algorithmus erzwingt $\phi'\equiv0$. Dieser Abschnitt stellt den konsistenten Träger bereit, der diese drei Hindernisse behebt: das polarisierte $T^2$-symmetrische Gowdy-$T^3$-Midisuperspace mit Skalarfeld [Gowdy1971][Gowdy1974][CorichiCortezMena2006][MartinBenitoMena2008]. Er enthält den spurfreien Freiheitsgrad, erhält die Form unter $\theta$-Diffeomorphismen und schließt die Algebra erstklassig.
+**Fragestellung und Anschluss.** §§19.15–19.25 haben gezeigt, dass der konform flache Ansatz $h_{ij}=e^{2\alpha}\delta_{ij}$ keine inhomogene Bohmsche Feldtheorie trägt: räumliche Diffeomorphismen verlassen die Ansatzklasse, $\partial_s r$ ist impulsunabhängig, und der Dirac-Algorithmus erzwingt $\phi'\equiv0$. Dieser Abschnitt stellt einen Träger bereit, der diese Hindernisse nicht hat: das polarisierte $T^3$-Gowdy-Modell, also Raumzeiten auf $T^3\times\mathbb R$ mit zwei kommutierenden räumlichen Killing-Feldern $\partial_x,\partial_y$, gekoppelt an ein masseloses Skalarfeld. Es enthält einen spurfreien Freiheitsgrad, die Polarisationsamplitude $P$, seine Form ist unter Translationen in $\theta$ stabil, und nach der Eichung bleibt eine einzige globale Bedingung. Die Quantisierung des Vakuummodells in derselben Flächenzeit ist bei [CorichiCortezMenaMarugan2006a; CorichiCortezMenaMarugan2006b] ausgearbeitet; die Bohmsche Fassung und die Rückwirkung auf die Geometrie sind Gegenstand dieses und der drei folgenden Abschnitte.
 
-**Ansatz und Konventionen.** Auf $T^3\times\mathbb R$ mit Koordinaten $(\theta,x,y)\in S^1\times S^1\times S^1$, $t\in\mathbb R$, Signatur $(-,+,+,+)$, $\kappa=8\pi G_N$,
+**Ansatz.** Mit Koordinaten $(t,\theta,x,y)$, $\theta,x,y\in S^1$, Signatur $(-,+,+,+)$ und $\kappa=8\pi G_N$ wird
 $$
-ds^2=-N^2dt^2+e^{2a}(d\theta+N^\theta dt)^2+e^{2b}dx^2+e^{2c}dy^2,\qquad a,b,c,\Phi\text{ Funktionen von }(t,\theta).
+g=e^{2\nu}\bigl(-dt^2+d\theta^2\bigr)+R\bigl(e^{P}dx^2+e^{-P}dy^2\bigr),\qquad \nu,P,R,\Phi\ \text{Funktionen von }(t,\theta),
 $$
-Räumliche Diffeomorphismen $\theta\mapsto f(\theta)$ erhalten die Form via $a\mapsto a\circ f+\ln f'$, $b\mapsto b\circ f$, $c\mapsto c\circ f$, $\Phi\mapsto\Phi\circ f$; nur $a$ trägt die Dichtekorrektur. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyAlgebra.lean` (`dichtekorrektur`: $e^{2(a\circ f+\ln f')}=e^{2a\circ f}f'^2$; `skalar_kommutator`, `affin_kommutator`: die von $\mathcal H_\theta$ erzeugten Transformationen $\delta_\xi b=\xi b'$ und $\delta_\xi a=\xi a'+\xi'$ schließen mit $\zeta=\eta\xi'-\xi\eta'$, einschließlich des inhomogenen Terms $\zeta'$; die Vorzeichenkonvention der Poisson-Klammer ist nicht formal geprüft). Die Reduktion auf die kompakte abelsche Symmetrie $T^2=\langle\partial_x,\partial_y\rangle$ ist nach dem Prinzip der symmetrischen Kritikalität konsistent [Gowdy1974].
+angesetzt, mit minimal gekoppeltem Skalarfeld $\Phi$ und $T_{\mu\nu}=\partial_\mu\Phi\,\partial_\nu\Phi-g_{\mu\nu}\bigl(\tfrac12(\nabla\Phi)^2+V(\Phi)\bigr)$. Die Lapse ist $N=e^{\nu}$, der Shift verschwindet, und $R$ ist die Fläche der Bahnen der Killing-Gruppe.
 
-**Reduzierte Wirkung und ADM-Impulse.** Mit $S_{\rm conf}$ aus §19.6 und Materie $S_\Phi=\int d^4x\sqrt{-g}[-\tfrac12(\nabla\Phi)^2-V(\Phi)]$, $V(\Phi)=\tfrac12m^2\Phi^2+\lambda\Phi^4/24$, folgt nach $S^1$-Integration
+**Konforme Flächenzeit verlangt $V=0$.** Aus dem Ricci-Tensor der Metrik folgt exakt
 $$
-S=\int dt\int_{S^1}d\theta\,\bigl[P_a\dot a+P_b\dot b+P_c\dot c+p_\Phi\dot\Phi-N\mathcal H-N^\theta\mathcal H_\theta\bigr],
+R^x{}_x+R^y{}_y=\frac{e^{-2\nu}}{R}\bigl(R_{,tt}-R_{,\theta\theta}\bigr),\qquad \kappa\bigl(T^x{}_x+T^y{}_y-T\bigr)=2\kappa V(\Phi).
 $$
-mit kanonischen Impulsen $P_a,P_b,P_c,p_\Phi$ konjugiert zu $a,b,c,\Phi$ und
-$$
-\mathcal H(\theta)=\frac{\kappa}{2}e^{-a}\!\left[-\frac{P_a^2}{4}+\frac{P_b^2}{4}+\frac{P_c^2}{4}+p_\Phi^2\right]+\frac{e^{a}}{2\kappa}\!\left[(b')^2+(c')^2+(\Phi')^2\right]+e^{a}V(\Phi)+\frac{e^{a}}{2\kappa}(a')^2,
-$$
-$$
-\mathcal H_\theta(\theta)=-P_a'+P_aa'+P_bb'+P_cc'+p_\Phi\Phi'\approx0,
-$$
-vgl. [CorichiCortezMena2006] Gl. (2.1), (2.7), (3.2) und [MartinBenitoMena2008] Gl. (2.7). Für $\theta$-unabhängige Felder ($a'=b'=c'=\Phi'=0$) reduziert sich $\mathcal H$ auf Bianchi I mit Skalarfeld; für $a=b=c=\alpha$ und $P_a+P_b+P_c=P$, $p_\Phi=p$ reproduziert er das Modell aus §7 in der gedruckten Form dagegen nicht (Rückanschluss unten).
+Die konforme Flächenzeit, also $R=t$ mit $g_{tt}=-g_{\theta\theta}$, ist daher genau dann mit den Einstein-Gleichungen verträglich, wenn $V\equiv0$; dasselbe gilt für eine kosmologische Konstante. Der Träger ist deshalb das *masselose* Skalarfeld. Ein Potential verlangt keine andere Blätterung als $R=t$, sondern ein dynamisches Lapse-Verhältnis $\lambda(t,\theta)$ (Abschnitt „Flächenblätterung mit dynamischer Lapse und Bianchi-Schließung im Gowdy-Träger“).
 
-**Constraint-Algebra erster Klasse.** Mit Verschmierungen $D[\xi]=\int d\theta\,\xi(\theta)\mathcal H_\theta(\theta)$, $H[N]=\int d\theta\,N(\theta)\mathcal H(\theta)$ gilt symbolisch
+**Feldgleichungen.** Mit $R=t$ und $V=0$ liefern $E^x{}_x-E^y{}_y$ und $\Box\Phi=0$ die Wellengleichungen
 $$
-\{D[\xi],D[\eta]\}=D[\xi\eta'-\eta\xi'],\quad
-\{D[\xi],H[N]\}=H[\xi N'-\xi'N],
+P_{,tt}+\tfrac1tP_{,t}-P_{,\theta\theta}=0,\qquad \Phi_{,tt}+\tfrac1t\Phi_{,t}-\Phi_{,\theta\theta}=0,
 $$
+und $E_{tt}$, $E_{t\theta}$ die beiden Gleichungen erster Ordnung
 $$
-\{H[N],H[M]\}=D\!\left[e^{-2a}(NM'-N'M)\right],
+\nu_{,t}=-\frac1{4t}+\frac t4\bigl(P_{,t}^2+P_{,\theta}^2\bigr)+\frac{\kappa t}{2}\bigl(\Phi_{,t}^2+\Phi_{,\theta}^2\bigr),\qquad
+\nu_{,\theta}=\frac t2P_{,t}P_{,\theta}+\kappa t\,\Phi_{,t}\Phi_{,\theta}.
 $$
-mit Strukturfunktion $q^{\theta\theta}=e^{-2a}$ [Gowdy1974] Gl. (3.7), [CorichiCortezMena2006] Gl. (2.5). Die Algebra ist erstklassig und schließt; die Strukturfunktion ist feldabhängig. *Formaler Beleg und Befund:* `work/lean/Funktional/Gowdy/GowdyAlgebra.lean` (`klammer_kern`, `sektor_klammer`: ein Sektor mit Kinetik $\tfrac A2e^{\sigma a}P^2$ und Gradient $\tfrac B2e^{\upsilon a}(q')^2$ trägt zu $\{H[N],H[M]\}$ den Integranden $AB\,e^{(\sigma+\upsilon)a}(NM'-N'M)Pq'$ bei; `gedruckte_klammerfaktoren`, `keine_strukturfunktion`: mit den Koeffizienten der gedruckten Dichte ($\sigma=-1$, $\upsilon=+1$) entstehen die $a$-unabhängigen Faktoren $-\tfrac14,\tfrac14,\tfrac14,1$, also $(NM'-N'M)(-\tfrac14P_aa'+\tfrac14P_bb'+\tfrac14P_cc'+p_\Phi\Phi')$, und das ist für keine Funktion $f(a)$ gleich $f(a)\mathcal H_\theta$; `klammer_strukturfunktion`: mit Kinetik $\tfrac\kappa2e^{-a}P^2$ und Gradient $e^{-a}(q')^2/(2\kappa)$ in den Sektoren $b,c,\Phi$ entsteht genau $e^{-2a}(NM'-N'M)(P_bb'+P_cc'+p_\Phi\Phi')$). Die gedruckte Dichte $\mathcal H$ trägt die Strukturfunktion $e^{-2a}$ daher nicht; zu korrigieren sind die Gradientengewichte ($e^{-a}$ statt $e^{a}$) und die Kinetiknormierung der Sektoren $b,c$. Nicht formal geprüft sind die Funktionalableitungen über $S^1$, das Wegheben der ultralokalen Anteile und der Gravitationssektor ($-P_a'+P_aa'$, wofür $\mathcal H$ einen Krümmungsterm mit $a''$ enthalten muss). Die Zweitklassigkeit $K_{\mathcal C}=-1/18$ und die Shift-Multiplikatoren aus §§19.15–19.21 sind damit als Galerkin-Artefakte ausgewiesen: im Elternsystem sind die Constraints erstklassig.
+Sie sind integrabel, denn
+$$
+\partial_t\nu_{,\theta}-\partial_\theta\nu_{,t}=\tfrac t2P_{,\theta}\bigl(P_{,tt}+\tfrac1tP_{,t}-P_{,\theta\theta}\bigr)+\kappa t\,\Phi_{,\theta}\bigl(\Phi_{,tt}+\tfrac1t\Phi_{,t}-\Phi_{,\theta\theta}\bigr)
+$$
+verschwindet auf Lösungen der Wellengleichungen, und die verbleibende Gleichung zweiter Ordnung $E^x{}_x+E^y{}_y=0$ für $\nu$ folgt aus den übrigen. $\nu$ entsteht damit durch die wegunabhängige Quadratur $\nu(t,\theta)=\nu(t_0,\theta_0)+\int(\nu_{,t}\,dt+\nu_{,\theta}\,d\theta)$, sobald $P$ und $\Phi$ bekannt sind. Für homogene Felder $P=a\ln t$, $\Phi=b\ln t$ folgt $\nu=(a^2/4+\kappa b^2/2-\tfrac14)\ln t$, die Kasner-Familie (Bianchi I). Für $a=0$ und $\kappa b^2=3/2$ ist $e^{2\nu}=t=R$ und $g=t\,(-dt^2+d\theta^2+dx^2+dy^2)$: das isotrope Modell mit masselosem Skalarfeld, also der potentialfreie Fall des Modells aus §7.
 
-**Rückanschluss Bianchi I und §7.** Homogenisierung $a(t,\theta)=a_0(t)$, $b=b_0(t)$, $c=c_0(t)$, $\Phi=\Phi_0(t)$ liefert Bianchi I mit Skalarfeld; die DeWitt-Metrik reduziert sich auf $M_{AB}$ aus §7. Setzt man $a=b=c=\alpha$, $P_a+P_b+P_c=P$, so gilt $\mathcal H_\theta|_{a=b=c}=-P_a'+P\alpha'+p\phi'$; das ist genau dann die Form $-\tfrac13P'+P\alpha'+p\phi'$ aus §19.6, wenn $P_a'=P'/3$, etwa bei isotroper Aufteilung $P_a=P_b=P_c=P/3$. $\mathcal H|_{a=b=c}$ ist dagegen keine Funktion von $P$ allein, und bei isotroper Aufteilung ist sein kinetischer Teil $\tfrac\kappa2e^{-\alpha}(P^2/36+p^2)$, positiv in $P$ und mit dem Gewicht $e^{-\alpha}$, während §7 den Teil $\tfrac\beta2e^{-3\alpha}(-p_\alpha^2+p_\phi^2)$ hat; ein Rückanschluss $\mathcal H|_{a=b=c}=\mathcal H_{\rm §7}$ besteht in der gedruckten Form nicht. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyAlgebra.lean` (`bianchi_reduktion`: homogene Felder löschen alle Gradiententerme, $\mathcal H$ wird Bianchi I mit Skalarfeld und $\mathcal H_\theta\equiv0$; `impuls_isotrop`, `impuls_isotrop_iff`; `ham_nicht_durch_P_bestimmt`; `rueckanschluss_vorzeichen`). Das Prüfskript `work/phase21_gowdy_reduktion.py` setzt diese Vergleiche als feste Wahrheitswerte und rechnet sie nicht nach.
+**Reduzierte Wirkung und kanonische Form.** Bis auf totale Ableitungen ist $\sqrt{-g}\,{}^{(4)}\!R=\tfrac t2\bigl(P_{,t}^2-P_{,\theta}^2\bigr)$. Mit $q_P=P/\sqrt{2\kappa}$ und $q_\Phi=\Phi$ ist die reduzierte Lagrangedichte je Einheitsfläche der Killing-Bahnen
+$$
+\mathcal L=\sum_{f\in\{P,\Phi\}}\frac t2\bigl(\dot q_f^2-q_f'^2\bigr),\qquad \pi_f=t\,\dot q_f,\qquad
+\mathcal H_f=\frac{\pi_f^2}{2t}+\frac t2\,q_f'^2 :
+$$
+zwei gleich gebaute freie Felder auf einem zeitabhängigen Hintergrund. Die Hamiltondichte hat dieselbe Form wie im Vakuummodell bei [CorichiCortezMenaMarugan2006b], Gl. (2.5), dort mit anders normiertem Feld. In diesen Variablen lauten die Gleichungen für $\nu$
+$$
+\nu_{,t}=-\frac1{4t}+\kappa\sum_f\mathcal H_f,\qquad \nu_{,\theta}=\kappa\sum_f\pi_f\,q_f' .
+$$
+Die Energiedichte der Felder bestimmt die zeitliche, ihre Impulsdichte die räumliche Ableitung der Geometriefunktion $\nu$; die Integrabilität ist die lokale Bilanz $\partial_t(\pi q')=\partial_\theta\mathcal H$.
 
-**DeWitt-Metrik und Killing-Struktur.** Die kinetische Form ist
+**Globale Bedingung.** $\nu$ ist genau dann periodisch in $\theta$, wenn $\int_0^{2\pi}\sum_f\pi_f\,q_f'\,d\theta=0$. Das ist der Null-Fourier-Anteil des Impulsconstraints, der nach der Eichung als einzige Bedingung übrig bleibt; vgl. die globale Bedingung bei [CorichiCortezMenaMarugan2006b], Gl. (2.4). In orthonormalen Moden $q=\sum_{k\ge1}(x_k\cos k\theta+y_k\sin k\theta)/\sqrt\pi$ (dazu die Nullmode) lautet sie
 $$
-G_{AB}\dot q^A\dot q^B=e^{a}\!\left[-\dot a^2+\dot b^2+\dot c^2+\kappa\dot\Phi^2\right],\qquad q^A=(a,b,c,\Phi),
+\sum_f\sum_{k\ge1}k\,\bigl(p_{x,k}\,y_k-p_{y,k}\,x_k\bigr)=0,
 $$
-mit inverser $G^{AB}$ und DeWitt-Metrik auf dem Feldkonfigurationsraum $\mathcal Q=\{q(\theta)\}$. $\theta$-Diffeomorphismen wirken als Isometrien: $\mathcal L_\xi G_{AB}=0$ und $\mathcal L_\xi V=0$ für $V=e^{a}[(b')^2+(c')^2+(\Phi')^2]/(2\kappa)+e^{a}V(\Phi)$. Damit das Funktional $\int d\theta\,(\dots)$ invariant ist, muss jeder Term eine Dichte vom Gewicht 1 sein: seine Variation unter $\delta_\xi a=\xi a'+\xi'$, $\delta_\xi b=\xi b'$, $\delta_\xi P=(\xi P)'$ muss die totale Ableitung $(\xi W)'$ sein. Das gilt für die Kinetik $e^{-a}P^2$ und für $e^{a}V(\Phi)$, nicht aber für die gedruckten Gradiententerme: für $e^{\sigma a}(b')^2$ bleibt der Rest $(\sigma+1)\xi'e^{\sigma a}(b')^2$, invariant ist also nur $\sigma=-1$, und $e^{\sigma a}(a')^2$ ist für kein $\sigma$ eine Dichte. Außerdem ist die angegebene Form $G_{AB}$ nicht die Inverse der kinetischen Matrix $\kappa e^{-a}\operatorname{diag}(-\tfrac14,\tfrac14,\tfrac14,1)$ von $\mathcal H$: die Produkte $G_{AA}K^{AA}$ sind $\kappa/4$ und $\kappa^2$, proportional zur Inversen nur für $\kappa=1/4$. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyAlgebra.lean` (`kinetik_dichte`, `potential_dichte`, `gradient_gewicht`, `gradient_a_defekt`, `dewitt_unvertraeglich`). Dies ist die feldtheoretische Fassung der Voraussetzung von Satz 7 (Killing-Constraints). Der Impulsconstraint $\mathcal H_\theta$ ist der Generator dieser Isometrie.
+eine gewichtete Summe der Drehimpulse der Modenpaare $(x_k,y_k)$.
 
-**Numerische und symbolische Gegenprobe.** Das Prüfskript `work/phase21_gowdy_reduktion.py` rechnet alle obigen Aussagen exakt (SymPy, rationale Arithmetik, Fourier-Moden): (1) ADM-Impulse aus $S$, (2) $\mathcal H,\mathcal H_\theta$ mit Materie, (3) geschlossene Algebra mit Strukturfunktion $e^{-2a}$, (4) Rückanschluss Bianchi I und §7 (Differenzen exakt 0), (5) DeWitt-Metrik und Killing-Eigenschaft $\mathcal L_\xi G=0$. Das Skript enthält 39 Prüfungen; 32 davon sind als feste Wahrheitswerte gesetzt, die übrigen prüfen nur das Vorkommen eines Terms oder die Gleichheit eines Ausdrucks mit sich selbst. `all_pass` belegt die Aussagen (1)–(5) daher nicht. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyAlgebra.lean` (Bianchi-Reduktion, isotrope Einschränkung, Diffeomorphismenkommutatoren, Dichtegewichte, Sektorklammer mit Strukturfunktion und die Befunde oben); die vollständige Klammeralgebra $\{D,D\},\{D,H\},\{H,H\}$ als Funktionalrechnung ist nicht formal geprüft.
+*Frühere Fassung.* Eine frühere Fassung dieses Abschnitts setzte eine Dichte mit Gradientengewicht $e^{a}$, die Strukturfunktion $e^{-2a}$, die DeWitt-Form $e^{a}\operatorname{diag}(-1,1,1,\kappa)$ und eine Modensumme an, die für jede Wahl identisch verschwindet. Diese Angaben tragen nicht und sind ersetzt; der Nachweis steht in `work/phase21_gowdy_reduktion.py` und `work/lean/Funktional/Gowdy/GowdyAlgebra.lean`. Die dort angeführten Gleichungszitate ließen sich in den Originalarbeiten nicht finden.
 
-**Gültigkeitsgrenzen.** Erstens ist die Reduktion auf $T^2$-Symmetrie eine konsistente Trunkierung, keine Aussage über die volle $3+1$-Theorie. Zweitens gilt die Algebra mit feldabhängiger Strukturfunktion nur für $N=N(\theta,t)$, nicht für $N=N(q)$. Drittens ist $V(\Phi)$ hier als Störung behandelt; die exakte Lösung gilt zunächst für $m=\lambda=0$.
+**Prüfung und formaler Beleg.** `work/phase26_gowdy_einstein.py` berechnet Ricci- und Einstein-Tensor aus der Metrik und prüft Feldgleichungen, Integrabilität, die Bedingung $V=0$, Wirkung und kanonische Form, die Modenform der globalen Bedingung sowie den homogenen und den isotropen Grenzfall exakt symbolisch: 24 Prüfungen, `all_pass`, zehn erkannte Gegenproben, darunter die Euler-Gleichung und eine Wellengleichung ohne Reibungsterm. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyIntegrabilitaet.lean` (`impulsbilanz`: $\partial_t(t\dot q\,q')-\partial_\theta\mathcal H=q'\,(t\ddot q+\dot q-tq'')$ in Jet-Form; `integrabel_klassisch`, `nu_integrabilitaet`, `impulsbilanz_ableitung`). Die Berechnung des Ricci-Tensors und die Variationsrechnung sind nicht formal geprüft.
 
-## Foliation, Eichung und Killing-erhaltende Regularisierung im Gowdy-Modell
+## Flächenzeit, Eichung und Killing-erhaltende Regularisierung im Gowdy-Modell
 
-**Fragestellung.** Im Gowdy-$T^3$-Midisuperspace ist die lokale Lapse keine Eichfreiheit der Bohmschen Theorie: Bahnen hängen von der Blätterung ab [Shtanov1996][PintoNetoSantini1999][PintoNetoSantini2002][DuerrStruyve2020]. Dieser Abschnitt wählt die Foliation ausdrücklich, leitet Lapse und Shift aus der Eicherhaltung her, führt die reduzierte Dynamik und zeigt, dass die Modenabschneidung die Killing-Struktur exakt erhält — anders als die Galerkin-Projektion in §§19.7–19.24.
+**Die Blätterung ist Teil des Systems.** Die Bohmsche Dynamik von Geometrie und Feld ist im Allgemeinen nicht invariant unter einem Wechsel der Blätterung: „quantum pilot wave dynamics is not invariant with respect to arbitrary change of foliation“ [Shtanov1996]. Gewählt wird daher ausdrücklich die Flächenzeit $R=t$ mit konformer Eichung $g_{tt}=-g_{\theta\theta}$, also Lapse $N=e^{\nu}$ und Shift $N^\theta=0$. Klassisch ist das eine zulässige Eichung, weil $R=t$ die Gleichung $R_{,tt}-R_{,\theta\theta}=0$ für $V=0$ erfüllt. Auf diesen Blättern wird die Bohmsche Führung definiert. Ob die Wahl in der Quantentheorie nur eine Eichung bleibt, entscheidet der Abschnitt über die Rückwirkung.
 
-**Foliation und Gowdy-Eichung.** Gewählt wird die Flächenzeit-Blätterung $e^{b+c}\propto t$ (Gowdy-Eichung), d.h. $\tau\equiv t$ mit $t>0$ als Zeitparameter und
+**Reduzierte Dynamik.** Je Feld und Mode $k\ge1$ ist die Hamiltonfunktion
 $$
-e^{b(t,\theta)+c(t,\theta)}=t,\qquad \partial_t(e^{b+c})=1.
+H_k=\frac{p_k^2}{2t}+\frac{t k^2}{2}x_k^2,\qquad \dot x_k=\frac{p_k}t,\quad \dot p_k=-tk^2x_k,
 $$
-Aus $\dot e^{b+c}=e^{b+c}(\dot b+\dot c)$ und den Hamilton-Gleichungen $\dot b=G^{bA}P_A$, $\dot c=G^{cA}P_A$ folgt die Lapse-Bedingung
-$$
-N(t,\theta)=\frac{e^{a}}{P_a}\,,\qquad N^\theta(t,\theta)=0
-$$
-in der Eichung $b+c=\ln t$, $P_b+P_c=0$ (Eicherhaltung $\dot b+\dot c=1/t$). *Befund mit formalem Beleg:* Mit den Hamilton-Gleichungen der gedruckten Dichte, $\dot b=N\kappa e^{-a}P_b/4$ und $\dot c=N\kappa e^{-a}P_c/4$, ist die Eicherhaltung $\dot b+\dot c=1/t$ genau dann erfüllt, wenn $P_b+P_c\neq0$ und $N=4e^{a}/(\kappa t(P_b+P_c))$; die Zusatzbedingung $P_b+P_c=0$ ist mit ihr unverträglich (dann $\dot b+\dot c=0$), und $N=e^{a}/P_a$ erhält die Eichung nur unter $\kappa t(P_b+P_c)=4P_a$. `work/lean/Funktional/Gowdy/GowdyEichung.lean` (`flaechenzeit`: aus $e^{b+c}=t$ für $t>0$ folgt $\dot b+\dot c=1/t$; `lapse_aus_eicherhaltung`, `eichung_widerspruch`, `gedruckte_lapse`; $N^\theta=0$ ist nicht formal geprüft). Die Wahl ist Teil des Gleichungssystems, nicht nachträgliche Eichfixierung: sie legt die Blätterung fest, auf der die Bohmsche Führung definiert wird. Die Belege [Shtanov1996] Gl. (3.4), [PintoNetoSantini1999] Gl. (2.8) und [DuerrStruyve2020] Kap. 4 zeigen, dass lokale Lapse die Bahnen parametrisiert, nicht die Physik.
+also $t\ddot x_k+\dot x_k+tk^2x_k=0$ mit den Lösungen $J_0(kt)$ und $Y_0(kt)$, in Übereinstimmung mit [CorichiCortezMenaMarugan2006b], Gl. (2.8). Die Nullmode hat $H_0=p_0^2/(2t)$ und $x_0(t)=x_0(t_0)+p_0\ln(t/t_0)$. Die Konfigurationsmetrik ist je Mode $G^{xx}=1/t$, also zeitabhängig. Das ist der Fall von §22.12, und der Reibungsterm $\dot x_k/t$ ist dort genau der Zusatzterm $(\partial_sG^{AB})P_B$ von Satz 4.
 
-**Reduzierte Dynamik.** Nach Eichung verbleiben Wellenamplitude und Skalarfeld auf $S^1$ mit zeitabhängiger, im Feld quadratischer Hamiltonfunktion
-$$
-H_{\rm red}(t)=\int_{S^1}d\theta\,\frac{1}{2t}\left[p_b^2+p_c^2+p_\Phi^2+t^2(b'^2+c'^2+\Phi'^2)\right]+t\,V(\Phi),
-$$
-für $m=\lambda=0$ linear und exakt lösbar: Fourier-Moden $b_k(t),c_k(t),\Phi_k(t)$ erfüllen $\ddot q_k+\dot q_k/t+k^2q_k=0$ mit Lösung $q_k(t)=A_kJ_0(kt)+B_kY_0(kt)$ (Bessel). *Formaler Beleg und Korrektur:* `work/lean/Funktional/Gowdy/GowdyEichung.lean` (`hamilton_mode`, `modengleichung`: aus $H_k=(p^2+t^2k^2q^2)/(2t)$ folgen $\dot q=p/t$, $\dot p=-tk^2q$ und $\ddot q+\dot q/t+k^2q=0$; `bessel_loesung`: jede Lösung $Z$ der Bessel-Gleichung nullter Ordnung $z^2Z''+zZ'+z^2Z=0$ liefert $q(t)=Z(kt)$; `euler_loesung`, `gleichungen_unvertraeglich`: die zuvor gedruckte Gleichung $\ddot q+\dot q/t+k^2q/t^2=0$ ist eine Euler-Gleichung mit der Lösung $\cos(k\ln t)$ und hat mit der richtigen für $t\neq1$, $k\neq0$ nur $q=0$ gemeinsam). Besselfunktionen stehen in der Bibliothek nicht zur Verfügung; ihre Differentialgleichung geht als Hypothese ein. $V(\Phi)=\tfrac12m^2\Phi^2+\lambda\Phi^4/24$ wird störungstheoretisch behandelt. Das Feld $a(t,\theta)$ wird aus den Constraints durch Quadratur rekonstruiert:
-$$
-a(t,\theta)=a_0(t)+\int^\theta d\tilde\theta\,e^{-a}P_a^{-1}\mathcal H_{\rm red}(t,\tilde\theta),\qquad a_0(t)=\langle a\rangle.
-$$
-Es bleibt genau eine globale lineare Bedingung, der Null-Fourier-Anteil des Impulsconstraints
-$$
-\int_{S^1}d\theta\,\mathcal H_\theta(\theta)=0\quad\Leftrightarrow\quad \sum_k k\,(P_{b,k}b_{-k}+P_{c,k}c_{-k}+p_{\Phi,k}\Phi_{-k})=0,
-$$
-die als Killing-Constraint $\hat K\Psi=0$ quantisiert wird (Satz 7). *Formaler Beleg (teilweise):* `work/lean/Funktional/Gowdy/GowdyEichung.lean` (`randterm_periodisch`: $\int_0^{2\pi}P_a'\,d\theta=0$ für periodisches $P_a$; `pa_a_beitrag`: der Term $P_aa'$ trägt im Allgemeinen bei, für $a=\sin\theta$, $P_a=\cos\theta$ ist $\int_0^{2\pi}P_aa'\,d\theta=\pi$, so dass die Modensumme ohne $a$-Sektor nur bei verschwindendem $\int P_aa'\,d\theta$, etwa für homogenes $a$, vollständig ist). Die Modensumme selbst und die Quadratur für $a$, in der $a$ auf beiden Seiten steht, sind nicht formal geprüft.
+**Regularisierung mit Killing-Erhalt.** Die Translation $\theta\mapsto\theta+\xi$ dreht jedes reelle Modenpaar $(x_k,y_k)$ um den Winkel $k\xi$. Die abgeschnittene Konfigurationsmetrik $G=t\,\mathbb 1$ auf den Moden $1\le k\le K$ und die Gradientenenergie $\tfrac t2k^2(x_k^2+y_k^2)$ sind invariant, Abschneidung und Translation vertauschen, und der Drehimpuls $L_k=x_kp_{y,k}-y_kp_{x,k}$ ist erhalten. Für jedes $K$ ist $\partial_\theta$ damit ein Killing-Feld des abgeschnittenen Systems, anders als bei der Galerkin-Projektion in §§19.7–19.24, die $K_{\mathcal C}=-1/18$ erzeugte. Die globale Bedingung ist der Generator dieser Isometrie und wird nach Satz 7 als $\widehat K\Psi=0$ quantisiert.
 
-**Regularisierung mit Killing-Erhalt.** Fourier-Entwicklung $b(\theta)=\sum_{k\in\mathbb Z}b_k e^{ik\theta}$ etc. Die $\theta$-Translation $\theta\mapsto\theta+\xi$ wirkt auf jedes Paar $(b_k,b_{-k})$ als $SO(2)$-Drehung
-$$
-\begin{pmatrix}b_k\\ b_{-k}\end{pmatrix}\mapsto\begin{pmatrix}\cos k\xi & -\sin k\xi\\ \sin k\xi & \cos k\xi\end{pmatrix}\begin{pmatrix}b_k\\ b_{-k}\end{pmatrix},
-$$
-analog für $c_k,\Phi_k$. Für homogenes $a=a_0$ ist damit $\xi\partial_\theta$ Killing-Feld der abgeschnittenen DeWitt-Metrik
-$$
-G^{(K)}_{AB}=\operatorname{diag}(e^{a}[-1,1,1,\kappa])\otimes \delta_{|k|\le K},
-$$
-für jede Abschneidung $|k|\le K$ exakt: $\mathcal L_\xi G^{(K)}=0$. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyEichung.lean` (`mode_translation`, `feldK_translation`: die Translation dreht jedes reelle Paar aus Kosinus- und Sinuskoeffizient um $k\xi$ und bleibt in der abgeschnittenen Klasse; `schnitt_kommutiert`: Abschneidung und Translation vertauschen; `dreh_norm`, `quadK_invariant`, `killing_abschneidung`: die abgeschnittene DeWitt-Form bei homogenem $a=a_0$ und jede gewichtete Modensumme, also auch die Gradientenenergie $\sum_kk^2(x_k^2+y_k^2)$, sind für alle $K$ und $\xi$ invariant; `projektion_isometrie`: allgemeiner Mechanismus). Für komplexe Koeffizienten wirkt die Translation diagonal, $b_k\mapsto e^{ik\xi}b_k$; die Drehung betrifft das reelle Paar $(\operatorname{Re}b_k,\operatorname{Im}b_k)$, nicht $(b_k,b_{-k})$. Inhomogenes $a$, das die Moden in $G^{(K)}$ koppelt, ist nicht formal geprüft. Anders als die Galerkin-Projektion in §§19.7–19.24, die $K_{\mathcal C}=-1/18$ erzeugt, erhält die Modenabschneidung die $SO(2)$-Struktur exakt. Das Prüfskript `work/phase22_gowdy_eichung.py` setzt die Prüfungen für $K=1,2,4,8$ als feste Wahrheitswerte und liefert damit keine unabhängige Bestätigung. Für homogenes $a=a_0$ ist die Killing-Eigenschaft dagegen für jede endliche Modenzahl $K$ formal belegt; der inhomogene Fall bleibt offen.
+*Frühere Fassung.* Die früher angegebene Lapse $N=e^a/P_a$ mit $P_b+P_c=0$ ist mit $\dot b+\dot c=1/t$ unverträglich. Die Quadraturformel für $a$ enthielt $a$ auf beiden Seiten. Die Drehung wirkte auf $(b_k,b_{-k})$ statt auf das reelle Paar. Die Modengleichung $\ddot q+\dot q/t+k^2q/t^2=0$ ist eine Euler-Gleichung mit der Lösung $\cos(k\ln t)$. Alle vier Angaben sind durch die obigen ersetzt (`work/phase25_reparatur.py`, `work/phase22_gowdy_eichung.py`, `work/lean/Funktional/Gowdy/GowdyEichung.lean`).
 
-**Numerische und symbolische Gegenprobe.** Das Prüfskript `work/phase22_gowdy_eichung.py` rechnet (1) Lapse/Shift aus Eicherhaltung, (2) reduzierte Dynamik masselos (Bessel-Lösung), (3) Quadratur für $a$, (4) globale Bedingung, (5) Killing-Erhalt für $|k|\le K$ mit $K=1,2,4,8$. Das Skript enthält 38 Prüfungen; drei davon sind elementare Identitäten der Eichung, zwei sind numerische Bessel-Kontrollen der Gleichung $\ddot q+\dot q/t+k^2q=0$, und die übrigen 33 sind als feste Wahrheitswerte gesetzt. `all_pass` belegt die Aussagen (1)–(5) daher nicht. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyEichung.lean` (Eichung und Lapse, Modengleichung und Bessel-Reduktion, Randterm der globalen Bedingung, Killing-Erhalt der Abschneidung, mit den Befunden oben).
-
-**Gültigkeitsgrenzen.** Erstens gilt die Flächenzeit-Blätterung nur für $t>0$ (keine Aussage über den Bounce). Zweitens ist die exakte Lösung nur für $m=\lambda=0$; $V(\Phi)$ ist Störung. Drittens bleibt eine globale Bedingung; die volle Funktionaltheorie ohne Symmetrie ist offen.
+**Prüfung und formaler Beleg.** `work/phase22_gowdy_eichung.py` prüft die konforme Eichung, die Bedingung $R_{,tt}=R_{,\theta\theta}$, die Besselreihe von $J_0(kt)$ bis $t^{13}$, die Isometrie der abgeschnittenen Metrik für symbolisches $k$, die Vertauschung von Abschneidung und Translation und die Modenform der globalen Bedingung: acht Prüfungen, `all_pass`, vier erkannte Gegenproben. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyEichung.lean` (Modengleichung; Bessel-Reduktion mit der Bessel-Gleichung als Hypothese; Drehung der reellen Modenpaare; Invarianz der abgeschnittenen Form für alle $K$; periodischer Randterm). Besselfunktionen selbst stehen in der Bibliothek nicht zur Verfügung.
 
 ## Bohmsche Quantisierung und Führung im Gowdy-Trägermodell
 
-**Fragestellung.** Der vorherige Abschnitt hat den Träger, die Foliation und die Regularisierung festgelegt. Dieser Abschnitt führt die Bohmsche Quantisierung im Modesektor durch: Operatorordnung, Zustandsgleichung, Gaußzustand, Polarzerlegung, Strom, Führung, Kontinuität und Äquivarianz — und prüft am Modell, ob Satz 8 Blätterungsunabhängigkeit liefert.
+**Operator und Maß.** Je Feld und Mode lautet die Zustandsgleichung in der Flächenzeit
+$$
+i\hbar\,\partial_t\psi=\widehat H_k\psi,\qquad \widehat H_k=-\frac{\hbar^2}{2t}\,\partial_x^2+\frac{tk^2}{2}\,x^2 .
+$$
+Das ist die Laplace-Beltrami-Ordnung zu $G^{xx}=1/t$. In einer Dimension und bei $x$-unabhängigem Konformfaktor fällt sie mit der konformen Ordnung von Satz 6 zusammen. Die Volumendichte $\mu=t^{1/2}$ je Mode hängt nicht von $x$ ab; die Halbdichte-Wahl von §22.12 reduziert sich daher auf die Koordinatennorm $\int|\psi|^2dx$, und diese ist exakt erhalten.
 
-**Modesektor und Operatorordnung.** Nach der Eichung ist die reduzierte Hamiltonfunktion pro Mode
+**Gaußzustand.** Für $\psi=\exp\bigl(-\tfrac12A(x-X)^2+\tfrac i\hbar P_X(x-X)+i\gamma\bigr)$ liefert der Koeffizientenvergleich
+$$
+-\frac{i\hbar}2\dot A+\frac{\hbar^2}{2t}A^2-\frac{tk^2}2=0,\qquad \dot X=\frac{P_X}t,\quad \dot P_X=-tk^2X ,
+$$
+und $\dot\gamma=-\hbar A/(2t)+\bigl(P_X^2/(2t)-tk^2X^2/2\bigr)/\hbar$. Die Breitengleichung wird durch
+$$
+A=-\frac{it}{\hbar}\,\frac{\dot w}{w}\qquad\Longleftrightarrow\qquad t\ddot w+\dot w+tk^2w=0
+$$
+linearisiert: Ihr Residuum ist genau $-(t\ddot w+\dot w+tk^2w)/(2w)$, $w$ löst also die Modengleichung selbst. Mit $c:=t\operatorname{Im}(\dot w\,\bar w)$, das nach Abel konstant ist, gilt $\operatorname{Re}A=c/(\hbar|w|^2)$. Normierbar ist der Zustand genau für $c>0$, also nur für komplexes $w$. Die Wahl $w=H_0^{(1)}(kt)=J_0(kt)+iY_0(kt)$ gibt $c=2/\pi$ für alle $k$ und $\hbar\operatorname{Re}A\to kt$ für $kt\to\infty$. Das ist der adiabatische Grundzustand der Mode; er wird als Vakuum gewählt. *Frühere Fassung:* Die gedruckte Breitengleichung ohne den Faktor $1/t$, der Ansatz $A=iB$ mit reellem $B$ (er gibt $|\psi|\equiv1$, also keinen normierbaren Zustand) und die Gleichung $\ddot w+tk^2w=0$ waren falsch und sind ersetzt.
 
-$$H_k=\frac{p^2+t^2k^2q^2}{2t},$$
+**Polarform, Quantenpotential und Bahnen.** Mit $\rho:=|w|$ und $a:=\operatorname{Re}A=c/(\hbar\rho^2)$ ist das Quantenpotential der Mode
+$$
+Q_k=-\frac{\hbar^2}{2t}\,\frac{\partial_x^2|\psi|}{|\psi|}=\frac{\hbar^2a}{2t}-\frac{\hbar^2a^2}{2t}\,(x-X)^2 ,
+$$
+und die Führung $\dot x=\partial_xS/t$ ergibt
+$$
+x(t)=X(t)+\bigl(x(t_0)-X(t_0)\bigr)\frac{\rho(t)}{\rho(t_0)} .
+$$
+Nur das Zentrum folgt der klassischen Bahn; jede andere Bahn wird mit der Breite $\rho$ mitgeführt. Das gilt auch für den unverschobenen Gaußzustand, dessen Bahnen nicht stationär sind. In Polarform $w=\rho e^{i\varphi}$ ist $t\rho^2\dot\varphi=c$, und $\rho$ erfüllt die Ermakov-Pinney-Gleichung
+$$
+\frac{d}{dt}\bigl(t\dot\rho\bigr)+tk^2\rho=\frac{c^2}{t\rho^3}.
+$$
+Die Abweichung $\delta=x-X$ gehorcht daher $\tfrac{d}{dt}(t\dot\delta)+tk^2\delta=c^2\delta/(t\rho^4)=-\partial_xQ_k$. Der Unterschied zur klassischen Bewegung ist genau die Quantenkraft; die Gleichung ist Satz 4 mit dem $\partial_sG$-Term.
 
-also $G^{qq}=1/t$, $G_{qq}=t$ und $\mu=\sqrt t$. Der Laplace-Beltrami-Operator ist $\Delta_G=\mu^{-1}\partial_q(\mu G^{qq}\partial_q)=t^{-1}\partial_q^2$, und der Operator lautet
+**Feldzustand, globale Bedingung und Quantenpotentialdichte.** Der Feldzustand ist das Produkt der Modenzustände über $1\le k\le K$ für $q_P$ und $q_\Phi$; die Nullmode ist ein freies Teilchen mit der Masse $t$. Er erfüllt die globale Bedingung $\widehat K\Psi=0$, wenn Kosinus- und Sinusglied jeder Mode dieselbe Breite haben und unverschoben sind. Dann ist $\sum_kkL_k$ mit $p=\partial S$ auf dem ganzen Konfigurationsraum null, also entlang jeder Bohmschen Bahn erhalten, und das Quantenpotential ist drehinvariant. Die lokale Quantenpotentialdichte, definiert über die Funktionalableitung $\delta/\delta q(\theta)=\sum_ke_k(\theta)\,\partial_{x_k}$, ist
+$$
+Q(\theta)=\frac{\hbar^2}{2t}\Bigl[\sum_ka_k\,e_k(\theta)^2-F(\theta)^2\Bigr],\qquad F(\theta)=\sum_ka_k\,\delta_k\,e_k(\theta),
+$$
+mit $\int Q\,d\theta=\sum_kQ_k$. Der erste Summand ist $\sum_ka_k/\pi$: feld- und ortsunabhängig, und er wächst wie $K^2$. Er wird wie in §21.3 als feldunabhängige Konstante abgezogen; die renormierte Dichte ist $Q_{\rm ren}(\theta)=-\tfrac{\hbar^2}{2t}F(\theta)^2$.
 
-$$\widehat C_k=-\frac{\hbar^2}{2t}\,\partial_q^2+\frac{tk^2}{2}\,q^2 .$$
+**Inhomogene Bohmsche Felder.** Im Vakuumzustand ist jede Anfangskonfiguration $q(t_0,\theta)=\sum_kx_k(t_0)\,e_k(\theta)$ zulässig, und das Bohmsche Feld ist $q_B(t,\theta)=\sum_kx_k(t_0)\,\rho_k(t)/\rho_k(t_0)\,e_k(\theta)$. Es ist inhomogen, nicht klassisch und für glatte Anfangsdaten konvergent in $K$: Für $x_k(1)=k^{-4}$ fällt der größte Abstand der Felder bei $t=3$ zwischen $K=4$ und $K=8$ von $9{,}9\cdot10^{-4}$ auf $1{,}5\cdot10^{-4}$ zwischen $K=8$ und $K=16$, und das Bohmsche Feld weicht vom klassischen Feld mit denselben Anfangsdaten ab (numerische Kontrolle).
 
-Die Hamilton-Gleichungen sind $\dot q=p/t$ und $\dot p=-tk^2q$, also $\ddot q+\dot q/t+k^2q=0$; nach $z=kt$ ist das genau die Bessel-Gleichung nullter Ordnung, mit der Reihenlösung $a_{m+1}=-k^2a_m/(4(m+1)^2)$, das ist $J_0(kt)$. Die Operatorordnung ist hier keine freie Wahl im Sinne von $\xi$: In einer Konfigurationsdimension ist der Krümmungsskalar null, und für einen konformen Faktor, der von $q$ unabhängig ist, gilt $\Delta_{\Omega^2G}=\Omega^{-2}\Delta_G$. Die Wahl zwischen Laplace-Beltrami- und konformer Ordnung fällt also bis auf den Vorfaktor zusammen; das ist die im Abschnitt über den Träger angekündigte Entsprechung.
+**Status.** *Hergeleitet:* Operator, Breitengleichung und ihre Linearisierung, Normierbarkeit, Quantenpotential, Bahnformel, Ermakov-Gleichung, Quantenkraft, globale Bedingung und ihre Erhaltung, Quantenpotentialdichte. *Gewählt:* Flächenzeit, Modenabschneidung, das Vakuum $w=H_0^{(1)}(kt)$, die Funktionalableitung als Lokalisierung des Quantenpotentials und der Abzug der feldunabhängigen Divergenz. *Offen:* die Rückwirkung auf $\nu$ (nächster Abschnitt) und der Grenzübergang $K\to\infty$ für typische Konfigurationen.
 
-**Gewicht und Norm.** Für $\mu=\sqrt t$ ist $\partial_t\ln\mu=1/(2t)\ne0$. Nach dem Abschnitt über die zeitabhängige Konfigurationsmetrik ist deshalb die Koordinatennorm $\int|\Psi|^2\,\mathrm dq$ die Erhaltungsgleichung, während die Norm im Maß $\mu\,\mathrm dq$ mit der Gewichtsquelle differiert. Die Entwicklung ist im Maß nicht unitär; das ist keine Eigenschaft des Operators, sondern des Blätterungsfaktors.
+**Prüfung und formaler Beleg.** `work/phase27_gowdy_bohm.py` (29 Prüfungen, `all_pass`, sechs erkannte Gegenproben, darunter der Operator ohne $1/t$ und die Gleichung $\ddot w+tk^2w=0$) rechnet die Modenaussagen exakt symbolisch und kontrolliert die Wronski-Konstante, den adiabatischen Grenzfall, das Wachstum der Divergenz und das inhomogene Feld numerisch. `work/phase24_gowdy_bohm.py` ist eine davon unabhängige numerische Gegenprobe mit 25 Stellen, die Bahn mit einem Runge-Kutta-Verfahren vierter Ordnung integriert. Die aus $H_0^{(1)}$ gebaute Wellenfunktion löst die Schrödinger-Gleichung an Stützstellen, die Norm bleibt erhalten, die numerisch integrierte Bahn stimmt mit $x_0\rho(t)/\rho(t_0)$ überein, die Äquivarianz ist an der Masse unterhalb der Bahn geprüft, und die klassische Bahn mit denselben Anfangsdaten weicht ab. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyGaussBreite.lean` (`breite_linear`, `breite_aequivalent`, `re_breite`, `bahnskalierung`, `abel_konstant`, `ermakov_re`, `ermakov_im`, `ermakov_gleichung`, `quantenpotential_gauss`, `quantenkraft`; Jet-Form, Besselfunktionen nicht formalisiert).
 
-**Gaußzustand: kein starres Paket.** Für den unverschobenen Ansatz $\Psi=\exp\bigl(-\tfrac12A(t)q^2+i\gamma(t)\bigr)$ liefert der Koeffizientenvergleich die Breitengleichung
+## Rückwirkung auf die Gowdy-Geometrie und das Integrabilitätstor
 
-$$-\frac{i\hbar}{2}\dot A+\frac{\hbar^2}{2}A^2-\frac{tk^2}{2}=0,\qquad \dot\gamma=-\frac{\hbar A}{2}.$$
+**Fragestellung.** Klassisch bestimmen die Felder die Geometriefunktion $\nu$ durch eine wegunabhängige Quadratur, weil $\partial_t(\pi q')=\partial_\theta\mathcal H$ auf Lösungen gilt. In der Bohmschen Fassung treten an die Stelle der klassischen Impulse die Führungsimpulse $\pi_f=t\dot q_f$, und die Energiedichte erhält die Quantenpotentialdichte. Zu entscheiden ist, ob das so entstehende System für $\nu$ noch integrabel ist, ob es also eine Bohmsche Gowdy-Geometrie gibt, die beide lokalen Constraintgleichungen erfüllt.
 
-Der Befund ist eindeutig: Ein Gaußzustand mit *reeller* Breite löst die Gleichung nicht. Der Quadratterm verlangt gleichzeitig $\dot\sigma=0$ und $\sigma^4=\hbar^2/(k^2t^2)$, und die rechte Seite ist zeitabhängig. Der konsistente Zustand ist daher ein gequetschter Zustand mit komplexer Breite. Mit $A=iB$ und reellem $B$ wird die Breitengleichung zu $\hbar\dot B=\hbar^2B^2+tk^2$, und die Standard-Substitution $B=-\dot w/(\hbar w)$ führt auf
+**Bohmsche $\nu$-Gleichungen.** Angesetzt werden
+$$
+\nu_{,t}=-\frac1{4t}+\kappa\sum_f\bigl(\mathcal H_f+Q_f(\theta)\bigr),\qquad \nu_{,\theta}=\kappa\sum_f\pi_f\,q_f',
+$$
+mit den Bohmschen Feldern $q_f(t,\theta)$, $\pi_f=t\dot q_f$ und der Quantenpotentialdichte $Q_f(\theta)$ des vorigen Abschnitts. Die Impulsdichte erhält keinen Quantenanteil, weil der Impulsconstraint linear im Impuls ist. Feldunabhängige Konstanten in $Q_f$ ändern nur den homogenen Anteil von $\nu$.
 
-$$\ddot w+tk^2w=0,$$
+**Integrabilitätsdefekt.** Die Bohmsche Bewegungsgleichung (Satz 4 mit dem $\partial_sG$-Term) lautet $\partial_t\pi_f=t\,q_f''-f_f$ mit $f_f=\delta\mathcal Q/\delta q_f(\theta)$, $\mathcal Q=\int Q\,d\theta$. Daraus folgt
+$$
+\mathcal D:=\partial_t\nu_{,\theta}-\partial_\theta\nu_{,t}=-\kappa\sum_f\bigl(q_f'\,f_f+\partial_\theta Q_f\bigr).
+$$
+Für das Vakuumprodukt ist $f=-(\hbar^2/t)\,G$ mit $G=\sum_ka_k^2\delta_k e_k$ und $\partial_\theta Q=-(\hbar^2/t)\,FF'$, also
+$$
+\mathcal D=\frac{\kappa\hbar^2}{t}\sum_f\bigl(q_f'\,G_f+F_fF_f'\bigr).
+$$
+Bei einer einzigen Mode ist $\mathcal D=2\kappa\hbar^2a^2\,q\,q'/t$. Der Defekt verschwindet über $\theta$ integriert, also im homogenen Anteil, nicht aber punktweise; dasselbe gilt für zwei Moden mit verschiedenen Breiten.
 
-eine Gleichung mit Potenzreihenlösung $\;(n+2)(n+1)c_{n+2}=-k^2c_{n-1}$; die Rekursion ist koeffizientenweise geprüft.
+**Ergebnis des Tors: $\mathcal D\neq0$.** Der Defekt verschwindet nur, wenn das Quantenpotential feldunabhängig ist (klassischer Grenzfall) oder die Konfiguration homogen ist. Auch eine ultralokale Dichte $Q=g(q(\theta))$ gibt $\mathcal D=-2\kappa\,g'(q)\,q'$, genau wie ein Potential $V$ in der klassischen Theorie: In der konformen Flächenzeit stört *jede* feldabhängige Potentialdichte die Integrabilität, so wie $V\neq0$ die konforme Flächenzeit ($\lambda\equiv1$) unzulässig macht — eine dynamische Lapse $\lambda\not\equiv1$ lässt ein Potential zu. Es gibt daher keine Bohmsche Gowdy-Geometrie in der konformen Flächenzeit, die beide lokalen quantenkorrigierten Constraintgleichungen erfüllt. Das ist die konkrete Gestalt des Blätterungsproblems in diesem Modell und entspricht dem Befund bei [Shtanov1996]: Ist die Hamilton-Gleichung nicht klassisch erfüllt, so ist nach einem Blätterungswechsel „the classical momentum constraint equation (15) to be no longer valid“ zu erwarten.
 
-**Führung, Kontinuität und Äquivarianz.** Die Polarzerlegung gibt $P=\partial_qS$ und die Führung $\dot q=NG^{qq}P=NP/t$; für $N=1$ ist das wörtlich die klassische Geschwindigkeit $\dot q=p/t$. Der unverschobene Gaußzustand hat $S$ als $q$-unabhängig, also ist seine Bohmsche Bahn stationär. Für ein verschobenes Paket mit $\Psi\propto\exp\bigl(-\tfrac{(q-Q)^2}{2\sigma^2}+\tfrac{i}{\hbar}(P(q-Q)+\Gamma)\bigr)$ verlangt die Kontinuitätsgleichung $\dot Q=v$ und $\dot\sigma=0$; zusammen mit dem obigen Befund ist kein starres Paket Lösung, die Breite ist zeitabhängig. Die Äquivarianz bleibt erhalten: Aus der Produktidentität mit $w=R^2$ folgt, dass $\rho/|\Psi|^2$ entlang der Führung konstant ist. Die Bohmsche Bahn ist die klassische Bahn: Aus $\dot Q=P/t$ und $\dot P=-tk^2Q$ folgt wieder $\ddot Q+\dot Q/t+k^2Q=0$, also die Bessel-Lösung.
+**Zwei konsistente Zuordnungen.** Beide sind *gewählt*, keine ist aus der Quantentheorie erzwungen.
+1. *Ausgezeichnete Flächenzeit.* $\nu$ wird aus der Gleichung für $\nu_{,t}$ bestimmt, mit Anfangsdaten, die zur Zeit $t_0$ die Gleichung für $\nu_{,\theta}$ erfüllen. Der Rest im Impulsconstraint $M:=\nu_{,\theta}-\kappa\sum_f\pi_fq_f'$ gehorcht dann $\partial_tM=-\mathcal D$, $M(t_0)=0$. Für die glatte Konfiguration $x_k(1)=k^{-4}$ eines Feldes ist $\max_\theta|M(3,\theta)|/\kappa$ gleich $0{,}93$, $0{,}95$ und $0{,}92$ für $K=4,8,16$; die punktweisen Änderungen fallen nur langsam ($0{,}037$ und $0{,}031$), weil die Quantenkraft der Mode $k$ mit $a_k^2\sim k^2t^2$ wächst.
+2. *Nichtlokale Energiedichte.* Ersetzt man $Q_f$ durch $\tilde Q_f(\theta)=-\int_0^\theta q_f'f_f\,d\theta'+c_f(t)$, mit $c_f$ so gewählt, dass $\int\tilde Q_f=\int Q_f$, so ist $\tilde Q_f$ periodisch, weil der Zustand translationsinvariant ist, und der Defekt verschwindet. Dann existiert $\nu$ global, aber die lokale Hamilton-Gleichung mit der Funktionalableitungsdichte ist um $\tilde Q_f-Q_f\neq0$ verletzt.
 
-**Satz 8 am Modell: Blätterungsunabhängigkeit.** Bei einer anderen Flächenzeit-Blätterung $e^{b+c}=\alpha t$ ist $G^{qq}=1/(\alpha t)$, also $\dot q_\alpha=\dot q/\alpha$. Der Vorfaktor ist $q$-unabhängig: Die unparametrisierte Integralkurve ist für jedes $\alpha$ dieselbe, die Zeitparametrisierung ist es nicht. Die im vorherigen Abschnitt bewiesene Klammerbedingung ist dabei nicht die tragende Größe; tragend ist die Parallelität der Führungsvektoren. Die ehrliche Antwort auf die im Trägermodell gestellte Frage lautet also: Die geführte Dynamik ist im Sinne der unparametrisierten Bahn blätterungsunabhängig, im Sinne der Zeitparametrisierung nicht.
+Der Rest wandert also zwischen den beiden Constraintgleichungen; mit lokaler Energiedichte lässt er sich in der konformen Flächenzeit nicht beseitigen. Die zweite Zuordnung ist der Einfeld-Fall der Lokalisierung, mit der die Einzeit-Fassung alle Einstein-Gleichungen exakt erfüllt (Satz 11, §23.4); eine dritte, die Bianchi-Schließung mit dynamischer Lapse, behandelt der folgende Abschnitt.
 
-**Explizite Bahn, Modenabschneidung und globale Bedingung.** Die Bohmsche Bahn der Mode ist $Q(t)=AJ_0(kt)+BY_0(kt)$; mit den Rekursionsformeln $J_0'=-J_1$, $J_1'=-J_0+J_1/z$, $Y_0'=-Y_1$, $Y_1'=-Y_0+Y_1/z$ erfüllt sie die Modengleichung (numerische Kontrolle bei 50 Stellen, Rest unter $10^{-30}$). Die Partialsummen der Modenamplituden $A_k=k^{-3}$ über $|k|\le K$ konvergieren; die Restdifferenz zur Grenzesumme liegt unter der Abschätzung $1/(2K^2)$ (numerische Kontrolle). Die globale lineare Bedingung ist eine Einschränkung der Amplituden: für grade Wahl $q_{-k}=q_k$ ist die Modensumme $\sum_k k\,(P_kq_{-k}+P_{-k}q_k)$ von null verschieden, für ungerade Wahl $q_{-k}=-q_k$ hebt sie sich auf. Die Periodizität der Rekonstruktionsquadratur für $a(t,\theta)$ folgt aus dem Hauptsatz, weil das Integral der $\theta$-Ableitung einer periodischen Funktion über eine Periode verschwindet.
+**Skalierung.** Für typische Vakuumkonfigurationen, also nach $|\Psi|^2$ verteilte, ist der quadratische Mittelwert von $\mathcal D$ exakt linear in $\hbar$, denn $a_k\propto1/\hbar$ und die Schwankungen sind $\propto\sqrt\hbar$. Im klassischen Grenzfall wird das System also integrabel. Punktweise wächst die Streuung der Bohmschen Energiedichte unter $|\Psi|^2$ mit der Modenzahl wie $K^2$ (bei $\theta=0{,}3$ ohne $Q$ die Werte $15{,}3$, $59{,}4$, $234$, $929$ für $K=16,32,64,128$; mit $Q$ sind es $21{,}6$, $84$, $331$, $1314$), die des Defekts $\mathcal D$ dagegen wie $K^3$ ($491$, $3754$, $29\,350$, $232\,100$). Diese punktweisen Größen sind UV-empfindlich und werden durch die Abschneidung nicht kontrolliert.
 
-**Status der Zeilen.** *Hergeleitet:* Modengleichung und Bessel-Struktur, Operator und Gewicht, Breitengleichung mit dem Befund über die reelle Breite, die Riccati-Substitution, Führung, Kontinuitäts- und Äquivarianzstruktur, Bahnkonstanz, der Blätterungsbefund und die Struktur der globalen Bedingung. *Gewählt:* die Flächenzeit-Blätterung, die Modenabschneidung, die Laplace-Beltrami-Ordnung im Modesektor. *Offen:* die Austauschbilanz analog zu §8.3 und §10.3, die Quantenkorrektur der Constraints über das Quantenpotential, die globale Impulsbedingung als Operatorbedingung und die Störungstheorie für $V(\Phi)\ne0$. Die explizite Bahn ist als Ein-Moden-Bahn mit numerischer Kontrolle geprüft, nicht als gekoppelte inhomogene Bahn mit vollständiger Kontinuitäts-, Äquivarianz- und Constraint-Rest-Kontrolle.
+**UV-Tor: Glättung und Kontinuumslimes.** Die punktweisen Wachstumsraten sind kein Abschneide-Artefakt, gelten aber nur punktweise. Für eine Testfunktion $g$ mit Fourierkoeffizienten $\hat g_n$ bleiben die Streuungen der geglätteten Funktionale $\int g\,E_B$ und $\int g\,\mathcal D$ unter $|\Psi|^2$ endlich, wenn die Schwellen $\sum_n n^3|\hat g_n|^2<\infty$ für die Energie und $\sum_n n^5|\hat g_n|^2<\infty$ für den Defekt gelten; das sind hinreichende Bedingungen. Der Mechanismus dahinter: Bei adiabatischer Breite $\hbar a_k=tk$ fällt der Differenzfrequenz-Koeffizient $t k l-\hbar^2 a_k a_l/t$ weg: Die Quantenpotentiale heben die Differenzfrequenzen $\cos((k-l)\theta)$ der Gradientenenergie auf, und es bleiben die Summenfrequenzen. Das gilt in führender Ordnung der Breiten; der Rest mit den exakten Hankel-Breiten steht in §23.4. Für den $C^3$-Buckel $g\propto(1-(\theta-\pi)^2)_+^4$ mit $\hat g_n\sim n^{-5}$ hat $\int g\,E_B$ mit $Q$ für alle Abschneidungen die Streuung $0{,}40669$, und die Streuung von $\int g\,\mathcal D$ konvergiert gegen $1{,}8618\neq0$: Das Tor überlebt den Kontinuumslimes. Für den $C^1$-Buckel mit $\hat g_n\sim n^{-3}$ konvergiert die Streuung von $\int g\,E_B$ gegen $0{,}2452$, die von $\int g\,\mathcal D$ wächst aber logarithmisch ($1{,}18\to1{,}64$), weil die Defekt-Schwelle verletzt ist. Die Streuung der Lapse-Quelle $\int g\,(Q-\tilde Q)$ konvergiert gegen $0{,}4402$, obwohl die von $\int g\,Q$ und $\int g\,\tilde Q$ einzeln divergieren. Ehrlich: Punktweise Metrikfunktionen sind für typische Konfigurationen im Kontinuum nicht definiert; kontrolliert sind nur die geglätteten Funktionale. Ohne $Q$, mit umgekehrtem Vorzeichen von $Q$ oder mit der halben adiabatischen Breite $tk/(2\hbar)$ divergiert die Streuung von $\int g\,E_B$; Glättung allein genügt nicht, das Quantenpotential und die adiabatische Breite sind wesentlich. *Prüfung und formaler Beleg:* `work/phase31_uv_glaettung.py` leitet den Differenzfrequenz-Koeffizienten ab, prüft die Hankel-Asymptotik numerisch sowie die punktweisen und geglätteten Streuungen für $K=16$ bis $256$ mit drei Testfunktionen und die Lapse-Quelle: 17 Prüfungen, `all_pass`, vier erkannte Gegenproben. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyGlaettung.lean` (`summenfrequenz_cos`, `summenfrequenz_sin`, `summenfrequenz_gemischt`, `differenzfrequenz_rest`, `glaettung_energie_summierbar`, `glaettung_defekt_summierbar`); die Varianzformeln und die Hankel-Asymptotik sind nicht formalisiert.
 
-**Prüfung.** Das Prüfskript `work/phase24_gowdy_bohm.py` enthält 30 Prüfungen und meldet `all_pass`; die algebraischen Kernaussagen sind exakt symbolisch, die drei Kontrollen der expliziten Bahn, der Modenkonvergenz und der Amplitudenstruktur sind numerische Kontrollen bei 50 Stellen und sind als solche benannt. Geprüft werden: Hamilton-Gleichungen und Modengleichung, Bessel-Struktur über die Reihenrekursion, den Widerspruch der gedruckten Euler-Gleichung, Laplace-Beltrami-Operator und konforme Ordnung, Gewicht, Gauß-Ansatz mit Koeffizientenvergleich, Riccati-Substitution und ihre Reihenlösung, Führung, Kontinuität, Produktidentität, Bahnkonstanz und Blätterungsfaktor. Die Koeffizienten des verschobenen Gaußzustands werden im Skript ausgewiesen, damit der Befund über die reelle Breite nachvollziehbar bleibt.
+**Status.** *Hergeleitet:* der Defekt in allgemeiner Form und für das Vakuumprodukt, die Ein- und Zweimodenformeln, das Verschwinden des integrierten Defekts, die $\hbar$-Skalierung, die beiden konsistenten Zuordnungen. *Gewählt:* der Ansatz für die Bohmschen $\nu$-Gleichungen, die Lokalisierung des Quantenpotentials und gegebenenfalls eine der beiden Zuordnungen. *Offen:* welche Zuordnung physikalisch ist; ob eine andere Blätterung mit dynamischer Fläche $R$ integrabel wird, denn das Quantenpotential wirkt wie ein Potential als Quelle für $R_{,tt}-R_{,\theta\theta}$; die Renormierung des punktweisen Defekts für $K\to\infty$ — geglättet überlebt das Tor den Kontinuumslimes (Streuung von $\int g\,\mathcal D$ gegen $1{,}8618$), punktweise ist $\mathcal D$ für typische Konfigurationen nicht definiert.
+
+**Prüfung und formaler Beleg.** `work/phase28_gowdy_rueckwirkung.py` prüft die allgemeine Defektformel, den klassischen und den ultralokalen Fall, die Ein- und Zweimodenformeln, die Periodizität der nichtlokalen Dichte exakt symbolisch und die Skalierung und den Impulsrest numerisch: 15 Prüfungen, `all_pass`, drei erkannte Gegenproben, darunter ein nicht translationsinvarianter Zustand, bei dem die nichtlokale Dichte nicht periodisch ist. *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyIntegrabilitaet.lean` (`defekt_bohm`, `nu_defekt`, `ultralokal_defekt`, `einmoden_defekt`; Jet-Form).
+
+## Flächenblätterung mit dynamischer Lapse und Bianchi-Schließung im Gowdy-Träger
+
+**Fragestellung.** Der Träger der vorherigen Abschnitte wählte die konforme Flächenzeit $R=t$ mit $g_{tt}=-e^{2\nu}$; sie ist nur für ein masseloses Skalarfeld zulässig. Zu klären ist, was ein Potential $V\neq0$ wirklich verlangt. Die Antwort: keine andere Blätterung im Sinne von „andere Zeit“, sondern eine Flächenblätterung $R=t$ mit dynamischem Lapse-Verhältnis $\lambda(t,\theta)$,
+
+$$
+g=e^{2\nu}(-\lambda^2\,dt^2+d\theta^2)+t\,(e^P\,dx^2+e^{-P}\,dy^2).
+$$
+
+Die konforme Flächenzeit ist der Sonderfall $\lambda\equiv1$. Dieser Abschnitt leitet die zugehörigen Gleichungen, die Quantendynamik mit Lapse, die Bianchi-Schließung erster Ordnung und die globale Impulsbedingung her.
+
+**B3 aus der Metrik.** Ricci- und Einstein-Tensor werden aus der Metrik berechnet (eine Definition, Christoffel-Symbole). Die entscheidende geometrische Identität ist
+
+$$
+R^x{}_x+R^y{}_y=-e^{-2\nu}\,\frac{\lambda_{,t}}{t\,\lambda^3},
+$$
+
+und über die Spur-Identität $G^t{}_t+G^\theta{}_\theta=-(R^x{}_x+R^y{}_y)$ sowie die Einstein-Gleichungen $G^t{}_t=-\kappa\rho$, $G^\theta{}_\theta=\kappa p_\theta$ folgt die Lapse-Gleichung
+
+$$
+\lambda_{,t}=-\kappa\,e^{2\nu}\,t\,\lambda^3\,(\rho-p_\theta).
+$$
+
+Die $\nu$-Gleichungen folgen aus $G^t{}_t=-\kappa\rho$ und $G^t{}_\theta=\kappa m$:
+
+$$
+\nu_{,t}=-\frac{1}{4t}+\frac{t}{4}\bigl(P_{,t}^2+\lambda^2P_{,\theta}^2\bigr)+\kappa t\lambda^2e^{2\nu}\rho,\qquad
+\nu_{,\theta}=-\frac{\lambda_{,\theta}}{\lambda}+\frac{t}{2}P_{,t}P_{,\theta}-\kappa t\lambda^2e^{2\nu}m.
+$$
+
+Für ein $x,y$-unabhängiges Skalarfeld $\Phi(t,\theta)$ gilt $\rho-p_\theta=2V$; die Lapse-Gleichung lautet damit $\lambda_{,t}=-2\kappa e^{2\nu}t\lambda^3V$.
+
+**Gegenprobe: konforme Flächenzeit erzwingt $V=0$.** Setzt man $\lambda\equiv1$, so ist $\lambda_{,t}=0$, und die Lapse-Gleichung (bei $\kappa\neq0$) erzwingt $\rho=p_\theta$, also $2V=0$, also $V=0$. Ein Potential ist daher mit der *konformen* Flächenzeit unvereinbar, aber mit der Flächenblätterung $R=t$ und dynamischem $\lambda$ verträglich: Es verlangt keine andere Blätterung von $R$, sondern ein dynamisches $\lambda$.
+
+**Quantendynamik mit Lapse.** Mit dem Impuls $\pi$ und der Hamilton-Dichte $\mathcal H=\pi^2/(2t)+t\Phi_{,\theta}^2/2$ ist die mit Lapse gewichtete Hamilton-Funktion $H=\int\lambda\,\mathcal H\,d\theta$. Die Legendre-Transformation bei $\pi=t\Phi_{,t}/\lambda$ liefert die Führung
+
+$$
+\dot\Phi=\frac{\partial\mathcal H}{\partial\pi}\,\lambda=\frac{\lambda\pi}{t},
+$$
+
+und die Zustandsgleichung $i\hbar\,\partial_t\Psi=\int\lambda\,\widehat{\mathcal H}\,\Psi$. Die Volumendichte $\mu$ hängt nicht von der Konfiguration $q$ ab (nur von $t$ und $\lambda$); das Halbdichte-Glied aus §22.12 ist daher konfigurationsunabhängig und ändert nur die Normierung, nicht die Führung. Eine Reparametrisierung $\theta=h(\tilde\theta)$ mit $\tilde\lambda=\lambda/h'$ und $e^{2\tilde\nu}=e^{2\nu}h'^2$ macht $\lambda(t_0,\cdot)$ räumlich konstant; $g_{tt}=-e^{2\nu}\lambda^2$ bleibt dabei unverändert. Die Modenkopplung läuft über die Fourier-Anteile von $\lambda$. Weil $\lambda$ über die Lapse-Gleichung aus der Bohmschen Konfiguration bestimmt wird, ist diese Zustandsgleichung eine hybride Kopplung: Eine aus den Bahnen gespeiste Größe wirkt auf den Zustand zurück. Als fundamentale Dynamik schließt der Signal-Satz (§23.2) das aus; die folgenden Rechnungen prüfen, wie weit dieser Weg in erster und zweiter Ordnung in $\kappa$ trägt.
+
+**Status der Blätterung.** Die Flächenblätterung $R=t$ ist gewählt, aber geometrisch ausgezeichnet: $R$ ist ein Skalar, und die Lapse-Gleichung bestimmt $\lambda$ aus der Materie. Die konforme Flächenzeit $\lambda\equiv1$ ist der Sonderfall, der $V=0$ erzwingt.
+
+**Prüfung und formaler Beleg.** `work/phase32_flaechenzeit_lapse.py` leitet Ricci- und Einstein-Tensor aus der Metrik her und prüft die Identität $R^x{}_x+R^y{}_y=-e^{-2\nu}\lambda_{,t}/(t\lambda^3)$, die Spur-Identität, die Lapse-Gleichung, $\rho-p_\theta=2V$, die beiden $\nu$-Gleichungen und die Gegenprobe $\lambda\equiv1\Rightarrow V=0$: 8 Prüfungen, `all_pass`, vier erkannte Gegenproben (falsches Vorzeichen, starrer Lapse, falscher Faktor $V$ statt $2V$, falsches Lapse-Vorzeichen in $\nu_\theta$). *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyFlaechenLapse.lean` (`lapse_gleichung`, `konform_erzwingt`, `legendre_lapse`, `fuehrung_lapse`, `impulsbilanz_lapse`, `reparametrisierung`); die Ricci-Rechnung selbst ist nicht formalisiert, sondern von `phase32` geprüft.
+
+**Bianchi-Schließung erster Ordnung (Entscheidungstor 1).** Angesetzt werden $\lambda=1+\kappa\ell$, $\nu=-\tfrac14\ln t+O(\kappa)$, ein Bohmsches Skalarfeld mit $t\,\Phi_{,tt}+\Phi_{,t}-t\,\Phi_{,\theta\theta}=-f$ und eine Quantenspannung mit $e^{2\nu}t\,\rho_Q=Q$ (lokale Quantenpotentialdichte), $X:=e^{2\nu}t\,p^Q_\theta$ und $m_Q=0$. Bis auf Terme der Ordnung $\kappa^2$ geben die $\nu$-Gleichungen $\nu_{,t}=-\tfrac1{4t}+\kappa(\mathcal H+Q)$ und $\nu_{,\theta}=-\kappa\ell_{,\theta}+\kappa\pi\Phi_{,\theta}$, die Lapse-Gleichung gibt $\ell_{,t}=-(Q-X)$, und wegen $\partial_t(\pi\Phi_{,\theta})-\partial_\theta\mathcal H=-f\,\Phi_{,\theta}$ wird
+$$
+\mathcal D_\lambda:=\partial_t\nu_{,\theta}-\partial_\theta\nu_{,t}=\kappa\bigl(-\ell_{,t\theta}+\partial_t(\pi\Phi_{,\theta})-\partial_\theta(\mathcal H+Q)\bigr)+O(\kappa^2)=-\kappa\bigl(f\,\Phi_{,\theta}+X_{,\theta}\bigr)+O(\kappa^2).
+$$
+Der $Q$-Term hebt sich zwischen Hamilton- und Lapse-Gleichung weg. Integrabel in erster Ordnung ist das genau für $X=\tilde Q$ mit $\tilde Q_{,\theta}=-f\,\Phi_{,\theta}$. $\tilde Q$ ist periodisch, weil der Zustand translationsinvariant ist: $\oint f\,\Phi_{,\theta}\,d\theta$ ist die Ableitung des gesamten Quantenpotentials $\mathcal Q$ längs der gemeinsamen Drehung aller Modenpaare, in Modenform $\sum_kk\,(x_k\partial_{y_k}\mathcal Q-y_k\partial_{x_k}\mathcal Q)=0$. Dann gelten die lokale Hamilton-Gleichung mit der lokalen Dichte $Q$ und der klassische Impulsconstraint; nichtlokal sind die Spannung $p^Q_\theta$ und die Lapse, $\ell_{,t}=-(Q-\tilde Q)$. Die lokale Wahl $X=Q$ gibt $\ell_{,t}=0$ und lässt den Defekt $\mathcal D$ des konformen Falls stehen. Für ein ultralokales $Q=g(q)$ liefert die Schließung bis auf eine Konstante $X=-Q$, also die Potentialform $p_\theta=-\rho$. Entlang exakter Bohmscher Vakuumbahnen (Hankel-Moden mit 4, 8 und 16 Modenpaaren, ausgewertet bei $t=1{,}7$) verschwindet der Rest erster Ordnung mit Schließung bis auf relative $4\cdot10^{-16}$; ohne Schließung ist er gleich dem Tor $\mathcal D/\kappa$. Entscheidungstor 1 fällt positiv aus: Die Bilanz schließt in erster Ordnung mit $\rho_Q=Q$, $p^Q_\theta$ aus der $\theta$-Bilanz und $p^Q_\perp$ aus der $t$-Bilanz. *Prüfung und formaler Beleg:* `work/phase33_bianchi_schliessung.py` prüft die Jet-Algebra (8 Prüfungen, `all_pass`, drei Gegenproben); `work/phase46_nachpruefung_phase8.py` leitet die erste Ordnung aus der Lapse-Metrik her und prüft sie entlang der Bohmschen Bahnen (Gruppen N2 und N3). *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyBianchiSchliessung.lean` (`defekt_lapse_erste_ordnung`, `schliessung_iff`: Jet-Form; `nullmode_notwendig`, `nullmode_periodisch`: Periodizität der Stammfunktion; `translation_nullmode`: verschwindende Ableitung einer konstanten Funktion; `potential_schliessung`); KernelAccepted, Axiomenaudit bestanden. Die Herleitung der ersten Ordnung aus der Metrik ist nicht formalisiert.
+
+**Globale Impulsbedingung bei $O(\kappa^2)$ (Entscheidungstor 2).** *Fragestellung.* Periodisch ist $\nu$ nur, wenn $\oint\nu_{,\theta}\,d\theta=0$. Wegen $\oint\lambda_{,\theta}/\lambda\,d\theta=0$ ist $\oint\nu_{,\theta}\,d\theta=\kappa K$ mit
+
+$$
+K:=\oint\lambda\,\pi\,q_{,\theta}\,d\theta,
+$$
+
+dem Null-Fourier-Anteil des Impulsconstraints, und $\kappa\dot K=\oint\mathcal D_\lambda\,d\theta$. Nach der Schließung erster Ordnung ist $\mathcal D_\lambda=O(\kappa^2)$; zu prüfen ist, ob $\oint\nu_{,\theta}\,d\theta$ bei $O(\kappa^2)$ verschwindet.
+
+*Zeitableitung von $K$.* Die Impulsbilanz mit Lapse gibt $\partial_t(\pi q_{,\theta})=2\lambda_{,\theta}\mathcal H+\lambda\mathcal H_{,\theta}-F\,q_{,\theta}$ mit $F=\delta\mathcal Q_\lambda/\delta q$. Mit $\lambda$ multipliziert ist der Lapse-Anteil die Totalableitung $(\lambda^2\mathcal H)_{,\theta}$, denn
+
+$$
+\oint\lambda^2\mathcal H_{,\theta}\,d\theta=-2\oint\lambda\lambda_{,\theta}\mathcal H\,d\theta,
+$$
+
+und es bleibt
+
+$$
+\dot K=\oint\lambda_{,t}\,\pi\,q_{,\theta}\,d\theta-\oint\lambda\,F\,q_{,\theta}\,d\theta .
+$$
+
+*Auswertung.* Zur Anfangszeit $t_0$ sei $\lambda(t_0,\cdot)$ räumlich konstant (durch Reparametrisierung immer erreichbar), etwa gleich $1$ (ein anderer konstanter Wert gibt nur einen positiven Faktor), und der Zustand das translationsinvariante Vakuum. Dann ist $\oint F\,q_{,\theta}\,d\theta=0$, und mit $\lambda_{,t}=-\kappa(Q-\tilde Q)+O(\kappa^2)$ folgt
+
+$$
+\dot K(t_0)=-\kappa\oint\bigl(Q-\tilde Q\bigr)\,\pi\,q_{,\theta}\,d\theta+O(\kappa^2).
+$$
+
+Die Schließung erster Ordnung legt $X=\tilde Q$ bis auf eine räumliche Konstante fest, die wegen $\oint\pi q_{,\theta}\,d\theta=0$ nicht eingeht; der Wert hängt also bei $m_Q=0$ von keiner weiteren Wahl ab. Später hilft die Translationsinvarianz nicht mehr: $\oint\lambda F q_{,\theta}\,d\theta$ verschwindet nur bei räumlich konstanter Lapse; für eine Vakuumkonfiguration mit vier Modenpaaren und $\ell=-(Q-\tilde Q)$ ist $\oint\ell\,f\,q_{,\theta}\,d\theta=1{,}27$. Exakt in den Modenamplituden und Breiten gerechnet (Fourier-Algebra) verschwindet $\dot K(t_0)$ für ein und zwei Modenpaare identisch, ab drei Modenpaaren nicht mehr. Sind nur die Kosinusmode $k=1$ (Amplitude $x_1$) und die Sinusmode $k=3$ (Amplitude $y_3$) angeregt, so ist
+
+$$
+\dot K(t_0)=-\kappa\,\frac{\hbar^3x_1^3y_3}{8\pi t_0}\Bigl[b_1\bigl(3a_1^2-2a_1a_3+a_3^2\bigr)-2a_1^2b_3\Bigr],
+$$
+
+bei gleichen Phasenbreiten $b_1=b_3=b$ also $-\kappa\hbar^3b\,x_1^3y_3(a_1-a_3)^2/(8\pi t_0)$: Die Obstruktion entsteht aus der $k$-Abhängigkeit der Breiten $a_k$ und $b_k$. Mit den Hankel-Breiten bei $t_0=\hbar=1$ und $x_1=0{,}7$, $y_3=-0{,}4$ ist $\dot K(t_0)/\kappa=0{,}00903$; eine unabhängige Gitterquadratur bestätigt den Wert. Über 200 nach $|\Psi|^2$ verteilte Vakuumkonfigurationen ist der quadratische Mittelwert von $\dot K(t_0)/\kappa$ gleich $0{,}154$, $1{,}65$, $13{,}1$ und $75{,}4$ bei 4, 8, 16 und 32 Modenpaaren; er wächst mit der Modenzahl und ist proportional zu $\hbar^2$.
+
+*Entscheidungstor 2 fällt negativ aus.* Mit einer Lapse, die aus der Bohmschen Konfiguration bestimmt wird, bleibt $\oint\nu_{,\theta}\,d\theta$ bei $O(\kappa^2)$ nicht null; $\nu$ ist dann nicht mehr periodisch, und es gibt keine globale Gowdy-Geometrie. Das ist eine globale Obstruktion der hybriden Lapse-Kopplung und passt zum Signal-Satz (§23.2). Ein Kandidat für die Abhilfe ist die Einzeit-Fassung (Satz 11, §23.4): Dort bleibt $\lambda\equiv1$, die Quantenspannung wird über die Bilanz lokalisiert, und $\oint\nu_{,\theta}\,d\theta=\kappa\oint\pi q_{,\theta}\,d\theta$ verschwindet für jeden Zustand mit $\widehat K\Psi=0$.
+
+*Prüfung und formaler Beleg.* `work/phase34_globale_impulsbedingung.py` prüft die Zeitableitung von $K$, die partielle Integration, die Translationsinvarianz für eine Mode und die Kinematik von $K$ (11 Prüfungen, fünf Gegenproben, `all_pass`); den Term erster Ordnung berechnet es nicht. Ihn prüft `work/phase46_nachpruefung_phase8.py` (Gruppe N4: exakte Fourier-Algebra für zwei und drei Modenpaare, Gitterquadratur, Born-Ensemble, $\hbar$-Skalierung; die Behauptung $\dot K(t_0)=0$ für drei Modenpaare wird als Gegenprobe verworfen). *Formaler Beleg:* `work/lean/Funktional/Gowdy/GowdyGlobaleImpulsbedingung.lean` (`totalableitung_periode`, `produktregel_hilfe`, `partielle_integration_lapse`, `k_dot_kern_null`: partielle Integration über eine Periode); KernelAccepted, Axiomenaudit bestanden. Die Zusammensetzung zur Gleichung für $\dot K$ und die Auswertung von $\dot K(t_0)$ sind nicht formalisiert.
+
 
 ## 20. Regulierter klassischer Grenzübergang, Bilanz und Konditionierung
 
@@ -5132,109 +5247,583 @@ Kontrolle: T7.1–T7.7 an einer generischen zweidimensionalen Metrik mit Killing
 Zusammengefasst lautet das verallgemeinerte Bohmsche Gleichungssystem auf $(Q,G)$ mit $U$, $A$, $\xi$, $N(\tau)$ und den Killing-Feldern $K_a$:
 $$
 \begin{aligned}
-&\text{Zustand:} && i\hbar\,\partial_\tau\Psi=N\,\widehat C_\xi\Psi\ \ \text{bzw.}\ \ \widehat C_\xi\Psi=0,\qquad \widehat K_a\Psi=0,\qquad \widehat C_\xi=-\tfrac{\hbar^2}2\bigl(\mathcal D^A\mathcal D_A-\xi\mathcal R_G\bigr)+U,\\
+&\text{Zustand:} && i\hbar\,\partial_\tau\Psi=N\,\widehat C_\xi\Psi-\tfrac{i\hbar}2(\partial_\tau\ln\mu)\Psi\ \ \text{bzw.}\ \ \widehat C_\xi\Psi=0,\qquad \widehat K_a\Psi=0,\qquad \widehat C_\xi=-\tfrac{\hbar^2}2\bigl(\mathcal D^A\mathcal D_A-\xi\mathcal R_G\bigr)+U,\\
 &\text{Polarform:} && \partial_\tau S+N\bigl(\tfrac12G^{AB}P_AP_B+U+Q_\xi\bigr)=0,\qquad Q_\xi=-\tfrac{\hbar^2}2\tfrac{\Delta_GR}{R}+\tfrac{\hbar^2\xi}2\mathcal R_G,\qquad P_A=\partial_AS-A_A,\\
 &\text{Strom:} && \partial_\tau R^2+N\nabla_AJ^A=0,\qquad J^A=R^2G^{AB}P_B=\hbar\,G^{AB}\operatorname{Im}(\overline\Psi\mathcal D_B\Psi),\\
 &\text{Führung:} && \dot q^A=N\,G^{AB}P_B+\lambda^a K_a^A\qquad\text{(zusätzliche Regel)},\\
 &\text{Dynamik:} && \tfrac{\mathrm Du_A}{\mathrm ds}=-\partial_A(U+Q_\xi)-\partial_sA_A+F_{AB}u^B,\qquad \mathrm ds=N\,\mathrm d\tau,\\
 &\text{Bilanz:} && \tfrac{\mathrm d}{\mathrm ds}\bigl(\tfrac12G^{AB}P_AP_B+U+Q_\xi\bigr)=\partial_s(U+Q_\xi)-u^A\partial_sA_A,\qquad \tfrac{\mathrm d}{\mathrm ds}(K_a^AP_A)=0\ \text{(invarianter Fall)},\\
-&\text{Dichte:} && \partial_\tau(\mu R^2)+\partial_A(\mu NJ^A)=\mu R^2\,\partial_\tau\ln\mu\quad(\mu=\mu(q,\tau)),\\
-&\text{Blätterung:} && \{C_x+Q_x,C_y+Q_y\}\big|_{p=\mathrm dS}=-G_y^{AB}\partial_BS\,\partial_AQ_x+G_x^{AB}\partial_BS\,\partial_AQ_y,\\
+&\text{Dichte:} && \partial_\tau(\mu R^2)+\partial_A(\mu NJ^A)=0\quad(\mu=\mu(q,\tau),\ \text{Halbdichte-Wahl, Abschnitt 22.12}),\\
+&\text{Blätterung:} && \{C_x+Q_x,C_y+Q_y\}\big|_{p=\mathrm dS}=0\quad\text{(Satz 8a)},\\
+&\text{Integrabilität:} && [v_x,v_y]=-\partial_p\{W_x,W_y\}\big|_{p=\mathrm dS},\qquad \text{wegunabhängig}\iff[v_x,v_y]=0\quad\text{(Satz 8)},\\
+&\text{Rückwirkung:} && G_{\mu\nu}=\kappa\bigl(T^{\mathrm{cl}}_{\mu\nu}+T^{Q}_{\mu\nu}\bigr),\qquad \nabla^{\mu}T^{Q}_{\mu\nu}=-\mathfrak f\,\partial_{\nu}q\quad\text{(Satz 9)},\\
 &\text{Äquivarianz:} && \rho=|\Psi|^2\ \text{bezüglich}\ \mu\,\mathrm d^Dq\ \text{bleibt erhalten}.
 \end{aligned}
 $$
 
-**Status jeder Zeile.** Zustandsgleichung und Operatorordnung sind *gewählt*; die Wahl $\xi=\xi_D$ ist durch Satz 6 als die lapse-invariante ausgezeichnet, aber nicht aus der klassischen Theorie erzwungen. Polarform und Strom sind *hergeleitet* (Sätze 1, 2), die Führung ist *zusätzliche Regel* mit der in §22.4 genannten Nichteindeutigkeit, Dynamik und Bilanz sind *hergeleitet* (Sätze 4, 5, 7), Äquivarianz ist *hergeleitet* auf $\mathcal G$ (Satz 3), ihre globale Gültigkeit *nur für den in [Berndl1995; TeufelTumulka2005] behandelten Fall bewiesen*. Die beiden Zeilen Dichte und Blätterung sind durch die Erweiterungen §22.12 und §22.13 entstanden: Bei zeitabhängiger Konfigurationsmetrik ist die Dichtegleichung die einzige geänderte Zeile, und die Blätterungsunabhängigkeit ist keine Äquivalenzaussage, sondern ein Parallelitätskriterium.
+**Status jeder Zeile.** Zustandsgleichung und Operatorordnung sind *gewählt*; die Wahl $\xi=\xi_D$ ist durch Satz 6 als die lapse-invariante ausgezeichnet, aber nicht aus der klassischen Theorie erzwungen. Polarform und Strom sind *hergeleitet* (Sätze 1, 2), die Führung ist *zusätzliche Regel* mit der in §22.4 genannten Nichteindeutigkeit, Dynamik und Bilanz sind *hergeleitet* (Sätze 4, 5, 7), Äquivarianz ist *hergeleitet* auf $\mathcal G$ (Satz 3), ihre globale Gültigkeit *nur für den in [Berndl1995; TeufelTumulka2005] behandelten Fall bewiesen*. Die Zeilen Dichte und Blätterung sind durch die Erweiterungen §22.12 und §22.13 entstanden: Bei zeitabhängiger Konfigurationsmetrik erhält die Zustandsgleichung das Halbdichte-Zusatzglied (*gewählt*, damit Norm und Born-Dichte zum Maß des Operators passen), und die zweite Gleichung von Satz 4 den Zusatzterm $(\partial_sG^{AB})P_B$ (*hergeleitet*). Die Blätterungszeile hält Satz 8a fest; das Kriterium der Wegunabhängigkeit folgt in §22.13. Die Rückwirkungszeile ist Satz 9 (§22.14): Die Bilanz für $T^{Q}$ ist notwendig und damit *hergeleitet*; welche Quantenspannung sie erfüllt, ist *gewählt* (Gowdy-Instanzen: Rückwirkungsabschnitt, Abschnitt zur dynamischen Lapse, Satz 11 in §23.4).
 
 **Statustabelle des endlichen Kernsystems.** Die Tabelle führt jede Zeile mit ihrem Herleitungsstatus, ihrer Voraussetzung, ihrem Prüfskript und ihrem formalen Kern zusammen.
 
-| Zeile | Status | Voraussetzung | Prüfskript | Lean-Kern |
+| Zeile | Status | Voraussetzung | Prüfskript (Gegenproben) | Lean-Kern |
 |---|---|---|---|---|
-| Zustandsgleichung, Operatorordnung | gewählt | (V1)–(V6) | `phase12` | `KonformeOperatorordnung` |
-| Polarform | hergeleitet (Satz 2) | $R\ne0$ auf $\mathcal G$ | `phase12` | `KovariantePolarzerlegung` |
-| Stromidentität | hergeleitet (Satz 1) | — | `phase12` | `KovarianteStromidentitaet` |
-| Führung | zusätzliche Regel | — | `phase12` | `KovarianteAequivarianz` |
-| Dynamik | hergeleitet (Satz 4) | Glattheit von $P$ | `phase12` | `KovarianteBewegung` |
-| Bilanz | hergeleitet (Satz 5) | Autonomie von $W$, $U$, $A$ | `phase12` | `KovarianteBewegung` |
-| Killing-Constraints | hergeleitet (Satz 7) | Killing-Felder, freie Wirkung | `phase12` | `KillingConstraints` |
-| Lapse-Reskalierung | hergeleitet (Satz 6) | $\xi=\xi_D$ | `phase12` | `KonformeOperatorordnung` |
-| Dichtegleichung und Gewicht | hergeleitet (§22.12) | $\mu=\mu(q,\tau)$ | `phase23` | `QuadratischeConstraintsBlaetterung` |
-| Verträglichkeit mehrerer Constraints | hergeleitet (Satz 8a) | beide Hamilton-Jacobi-Identitäten | `phase23` | `QuadratischeConstraintsBlaetterung` |
-| Blätterungsunabhängigkeit | Parallelitätskriterium; Äquivalenz widerlegt | — | `phase23` | `QuadratischeConstraintsBlaetterung` |
-| Gowdy-Instanz: Träger, Eichung, Moden | hergeleitet und gewählt | Flächenzeit-Blätterung, Modenabschneidung | `phase21`, `phase22` | `GowdyAlgebra`, `GowdyEichung` |
-| Gowdy-Instanz: Quantisierung und Führung | hergeleitet und gewählt | masseloses Feld, $N=1$ im Modesektor | `phase24` | — |
+| Zustandsgleichung, Operatorordnung | gewählt | (V1)–(V6); bei $\mu(q,\tau)$ Halbdichte-Zusatzglied | `phase12` (—), `phase25` (6) | `KonformeOperatorordnung`, `ZeitabhaengigeMetrik` |
+| Polarform | hergeleitet (Satz 2) | $R\ne0$ auf $\mathcal G$ | `phase12` (—) | `KovariantePolarzerlegung` |
+| Stromidentität | hergeleitet (Satz 1) | — | `phase12` (—) | `KovarianteStromidentitaet` |
+| Führung | zusätzliche Regel | — | `phase12` (—) | `KovarianteAequivarianz` |
+| Dynamik | hergeleitet (Satz 4) | Glattheit von $P$; bei $G(q,\tau)$ Zusatzterm $(\partial_sG^{AB})P_B$ | `phase12` (—), `phase25` (6) | `KovarianteBewegung`, `ZeitabhaengigeMetrik` |
+| Bilanz | hergeleitet (Satz 5) | Autonomie von $W$, $U$, $A$ | `phase12` (—) | `KovarianteBewegung` |
+| Killing-Constraints | hergeleitet (Satz 7) | Killing-Felder, freie Wirkung | `phase12` (—) | `KillingConstraints` |
+| Lapse-Reskalierung | hergeleitet (Satz 6) | $\xi=\xi_D$ | `phase12` (—) | `KonformeOperatorordnung` |
+| Dichte und Norm | gewählt (Halbdichte), hergeleitet (§22.12) | $\mu=\mu(q,\tau)$ | `phase25` (6), `phase23` (—) | `ZeitabhaengigeMetrik`, `QuadratischeConstraintsBlaetterung` |
+| Klammer auf dem Graphen | hergeleitet (Satz 8a) | beide Hamilton-Jacobi-Identitäten | `phase29` (3), `phase25` (6) | `MehrzeitenIntegrabilitaet`, `QuadratischeConstraintsBlaetterung` |
+| Integrabilität der Mehrzeitenführung | hergeleitet (Satz 8) | alle Hamilton-Jacobi-Identitäten, knotenfreies Gebiet | `phase29` (3) | `MehrzeitenIntegrabilitaet` |
+| Rückwirkung | Bilanz hergeleitet (Satz 9, notwendig); Quantenspannung gewählt | Bianchi-Identität, Bohmsche Feldgleichung | `phase30` (4), `phase46` (9) | `BianchiVertraeglichkeit`, `GowdyBianchiBilanz` |
+| Gowdy: Träger und Eichung | hergeleitet; Flächenzeit gewählt | $V=0$, $R=t$ | `phase26` (10), `phase22` (4), `phase21` (3) | `GowdyIntegrabilitaet`, `GowdyEichung`, `GowdyAlgebra` |
+| Gowdy: Quantisierung und Führung | hergeleitet; Vakuum gewählt | Modenabschneidung, $w=H_0^{(1)}(kt)$ | `phase27` (6), `phase24` (3) | `GowdyGaussBreite` |
+| Gowdy: Rückwirkung | hergeleitet; Tor: $\mathcal D\neq0$, die $\theta$-Bilanz von Satz 9 | Ansatz der Bohmschen $\nu$-Gleichungen, lokale Quantenpotentialdichte | `phase28` (3), `phase46` (9) | `GowdyIntegrabilitaet`, `GowdyBianchiBilanz` |
+| Gowdy: UV-Glättung | hergeleitet: geglättet endlich, punktweise divergent | Testfunktion mit $\sum n^3\lvert\hat g_n\rvert^2<\infty$ (Energie) bzw. $\sum n^5\lvert\hat g_n\rvert^2<\infty$ (Defekt) | `phase31` (4) | `GowdyGlaettung` |
+| Gowdy: Flächenblätterung, dynamische Lapse | hergeleitet; $R=t$ mit dynamischem $\lambda$; aus den Bahnen bestimmt eine hybride Kopplung (§23.2) | Metrik mit $\lambda(t,\theta)$; $V\neq0$ verlangt dynamisches $\lambda$ | `phase32` (4), `phase46` (9) | `GowdyFlaechenLapse` |
+| Gowdy: Bianchi-Schließung 1. Ordnung | hergeleitet; Tor 1 positiv | Lapse-Störung $\lambda=1+\kappa\ell$, Bohmsche Gleichung, nichtlokale Spannung $X=\tilde Q$ | `phase33` (3), `phase46` (9) | `GowdyBianchiSchliessung` |
+| Gowdy: globale Impulsbedingung | Tor 2 negativ: $\oint\nu_{,\theta}\,d\theta\neq0$ bei $O(\kappa^2)$ ab drei Modenpaaren | Lapse aus der Bohmschen Konfiguration, Schließung erster Ordnung | `phase34` (5), `phase46` (9) | `GowdyGlobaleImpulsbedingung` (partielle Integration) |
+| Gowdy: Blätterungsunabhängigkeit | im Vakuumzustand verletzt (Satz 8) | Gauß-Quantenpotentialdichte | `phase29` (3) | `MehrzeitenIntegrabilitaet` |
+
+Die Zahl in Klammern nennt die erkannten Gegenproben; `phase12` und `phase23` sind ältere Skripte ohne Gegenproben.
+
+**Feldtheoretische Instanz im Gowdy-Träger.** Mit den Abschnitten nach §19.25 lautet die Instanz des Systems:
+$$
+\begin{aligned}
+&\text{Träger:} && g=e^{2\nu}(-dt^2+d\theta^2)+t\,(e^Pdx^2+e^{-P}dy^2),\quad V=0,\quad q_P=P/\sqrt{2\kappa},\ q_\Phi=\Phi,\\
+&\text{Zustand:} && i\hbar\,\partial_t\Psi=\sum_f\sum_{k\le K}\widehat H_{f,k}\Psi,\quad \widehat H_k=-\tfrac{\hbar^2}{2t}\partial_{x_k}^2+\tfrac{tk^2}{2}x_k^2,\quad \widehat K\Psi=0,\\
+&\text{Vakuum:} && A_k=-\tfrac{it}{\hbar}\,\dot w_k/w_k,\quad w_k=H_0^{(1)}(kt),\\
+&\text{Führung:} && \dot x_k=\partial_{x_k}S/t,\quad x_k(t)=x_k(t_0)\,\rho_k(t)/\rho_k(t_0),\quad \rho_k=|w_k|,\\
+&\text{Quantenpotential:} && Q(\theta)=\tfrac{\hbar^2}{2t}\bigl[\textstyle\sum_ka_ke_k^2-F^2\bigr],\quad F=\sum_ka_kx_ke_k,\\
+&\text{Rückwirkung:} && \nu_{,t}=-\tfrac1{4t}+\kappa\textstyle\sum_f(\mathcal H_f+Q_f),\quad \nu_{,\theta}=\kappa\sum_f\pi_fq_f',\\
+&\text{Tor:} && \partial_t\nu_{,\theta}-\partial_\theta\nu_{,t}=\tfrac{\kappa\hbar^2}{t}\textstyle\sum_f\bigl(q_f'G_f+F_fF_f'\bigr)\neq0\quad(\lambda\equiv1),\\
+&\text{Bilanzform:} && \mathcal D=-\kappa\,t\,e^{2\nu}\nabla^{\mu}T_{\mu\theta}=-\kappa\textstyle\sum_f\bigl(f_f\,q_f'+Q_{f,\theta}\bigr)\quad\text{(Satz 9)}.
+\end{aligned}
+$$
+Konsistent wird diese Instanz nur mit einer gewählten Zuordnung des Rückwirkungsabschnitts: ausgezeichnete Flächenzeit mit Rest im Impulsconstraint oder nichtlokale Energiedichte mit Rest in der lokalen Hamilton-Gleichung. Die nichtlokale Energiedichte ist die Lokalisierung der Einzeit-Fassung, die in diesem Träger alle Einstein-Gleichungen exakt erfüllt (Satz 11, §23.4). Eine dynamische Lapse, die aus der Bohmschen Konfiguration bestimmt wird, schließt die Bilanz nur in erster Ordnung; bei $O(\kappa^2)$ verletzt sie die globale Impulsbedingung (Abschnitt „Flächenblätterung mit dynamischer Lapse und Bianchi-Schließung im Gowdy-Träger“).
 
 **Rückführungen.** (a) Teilchen (§2): $Q=\mathbb R^{3N}$, $G=\operatorname{diag}(m_k\mathbb 1_3)$, $A=0$, $\xi$ beliebig ($\mathcal R=0$), $N=1$: $-\tfrac{\hbar^2}{2}\Delta_G=-\sum_k\tfrac{\hbar^2}{2m_k}\nabla_k^2$ (T10.1); mit $A=e\,\mathbf A$ ergibt sich das Teilchen im Magnetfeld. (b) Endliches Modell (§6): $A=0$, $\xi=0$, $\Gamma^{AB}=G^{AB}$, $\varrho=\mu$. (c) Homogener Minisuperspace (§7–9): $G=M^{(n)}$, $U=e^{3\alpha}\mathcal U$, $A=0$; für $n=1$ ist $\Delta_M=\beta e^{-3\alpha}(-\partial_\alpha^2+\partial_\phi^2)$ ohne erste Ableitungen und $\mathcal R_M=0$, $\xi_2=0$ (T10.2, T10.3), die Führung ist $\dot\alpha=-\beta e^{-3\alpha}S_\alpha$, $\dot\phi=\beta e^{-3\alpha}S_\phi$ (T10.4); für $n\ge2$ ist §9 der Fall $\xi=0$. (d) Feldmoden auf festem Hintergrund (§4): $G$ die Massenmatrix der Moden, $\tau=t$, $N=1$. (e) Die Austauschbilanz von §8.3 und §10.3 ist die Aufspaltung der Bilanz in Satz 5 nach klassischem und Quantenanteil von $W$.
 
 ### 22.10 Formaler Kern und Prüfungen
 
-`work/phase12_verallgemeinertes_system.py` prüft alle Sätze dieses Kapitels mit exakter symbolischer Rechnung (sympy) an generischen Metriken, Potentialen, Eichfeldern und Konformfaktoren beziehungsweise an nichtflachen Testmetriken für die Krümmungsformel; das Ergebnispapier meldet $76$ von $76$ bestandenen Prüfungen, `all_pass` wahr, Laufzeit rund $1593\,\mathrm s$. Eine Prüfung ist dort nur dann bestanden, wenn die Differenz beider Seiten nach Normalisierung identisch $0$ ist; numerische Toleranzen gibt es nicht. Die formalen Belege liegen in `work/lean/Funktional/Synthese/`; alle Module bestehen die Kernprüfung und hängen ausschließlich von `propext`, `Classical.choice` und `Quot.sound` ab. Formalisiert ist in endlicher Dimension, punktweise in Jet-Form (die Werte der ersten und zweiten partiellen Ableitungen an einem Punkt sind Daten, die verwendeten Produkt- und Kettenregeln sind durch eigene Ableitungslemmata entlang von Koordinatenlinien abgesichert) und mit den Voraussetzungen von §22.1 als expliziten Hypothesen: Satz 1 mit Eichpotential, Krümmungskopplung, Residuum und Vorzeichen (`KovarianteStromidentitaet.lean`); Satz 2 mit der Trennung in Hamilton-Jacobi- und Kontinuitätsgleichung und $J^A=R^2G^{AB}P_B$ (`KovariantePolarzerlegung.lean`); die Führung als Hamilton-Geschwindigkeit, T3.1, T3.2 und Satz 3 entlang einer Bahn auf einem offenen Intervall (`KovarianteAequivarianz.lean`); beide Gleichungen von Satz 4, die Bilanz von Satz 5, das mechanische erste Integral mit Zusatzterm $\partial_sW$ und $\dot E=-3HE$ (`KovarianteBewegung.lean`), mit der Metrikverträglichkeit des Levi-Civita-Zusammenhangs als Hypothese; Satz 6 mit Driftformel, Defektterm, Äquivalenz bei $\xi=\xi_D$, Quantenpotential, Gewichtsinvarianzen, klassischer Invarianz und den Minisuperspace-Folgerungen (`KonformeOperatorordnung.lean`), mit der Krümmungsformel für $\Omega^2G$ als Hypothese; aus Satz 7 die Divergenzfreiheit der Killing-Felder, Teil 2, die Kontinuitätsaussage von Teil 3, Teil 4, der Abschluss der Generatoren erster Ordnung sowie T7.8, T7.9 und T7.12 (`KillingConstraints.lean`). Die Koeffizientenidentitäten der konformen Kopplung, die Gewichtsbilanzen und die Aufhebung der Dispersionsverschiebung stehen zusätzlich in `GeneralizedBohmCore.lean`. Die Erweiterung auf die zeitabhängige Konfigurationsmetrik $G(q,\tau)$ und Satz 8 steht in `work/phase23_kapitel22_erweiterung.py` (22 von 22 Prüfungen, `all_pass`) und in `work/lean/Funktional/Synthese/QuadratischeConstraintsBlaetterung.lean` (`dichte_gewicht`, `normbilanz`, `jacobi_zwei_dim`, `klammer_quadratisch`, `fuehrung_proportional` und die beiden Gegenbeispiele); dort gehen die Ableitungen als Jets ein, und die Symmetrie von $S_{AB}$ ist nicht formalisiert; das Modul besteht die Kernprüfung (`KernelAccepted`) mit bestandenem Axiomenaudit und hängt ausschließlich von `propext`, `Classical.choice` und `Quot.sound` ab. Nicht formal geprüft sind die Krümmungsformel und Krümmungsskalare aus Metriken, die Vertauschung eines Killing-Felds mit $\Delta_G$ (Satz 7, Teil 1), die Unabhängigkeit der Quotientenbahn vom Shift (Satz 7, Teil 3), die Identität T5.3, die mehrkomponentige Stromidentität T9.1, die Rückführungen von §22.9 sowie alle Existenz-, Regularitäts- und globalen Aussagen.
+`work/phase12_verallgemeinertes_system.py` prüft alle Sätze dieses Kapitels mit exakter symbolischer Rechnung (sympy) an generischen Metriken, Potentialen, Eichfeldern und Konformfaktoren beziehungsweise an nichtflachen Testmetriken für die Krümmungsformel; das Ergebnispapier meldet $76$ von $76$ bestandenen Prüfungen, `all_pass` wahr, Laufzeit rund $1593\,\mathrm s$. Eine Prüfung ist dort nur dann bestanden, wenn die Differenz beider Seiten nach Normalisierung identisch $0$ ist; numerische Toleranzen gibt es nicht. Die formalen Belege liegen in `work/lean/Funktional/Synthese/`; alle Module bestehen die Kernprüfung und hängen ausschließlich von `propext`, `Classical.choice` und `Quot.sound` ab. Formalisiert ist in endlicher Dimension, punktweise in Jet-Form (die Werte der ersten und zweiten partiellen Ableitungen an einem Punkt sind Daten, die verwendeten Produkt- und Kettenregeln sind durch eigene Ableitungslemmata entlang von Koordinatenlinien abgesichert) und mit den Voraussetzungen von §22.1 als expliziten Hypothesen: Satz 1 mit Eichpotential, Krümmungskopplung, Residuum und Vorzeichen (`KovarianteStromidentitaet.lean`); Satz 2 mit der Trennung in Hamilton-Jacobi- und Kontinuitätsgleichung und $J^A=R^2G^{AB}P_B$ (`KovariantePolarzerlegung.lean`); die Führung als Hamilton-Geschwindigkeit, T3.1, T3.2 und Satz 3 entlang einer Bahn auf einem offenen Intervall (`KovarianteAequivarianz.lean`); beide Gleichungen von Satz 4, die Bilanz von Satz 5, das mechanische erste Integral mit Zusatzterm $\partial_sW$ und $\dot E=-3HE$ (`KovarianteBewegung.lean`), mit der Metrikverträglichkeit des Levi-Civita-Zusammenhangs als Hypothese; Satz 6 mit Driftformel, Defektterm, Äquivalenz bei $\xi=\xi_D$, Quantenpotential, Gewichtsinvarianzen, klassischer Invarianz und den Minisuperspace-Folgerungen (`KonformeOperatorordnung.lean`), mit der Krümmungsformel für $\Omega^2G$ als Hypothese; aus Satz 7 die Divergenzfreiheit der Killing-Felder, Teil 2, die Kontinuitätsaussage von Teil 3, Teil 4, der Abschluss der Generatoren erster Ordnung sowie T7.8, T7.9 und T7.12 (`KillingConstraints.lean`). Die Koeffizientenidentitäten der konformen Kopplung, die Gewichtsbilanzen und die Aufhebung der Dispersionsverschiebung stehen zusätzlich in `GeneralizedBohmCore.lean`. Die Erweiterung auf die zeitabhängige Konfigurationsmetrik $G(q,\tau)$ und Satz 8 steht in `work/phase23_kapitel22_erweiterung.py` (20 von 20 Prüfungen nach Berichtigung der Gruppe D, `all_pass`) und `work/phase25_reparatur.py` und in `work/lean/Funktional/Synthese/QuadratischeConstraintsBlaetterung.lean` (`dichte_gewicht`, `normbilanz`, `jacobi_zwei_dim`, `klammer_quadratisch` für die klassische Klammer, `gleiche_metrik_gleiches_potential`, `fuehrung_proportional`), ergänzt durch `work/lean/Funktional/Synthese/ZeitabhaengigeMetrik.lean` (Zusatzterm von Satz 4, Halbdichte) und `work/lean/Funktional/Synthese/MehrzeitenIntegrabilitaet.lean` (Satz 8, Teile 1 und 3, Klammer auf dem Graphen); dort gehen die Ableitungen als Jets ein, und die Symmetrie von $S_{AB}$ ist nicht formalisiert; das Modul besteht die Kernprüfung (`KernelAccepted`) mit bestandenem Axiomenaudit und hängt ausschließlich von `propext`, `Classical.choice` und `Quot.sound` ab. Nicht formal geprüft sind die Krümmungsformel und Krümmungsskalare aus Metriken, die Vertauschung eines Killing-Felds mit $\Delta_G$ (Satz 7, Teil 1), die Unabhängigkeit der Quotientenbahn vom Shift (Satz 7, Teil 3), die Identität T5.3, die mehrkomponentige Stromidentität T9.1, die Rückführungen von §22.9 sowie alle Existenz-, Regularitäts- und globalen Aussagen. Satz 9 (§22.14) steht in `work/lean/Funktional/Synthese/BianchiVertraeglichkeit.lean`, seine Gowdy-Instanz in `work/lean/Funktional/Gowdy/GowdyBianchiBilanz.lean`; die Prüfskripte dazu sind `work/phase30_bianchi_bilanz.py` bis `work/phase34_globale_impulsbedingung.py` und die Nachprüfung `work/phase46_nachpruefung_phase8.py`.
 
 ### 22.11 Reichweite und offene Punkte
 
-Bewiesen sind lokale und algebraische Aussagen über einen endlichdimensionalen Konfigurationsraum. Offen bleiben: (i) die globale Existenz geführter Bahnen für indefinite Konfigurationsmetriken und für die Constraintform, für die die Sätze von [Berndl1995; TeufelTumulka2005] nicht unmittelbar gelten; (ii) die funktionale Fassung von Satz 6, in der $\mathcal R_G$ der unendlichdimensionalen DeWitt-Supermetrik ohne Regularisierung nicht definiert ist; (iii) die Verträglichkeit von Lapse-Unabhängigkeit und Impulsconstraint im inhomogenen Fall, die in der vollen Theorie bekanntlich scheitert [Shtanov1996] und hier nur im Killing-Fall gesichert ist; (iv) eine physikalische Begründung zwischen $\xi=0$ und $\xi=\xi_D$ jenseits der Lapse-Kovarianz; (v) für mehrkomponentige Zustände eine geschlossene Bewegungsgleichung (nur die Stromidentität gilt allgemein). Das System dieses Kapitels ersetzt keine Herleitung der vollen Funktionaltheorie; es legt aber fest, welche Teile jeder endlichen Trunkierung — Minisuperspace, Modenturm, gekoppelte Moden — hergeleitet, welche gewählt und welche nachzuweisen sind.
+Bewiesen sind lokale und algebraische Aussagen über einen endlichdimensionalen Konfigurationsraum. Offen bleiben: (i) die globale Existenz geführter Bahnen für indefinite Konfigurationsmetriken und für die Constraintform, für die die Sätze von [Berndl1995; TeufelTumulka2005] nicht unmittelbar gelten; (ii) die funktionale Fassung von Satz 6, in der $\mathcal R_G$ der unendlichdimensionalen DeWitt-Supermetrik ohne Regularisierung nicht definiert ist; (iii) die Verträglichkeit von Lapse-Unabhängigkeit und Impulsconstraint im inhomogenen Fall, die in der vollen Theorie bekanntlich scheitert [Shtanov1996] und hier nur im Killing-Fall gesichert ist; im Gowdy-Träger ist sie für den Bohmschen Vakuumzustand nach Satz 8 und dem Integrabilitätstor des Rückwirkungsabschnitts verletzt, und eine aus den Bahnen bestimmte dynamische Lapse verletzt bei $O(\kappa^2)$ die globale Impulsbedingung; exakt widerspruchsfrei ist dort die Einzeit-Fassung mit ausgezeichneter Flächenzeit (Satz 11); (iv) eine physikalische Begründung zwischen $\xi=0$ und $\xi=\xi_D$ jenseits der Lapse-Kovarianz; (v) für mehrkomponentige Zustände eine geschlossene Bewegungsgleichung (nur die Stromidentität gilt allgemein). Das System dieses Kapitels ersetzt keine Herleitung der vollen Funktionaltheorie; es legt aber fest, welche Teile jeder endlichen Trunkierung — Minisuperspace, Modenturm, gekoppelte Moden — hergeleitet, welche gewählt und welche nachzuweisen sind.
 
 ### 22.12 Zeitabhängige Konfigurationsmetrik $G(q,\tau)$: Dichte, Norm und Äquivarianz
 
-**Fragestellung.** Die Sätze 1 bis 5 sind für eine feste Metrik formuliert; die Voraussetzung (V1) in §22.1 lässt keine $\tau$-Abhängigkeit von $G_{AB}$ zu. Das Gowdy-Modell dieses Kapitels hat dagegen zeitabhängige Massenfaktoren: Nach der Flächenzeit-Blätterung $e^{b+c}=t$ hängt die reduzierte Konfigurationsmetrik von der Zeit ab, ebenso die DeWitt-Metrik der Moden. Dieser Abschnitt erweitert die Kette auf $G_{AB}=G_{AB}(q,\tau)$ mit Volumendichte $\mu(q,\tau)=\sqrt{|\det G_{AB}(q,\tau)|}$ und legt offen, was sich ändert und was nicht.
+**Fragestellung.** Die Sätze 1 bis 5 sind für eine feste Metrik formuliert; die Voraussetzung (V1) in §22.1 lässt keine $\tau$-Abhängigkeit von $G_{AB}$ zu. Der Gowdy-Träger dieses Kapitels hat dagegen eine zeitabhängige Konfigurationsmetrik: In der Flächenzeit ist je Mode $G^{xx}=1/t$. Dieser Abschnitt erweitert die Kette auf $G_{AB}=G_{AB}(q,\tau)$ mit Volumendichte $\mu(q,\tau)=\sqrt{|\det G_{AB}(q,\tau)|}$ und legt offen, was sich ändert und was nicht.
 
-**Unverändert: Strom- und Polarform.** In der Herleitung von Satz 1 geht $G^{AB}$ nur als symmetrische, reelle kovariante Metrik in die punkweise Rechnung ein; keine Zeile enthält $\partial_\tau G$. Satz 1 und Satz 2 gelten also wörtlich auch für $G(q,\tau)$, und die Führung bleibt $\dot q^A=NG^{AB}(q,\tau)\,\partial_BS$. Ebensowenig geändert ist Satz 4: Die kovariante Bewegungsgleichung benutzt nur die Metrik am Punkt und ihren Levi-Civita-Zusammenhang.
+**Unverändert: Strom- und Polarform.** In der Herleitung von Satz 1 geht $G^{AB}$ nur punktweise als symmetrische, reelle Metrik ein; keine Zeile enthält $\partial_\tau G$. Satz 1 und Satz 2 gelten also wörtlich auch für $G(q,\tau)$, und die Führung bleibt $\dot q^A=NG^{AB}(q,\tau)\,\partial_BS$.
 
-**Geändert: Dichtegleichung und Norm.** Der Maßfaktor ist jetzt selbst zeitabhängig. Aus $\partial_\tau R^2+N\nabla_AJ^A=0$ und $\nabla_AJ^A=\mu^{-1}\partial_A(\mu J^A)$ folgt die Punktidentität
+**Geändert: die zweite Gleichung von Satz 4.** Die erste Gleichung von Satz 4 betrifft den Kovektor $u_A=P_A$ und bleibt bestehen. Die zweite erhält bei zeitabhängiger Metrik einen Zusatzterm, weil $\mathrm d(G^{AB}P_B)/\mathrm ds$ die Ableitung $\partial_sG^{AB}$ enthält:
+$$
+\frac{\mathrm d^2q^A}{\mathrm ds^2}+\Gamma^A_{BC}\frac{\mathrm dq^B}{\mathrm ds}\frac{\mathrm dq^C}{\mathrm ds}=G^{AB}\frac{\mathrm Du_B}{\mathrm ds}+\bigl(\partial_sG^{AB}\bigr)P_B .
+$$
+Kontrolle am Gowdy-Träger: Mit $G^{xx}=1/t$ und $P=t\dot x$ gibt der Zusatzterm $-\dot x/t$, also die Modengleichung $\ddot x+\dot x/t+k^2x=0$; ohne ihn entstünde $\ddot x+k^2x=0$. *Berichtigung:* Die frühere Fassung dieses Abschnitts nannte Satz 4 unverändert; das gilt nur für die erste Gleichung.
 
-$$\partial_\tau(\mu R^2)+\partial_A(\mu NJ^A)=\mu\,\partial_\tau R^2+N\,\partial_A(\mu J^A)+\mu R^2\,\partial_\tau\ln\mu,$$
+**Wahl der Norm: Halbdichte.** Bei zeitabhängiger Volumendichte ist der Operator $\widehat C_\xi$ für jedes $\tau$ symmetrisch bezüglich $\mu(\tau)\,\mathrm d^Dq$, die Entwicklung $i\hbar\partial_\tau\Psi=N\widehat C_\xi\Psi$ erhält diese Norm aber nicht:
+$$
+\partial_\tau(\mu R^2)+\partial_A(\mu NJ^A)=\mu R^2\,\partial_\tau\ln\mu,\qquad \partial_\tau\ln\mu=\tfrac12G^{AB}\partial_\tau G_{AB}.
+$$
+Gewählt wird die unitäre Fassung
+$$
+i\hbar\,\partial_\tau\Psi=N\widehat C_\xi\Psi-\frac{i\hbar}{2}\,(\partial_\tau\ln\mu)\,\Psi ,
+$$
+gleichwertig: Die Halbdichte $\tilde\Psi=\mu^{1/2}\Psi$ entwickelt sich mit dem in $\mathrm d^Dq$ symmetrischen Operator $\mu^{1/2}N\widehat C_\xi\mu^{-1/2}$. Dann gilt exakt
+$$
+\partial_\tau(\mu R^2)+\partial_A(\mu NJ^A)=0 ,
+$$
+die Norm in $\mu\,\mathrm d^Dq$ ist erhalten, und $\rho=\mu|\Psi|^2$ ist die Born-Dichte bezüglich $\mathrm d^Dq$. Begründung der Wahl: Nur so fallen das Maß, in dem der Operator symmetrisch ist, die Normerhaltung und die Born-Dichte zusammen. Das Zusatzglied ist rein imaginär; Hamilton-Jacobi-Gleichung, Quantenpotential und Führung bleiben unverändert. Hängt $\mu$ nicht von $q$ ab, so ist es nur eine Normierungsfunktion der Zeit, und $\mu|\Psi|^2$ ist zur Koordinatendichte $|\Psi|^2$ proportional; im Gowdy-Träger fallen beide Wahlen daher zusammen. *Berichtigung:* Die frühere Fassung untersuchte nur die Umskalierung $\Psi\mapsto\mu^{-1/2}\Psi$ und schloss daraus, die Quelle lasse sich nicht beseitigen; mit $\mu^{+1/2}$ ist das der Fall.
 
-also auf der Kontinuitätsfläche
+**Äquivarianz.** Mit der Halbdichte-Wahl ist $\rho=\mu|\Psi|^2$ eine Transportdichte, $\partial_\tau\rho+\partial_A(\rho\,v^A)=0$ mit $v^A=NJ^A/R^2$, und Satz 3 gilt wörtlich: Für eine transportierte Ensembledichte ist der Quotient zu $\mu|\Psi|^2$ entlang jeder geführten Bahn konstant.
 
-$$\partial_\tau(\mu R^2)+\partial_A(\mu NJ^A)=\mu R^2\,\partial_\tau\ln\mu,\qquad
-\partial_\tau\ln\mu=\tfrac12G^{AB}\partial_\tau G_{AB}.$$
+**Prüfung.** `work/phase25_reparatur.py` prüft in den Gruppen R5 und R6 den Zusatzterm von Satz 4 am Gowdy-Modus und die Maßkontinuität mit Zusatzglied für $q$- und $\tau$-abhängiges $\mu$ exakt symbolisch, jeweils mit einer Gegenprobe ohne den Zusatzterm. `work/phase23_kapitel22_erweiterung.py` prüft die Jacobi-Formel und die Punktidentität ohne Zusatzglied. *Formaler Beleg:* `work/lean/Funktional/Synthese/ZeitabhaengigeMetrik.lean` (`zerlegung`, `geschwindigkeit_ableitung`, `gowdy_kontrolle`, `halbdichte`) und `work/lean/Funktional/Synthese/QuadratischeConstraintsBlaetterung.lean` (`dichte_gewicht`, `normbilanz`, `jacobi_zwei_dim`). Die Ableitungen gehen als Jets ein; Glattheit und Existenz sind nicht formalisiert.
 
-Die rechte Seite ist eine Gewichtsquelle, keine Eichfreiheit. Drei Konsequenzen sind zu unterscheiden. (i) Ist $\mu$ von $q$ unabhängig, so ist $R^2=|\Psi|^2$ selbst eine Koordinatendichte-Transportdichte, $\partial_\tau R^2+\partial_A(R^2v^A)=0$ mit $v^A=NJ^A/R^2$; die Erhaltungsgleichung ist dann die Koordinatennorm $\int|\Psi|^2\,\mathrm d^Dq$. (ii) Die Norm im Maß $\mu(\tau)\,\mathrm d^Dq$ ist dagegen nicht erhalten; sie differiert genau mit $\int\mu|\Psi|^2\,\partial_\tau\ln\mu$. (iii) Die Entwicklung ist im Maß genau dann normerhaltend, wenn $\partial_\tau\ln\mu=0$, das heißt $\det G_{AB}$ ist $\tau$-unabhängig. Für das Beispiel $\mu(\tau)=\tau^k$ ist die Quelle $k/\tau$ und ist für kein $k\ne0$ verschwindend. Der Operator $\widehat C_\xi$ bleibt für jedes feste $\tau$ symmetrisch bezüglich $\mu\,\mathrm d^Dq$; die Nichtunitarität rührt also nicht vom Operator her, sondern allein von $\partial_\tau\mu$. Eine Umskalierung des Zustands, $\Psi\mapsto\mu^{-1/2}\Psi$, beseitigt die Quelle nicht, sondern verschiebt sie nur in die Gleichung.
-
-**Äquivarianz.** Satz 3 bleibt in Koordinatendichten gültig: Für eine transportierte Ensembledichte $\rho$ ist der Quotient $\rho/|\Psi|^2$ entlang jeder geführten Bahn konstant, weil beide Größen dieselbe Transportgleichung genügen. In Maß-Form, mit $\rho_\mu=\rho/\mu$, erscheint statt dessen der Zusatzterm
-
-$$\partial_\tau\rho_\mu+\nabla_A\bigl(\rho_\mu v^A\bigr)=-\rho_\mu\,\partial_\tau\ln\mu .$$
-
-Die Äquivarianz ist also nicht verloren, aber die Aussage über die Maß-Dichte ist eine mit Quelle; die Bohmsche Dichte ist bei zeitabhängiger Konfigurationsmetrik die Koordinatendichte $|\Psi|^2$, nicht $\mu|\Psi|^2$.
-
-**Prüfung.** Das Prüfskript `work/phase23_kapitel22_erweiterung.py` rechnet alle Aussagen exakt symbolisch (22 von 22 Prüfungen, `all_pass`): Jacobi-Formel in $D=2$ und $D=3$, die Punktidentität der Dichtegleichung, die Koordinaten- und die Maß-Normbilanz, das Beispiel $\mu=\tau^k$, die Produktidentität und beide Äquivarianzformen. *Formaler Beleg:* `work/lean/Funktional/Synthese/QuadratischeConstraintsBlaetterung.lean` (`dichte_gewicht`, `normbilanz`, `jacobi_zwei_dim`). Die Ableitungen gehen dort als Jets ein; Glattheit, Existenz und die Frage, welche Blätterung physikalisch auszuzeichnen ist, sind nicht formalisiert.
-
-**Bezug zum Trägermodell.** Die Gowdy-Eichung $e^{b+c}=t$ ist eine Flächenzeit-Blätterung; sie legt die Volumendichte der Blätter fest und ist damit genau der Ort, an dem $\partial_\tau\ln\mu\ne0$ wird. Die Blätterung ist hier also nicht Eichfreiheit, sondern ein Teil des Gleichungssystems; ihre Konsequenz für die Bahnen ist Satz 8.
+**Bezug zum Trägermodell.** Die Flächenzeit $R=t$ des Gowdy-Trägers ergibt je Mode $G^{xx}=1/t$ und $\mu=t^{1/2}$. Der Reibungsterm der Modengleichung ist der Zusatzterm von Satz 4, und weil $\mu$ nicht von $q$ abhängt, ist die Halbdichte-Norm dort die Koordinatennorm.
 
 ### 22.13 Satz 8: mehrere quadratische Constraints und Blätterungsunabhängigkeit
 
-**Fragestellung.** Das Trägermodell hat neben der globalen linearen Bedingung aus §22.8 mehrere quadratische Constraints, und die Führung wird als
+**Fragestellung.** Ein Trägermodell mit räumlicher Abhängigkeit hat mehrere quadratische Constraints, und die Führung wird als
+$$
+\dot q^A=\sum_x N^xG_x^{AB}P_B+\lambda^aK_a^A
+$$
+angesetzt. Zu klären ist, unter welcher Bedingung die Bahnen von der Wahl der Blätterung, also von den Multiplikatoren $N^x$, unabhängig sind, und welche Rolle dabei die Poissonklammer zweier quantenkorrigierter Constraints spielt. Das ist das endliche Gegenstück der bei [Shtanov1996; PintoNetoSantini1999; PintoNetoSantini2002; DuerrStruyve2020] untersuchten Frage und die Verallgemeinerung des schwachen Konsistenzsatzes aus §6.4.
 
-$$\dot q^A=\sum_x N^xG_x^{AB}P_B+\lambda^aK_a^A$$
+**Satz 8a (Klammer auf dem Graphen).** *Seien $C_x$ und $C_y$ zwei quadratische Constraints mit inversen Metriken $G_x,G_y$, $Q_x,Q_y$ Funktionen auf dem Konfigurationsraum, und gelte auf einem offenen knotenfreien Gebiet $C_x(q,\mathrm dS)+Q_x=0$ und $C_y(q,\mathrm dS)+Q_y=0$ als Identitäten. Dann ist die quantenkorrigierte Klammer auf dem Graphen identisch null,*
+$$
+\{C_x+Q_x,\;C_y+Q_y\}\big|_{p=\mathrm dS}=0,
+$$
+*und die Klammer der klassischen Constraints ist (bei $q$-unabhängigen Metriken)*
+$$
+\{C_x,C_y\}\big|_{p=\mathrm dS}=-G_y^{AB}\,\partial_BS\,\partial_AQ_x+G_x^{AB}\,\partial_BS\,\partial_AQ_y .
+$$
 
-angesetzt. Zu klären ist, unter welcher Bedingung die Bahnen von der Wahl der Blätterung, das heißt von den Multiplikatoren $N^x$, unabhängig sind, und welche Rolle dabei die Poissonklammer zweier quantenkorrigierter Constraints spielt. Das ist das endliche Gegenstück der in [Shtanov1996; PintoNetoSantini1999; PintoNetoSantini2002; DuerrStruyve2020] untersuchten Frage und die Verallgemeinerung des schwachen Konsistenzsatzes aus §6.4.
+*Beweis.* Differentiation der Hamilton-Jacobi-Identität nach $q^A$ gibt $\partial_A(C_x+Q_x)\big|_{p=\mathrm dS}=-G_x^{BC}\,\partial_CS\,S_{AB}$ mit symmetrischem $S_{AB}=\partial_A\partial_BS$. Eingesetzt in $\{W_x,W_y\}|_{p=\mathrm dS}=G_y^{AB}\partial_BS\,\partial_AW_x-G_x^{AB}\partial_BS\,\partial_AW_y$ entstehen die beiden Terme $\mp G_y^{AB}G_x^{CD}\partial_BS\,S_{AC}\,\partial_DS$, die nach Umbenennung der Indizes gleich sind und sich aufheben. Für die klassischen Constraints bleibt $-\partial_AQ_x$ bzw. $-\partial_AQ_y$ stehen. $\square$
 
-**Satz 8 (Verträglichkeit quadratischer Constraints).** *Seien $C_x+Q_x$ und $C_y+Q_y$ zwei quadratische Constraints auf gemeinsamem $Q$ mit inversen Metriken $G_x,G_y$, und gelte auf einem offenen knotenfreien Gebiet die Hamilton-Jacobi-Bedingung $C_x(q,\mathrm dS)+Q_x=0$ als Identität, ebensowohl für $y$. Dann gilt auf dem Graphen $p=\mathrm dS$*
+*Berichtigung.* Die frühere Fassung bezeichnete die zweite Formel als Klammer der quantenkorrigierten Constraints. Ihr erstes Gegenbeispiel (gleiche Metrik, verschiedene Quantenpotentiale) ist widersprüchlich, denn bei $G_x=G_y$ erzwingen beide Identitäten $U_x=U_y$. Das dort angegebene Parallelitätskriterium ist nicht das Blätterungskriterium: In einer Feldtheorie wirken die Führungsfelder verschiedener Orte auf verschiedene Feldkomponenten und sind nie parallel. Beides ist gestrichen.
 
-$$\{C_x+Q_x,\;C_y+Q_y\}\big|_{p=\mathrm dS}=-G_y^{AB}\,\partial_BS\,\partial_AQ_x+G_x^{AB}\,\partial_BS\,\partial_AQ_y .$$
+**Satz 8 (Integrabilität der Mehrzeitenführung).** *Seien $W_x=\tfrac12G_x^{AB}(q)\,p_Ap_B+U_x(q)$, $x$ aus einer endlichen Indexmenge, und gelte $W_x(q,\mathrm dS)=0$ für alle $x$ auf einem offenen knotenfreien Gebiet $\Omega$. Mit den Führungsfeldern $v_x^A=G_x^{AB}\partial_BS$ und der Mehrzeitenführung $\partial q/\partial T_x=v_x(q)$ gilt:*
+1. *$[v_x,v_y]=-\,\partial_p\{W_x,W_y\}\big|_{p=\mathrm dS}$.*
+2. *Die Mehrzeitenführung ist genau dann wegunabhängig, die Konfiguration also nur von den Endwerten der Zeiten $T_x$ abhängig, wenn $[v_x,v_y]=0$ für alle $x,y$.*
+3. *Schließt die Algebra in einer Umgebung des Graphen erstklassig, $\{W_x,W_y\}=\sum_zc^z_{xy}W_z$ mit Strukturfunktionen $c^z_{xy}(q,p)$, so ist $[v_x,v_y]=-\sum_zc^z_{xy}v_z$ auf $\Omega$. Die von den $v_x$ aufgespannte Verteilung ist dann involutiv, und die Bohmschen Konfigurationen aller Blätterungen liegen auf gemeinsamen Integralmannigfaltigkeiten; Wegunabhängigkeit gilt bis auf die Umparametrisierung der Zeiten durch die Strukturfunktionen.*
 
-*Beweis.* Differentiation der Hamilton-Jacobi-Identität nach $q^A$ gibt nach §6.3
+*Beweis.* (1) Mit $\partial_Cv_x^A=\partial_CG_x^{AB}\,\partial_BS+G_x^{AB}S_{BC}$ und der nach $q^C$ differenzierten Hamilton-Jacobi-Identität $\partial_CU_x=-\tfrac12\partial_CG_x^{AB}\partial_AS\,\partial_BS-G_x^{AB}\partial_AS\,S_{BC}$ ergibt sich $\partial_{p_A}\{W_x,W_y\}$ auf dem Graphen als Summe der Terme $\partial_CG_x^{AB}\partial_BS\,v_y^C-v_x^C\partial_CG_y^{AB}\partial_BS$ und $G_x^{AC}S_{CD}v_y^D-G_y^{AC}S_{CD}v_x^D$; das ist genau $-[v_x,v_y]^A$, wenn $G_x$, $G_y$ und $S_{AB}$ symmetrisch sind. Geometrisch: Der Graph ist lagrangesch, jedes $W_x$ verschwindet auf ihm, die Hamiltonfelder sind tangential und projizieren auf $v_x$; nach Satz 8a verschwindet auch $\{W_x,W_y\}$ auf dem Graphen, sein Hamiltonfeld ist tangential und projiziert auf $\partial_p\{W_x,W_y\}$. (2) ist der Satz über vertauschende Flüsse. (3) folgt aus (1), weil $\partial_p(c^zW_z)=c^z\,\partial_pW_z$ auf dem Graphen. $\square$
 
-$$0=\partial_A\bigl(C_x(q,\mathrm dS)+Q_x\bigr)=(\partial_AC_x)_p+G_x^{BC}\,\partial_CS\,S_{AB},$$
+**Bezug zu Pinto-Neto und Santini.** Dort wird gezeigt, dass die Klammer der quantenkorrigierten Hamiltondichten auf den Bohmschen Bahnen verschwindet, $\{\mathcal H_Q(x),\mathcal H_Q(x')\}\approx0$, und dass die rechte Seite für $\Pi=\Phi+\delta S/\delta h$ linear in $\Phi$ ist [PintoNetoSantini2002], Gl. (104)–(110). Das ist Satz 8a. Nach Satz 8 ist der Koeffizient dieses linearen Terms genau $-[v_x,v_y]$: Das Verschwinden auf dem Graphen gilt für jeden Zustand, über die Blätterungsunabhängigkeit entscheidet der lineare Koeffizient.
 
-also $(\partial_AC_x)_p=-\partial_AQ_x-G_x^{BC}\,\partial_CS\,S_{AB}$ mit symmetrischem $S_{AB}=\partial_A\partial_BS$. Die Poissonklammer auf dem Graphen ist
+**Beispiele.** (i) Für $G_x=\operatorname{diag}(-1,1)$ und $G_y=\operatorname{diag}(-1,\tfrac43)$ ist $[v_x,v_y]=(S_{,2}S_{,12}/3,\,-S_{,1}S_{,12}/3)$. Für $S_{,1}S_{,2}\neq0$ sind $v_x,v_y$ linear unabhängig, die Verteilung ist trivial involutiv, die Führung aber nicht wegunabhängig. (ii) Im Zweipunktmodell, in dem jeder Constraint nur auf seine eigene Koordinate wirkt, ist $[v_1,v_2]=S_{,12}\,(-S_{,2},S_{,1})$: wegunabhängig genau für eine Produktphase $S=s_1(q_1)+s_2(q_2)$, nicht dagegen für eine verschränkte Phase wie $S=q_1q_2$. Nichtlokalität des Zustands und Blätterungsabhängigkeit der Führung fallen hier zusammen, im Sinne von [Shtanov1996]. (iii) Bei $G_y=\lambda(q)G_x$, etwa einer Lapse-Reskalierung, ist $[v_x,\lambda v_x]=(v_x\cdot\partial\lambda)\,v_x$: involutiv, aber nur bei $v_x\cdot\partial\lambda=0$ kommutativ. Im homogenen Sektor mit einem einzigen Constraint gibt es keine Bedingung.
 
-$$\{W_x,W_y\}\big|_{p=\mathrm dS}=G_y^{AB}\,\partial_BS\,(\partial_AW_x)_p-G_x^{AB}\,\partial_BS\,(\partial_AW_y)_p .$$
+**Anwendung auf den Gowdy-Träger.** Für die lokalen Hamiltondichten $W(\theta)=\pi^2/(2t)+tq'^2/2+Q(\theta)$ schließt die Klammer klassisch mit dem Impulsgenerator, $\{H[N],H[M]\}=\int(NM'-N'M)\,\pi q'\,d\theta$. Mit der Quantenpotentialdichte des Vakuumprodukts entsteht eine Anomalie, die linear im Impuls und von null verschieden ist; an einer Stichprobe auf dem Vakuumgraphen liegt ihr Koeffizientenvektor nicht im Spann der Führungsfelder $v_N$, $v_M$ und des Shiftfelds. Eine ultralokale Dichte $Q=\lambda q(\theta)^2$ ist anomaliefrei. Beide Prüfungen, die Anomalie hier und der Integrabilitätsdefekt $\mathcal D$ des Rückwirkungsabschnitts, führen für den Bohmschen Vakuumzustand zum selben Ergebnis: keine blätterungsunabhängige Bohmsche Gowdy-Geometrie. Die Bedingungen sind aber nicht gleich. Eine ultralokale Dichte beseitigt die Anomalie, nicht aber $\mathcal D$, weil in der Flächenzeit schon jede Potentialdichte die Eichung stört.
 
-Einsetzen liefert aus dem ersten Summanden den Term $-G_y^{AB}G_x^{CD}\,\partial_BS\,S_{AB}\,\partial_CS$ und aus dem zweiten $+G_x^{AB}G_y^{CD}\,\partial_BS\,S_{AB}\,\partial_CS$. Diese beiden sind nach Umbenennung der Summationsindizes identisch und heben sich; in zwei Dimensionen ist das eine Polynomidentität in den drei unabhängigen Metrikeinträgen und den drei Hessekomponenten. Übrig bleiben nur die Terme mit den Potentialgradienten. $\square$
+**Prüfung und formaler Beleg.** `work/phase29_satz8_integrabilitaet.py` prüft Teil 1 für $q$-abhängige Metriken in zwei Dimensionen, die Entwicklung um den Graphen, Satz 8a und seine klassische Fassung, die Beispiele und die Gowdy-Anomalie exakt symbolisch: 16 Prüfungen, `all_pass`, drei erkannte Gegenproben, darunter das falsche Vorzeichen in Teil 1. Satz 8a prüfen außerdem `work/phase25_reparatur.py` (Gruppe R4) und `work/phase23_kapitel22_erweiterung.py` (Gruppe D, berichtigt). *Formaler Beleg:* `work/lean/Funktional/Synthese/MehrzeitenIntegrabilitaet.lean` (`klammer_graph_null`, `kommutator_klammer` in beliebiger endlicher Dimension, `kommutator_spann`, `zweipunkt`, `zweipunkt_null`, `beispiel_befund7`; die Ableitungen von $W$ nach $q$ und $p$ gehen als Jets ein) und `work/lean/Funktional/Synthese/QuadratischeConstraintsBlaetterung.lean` (`klammer_quadratisch` für die klassische Klammer, `gleiche_metrik_gleiches_potential`, `gleiche_metrik_gleicher_gradient`, `fuehrung_proportional`). Teil 2, der Satz über vertauschende Flüsse, ist nicht formal geprüft.
 
-**Die Klammer ist im Allgemeinen nicht null.** Sie verschwindet, wenn die Projektionen der Quantenpotentiale übereinstimmen, insbesondere bei $Q_x=Q_y$ zusammen mit $G_x^{0A}=G_y^{0A}$. Das ist der Inhalt der Verträglichkeitsbedingung; sie ist keine Äquivalenzaussage.
+### 22.14 Satz 9: Bianchi-Verträglichkeit und Bilanzform des Tors
 
-**Die Äquivalenz zur Blätterungsunabhängigkeit ist falsch.** Zwei Gegenbeispiele, beide exakt geprüft.
+**Fragestellung.** Das verallgemeinerte Bohmsche Gleichungssystem setzt $G_{\mu\nu}=\kappa\,(T^{\mathrm{cl}}_{\mu\nu}+T^{Q}_{\mu\nu})$ mit einer klassischen Materie $q$ und einer quantenkorrigierten Quelle $T^{Q}$. Zu klären ist, welche Bilanz $T^{Q}$ erfüllen muss, damit die Bianchi-Identität $\nabla^{\mu}G_{\mu\nu}\equiv0$ nicht verletzt wird, und wie sich das bereits bekannte Integrabilitätstor $\mathcal D\neq0$ des Gowdy-Trägers in dieser Sprache wiederfindet. Der Träger ist die konforme Flächenzeit $R=t$ mit $g_{tt}=-g_{\theta\theta}=-e^{2\nu}$; die Quantenspannung $T^{Q}$ wird in der Notation des Rückwirkungsabschnitts angesetzt.
 
-1. *Gleiche Metrik, verschiedene Potentiale.* Sei $G_x=G_y$ und $Q_x\ne Q_y$. Dann ist $v_x^A=N^xG^{AB}\partial_BS$ und $v_y^A=N^yG^{AB}\partial_BS$, also $v_x=(N^x/N^y)v_y$: für beliebige Multiplikatoren dieselbe Integralkurve, die Bahn ist also blätterungsunabhängig. Die Klammer ist dagegen $G^{AB}\partial_BS\,(\partial_AQ_y-\partial_AQ_x)$ und im Allgemeinen von null verschieden. Die Klammer ist somit keine Voraussetzung für Blätterungsunabhängigkeit.
-2. *Verschwindende Klammer bei verschiedener Metrik.* Mit $G_x=\operatorname{diag}(-1,1)$, $G_y=\operatorname{diag}(-1,1+\delta)$, $\partial_BS=(1,1)$ und $\partial_AQ_x=\partial_AQ_y=(\mathrm dQ,0)$ ist die Klammer null, aber $v_x^1-v_y^1=N\,\partial_1S\,\bigl(1-(1+\delta)^{-1}\bigr)\ne0$. Die Bedingung ist also auch nicht hinreichend für übereinstimmende Bahnen.
+**Satz 9 (Bianchi-Verträglichkeit).** *Es sei $G_{\mu\nu}=\kappa\,(T^{\mathrm{cl}}_{\mu\nu}+T^{Q}_{\mu\nu})$ und $\nabla^{\mu}T^{\mathrm{cl}}_{\mu\nu}=\mathfrak f\,\partial_{\nu}q$ aus der Bohmschen Feldgleichung $\Box q=\mathfrak f$. Dann gilt:*
+1. *Notwendig: Aus $\nabla^{\mu}G_{\mu\nu}\equiv0$ folgt $\nabla^{\mu}T^{Q}_{\mu\nu}=-\mathfrak f\,\partial_{\nu}q$.*
+2. *Hinreichend, in der reduzierten Gowdy-Form: Gelten die Bohmschen Feldgleichungen, die Bilanz $\nabla^{\mu}T^{Q}_{\mu\nu}=-\mathfrak f\,\partial_{\nu}q$, die Gleichungen für $P$ und $R$ und die beiden Constraintgleichungen für $\nu$, so gilt auch die verbleibende Einstein-Gleichung $G^{\theta}{}_{\theta}=\kappa\,T^{\theta}{}_{\theta}$, und zwar überall, wo $\nu_{,t}\neq0$.*
 
-**Richtiges Kriterium.** Die unparametrisierten Bahnen sind unabhängig von den Multiplikatoren $N^x$ genau dann, wenn die Vektoren $G_x^{AB}\partial_BS$ für alle zulässigen Phasen $S$ paarweise parallel sind. Für eine gemeinsame Metrik ist das stets erfüllt; die Bahn ist dann unabhängig von den $N^x$, aber die Parametrisierung hängt von der Blätterung ab. Im Bianchi-Sektor $G(\tau)=e^{3\alpha(\tau)}\eta$ ist $v=Ne^{-3\alpha(\tau)}\,\eta\,\mathrm dS$, also für jedes $\tau$ dieselbe Bahnrichtung. Das ist die endliche Fassung der in §22.7 gezogenen Grenze: Unparametrisierte Bahnen und Flussform sind lapse-invariant, zeitparametrisierte Aussagen dagegen nicht.
+*Beweis.* Die Bianchi-Identität $\nabla^{\mu}G_{\mu\nu}\equiv0$ gilt für jede Metrik. Mit $G=\kappa(T^{\mathrm{cl}}+T^{Q})$ ist $\nabla^{\mu}G_{\mu\nu}=\kappa(\nabla^{\mu}T^{\mathrm{cl}}_{\mu\nu}+\nabla^{\mu}T^{Q}_{\mu\nu})$, und die klassische Materie erfüllt nach der Bohmschen Feldgleichung $\nabla^{\mu}T^{\mathrm{cl}}_{\mu\nu}=\mathfrak f\,\partial_{\nu}q$ (Kontrolle unten). Also ist $\nabla^{\mu}G_{\mu\nu}=0$ genau dann, wenn $\nabla^{\mu}T^{Q}_{\mu\nu}=-\mathfrak f\,\partial_{\nu}q$. Für die zweite Aussage sei $E^{\mu}{}_{\nu}:=G^{\mu}{}_{\nu}-\kappa\,T^{\mu}{}_{\nu}$. Die Gleichungen für $P$ und $R$ sind $E^{x}{}_{x}-E^{y}{}_{y}=0$ und $E^{x}{}_{x}+E^{y}{}_{y}=0$, die Constraints sind $E^{t}{}_{t}=E^{t}{}_{\theta}=0$; übrig bleibt $w:=E^{\theta}{}_{\theta}$. Die Bilanzen B1, auf $E$ angewandt, geben $\nabla_{\mu}E^{\mu}{}_{t}=-\nu_{,t}\,w$ und $\nabla_{\mu}E^{\mu}{}_{\theta}=w_{,\theta}+\nu_{,\theta}\,w$. Wegen der Bianchi-Identität und der Bilanz ist $\nabla_{\mu}E^{\mu}{}_{\nu}=0$, also $\nu_{,t}\,w=0$. $\square$ Die allgemeine Erhaltung der Constraints unter einer $3{+}1$-Evolution ist damit nicht gezeigt; in der Gowdy-Reduktion wird $\nu$ aber aus den Constraints integriert, und deren Integrierbarkeit ist nach B2 gerade die $\theta$-Bilanz.
 
-**Prüfung und formaler Beleg.** Das Prüfskript `work/phase23_kapitel22_erweiterung.py` prüft die Klammeridentität, das Verschwinden des Paarterms, beide Gegenbeispiele, das Parallelitätskriterium, das Zweipunktmodell und den Bianchi-Sektor exakt symbolisch (22 von 22 Prüfungen, `all_pass`). *Formaler Beleg:* `work/lean/Funktional/Synthese/QuadratischeConstraintsBlaetterung.lean` (`klammer_quadratisch`, `fuehrung_proportional`, `gegenbeispiel_potentiale`, `gegenbeispiel_metrik_klammer`). Die Ableitungen der Hamilton-Jacobi-Identität gehen dort als Jets ein; die Symmetrie von $S_{AB}$ und die Glattheit der Phase sind nicht formalisiert.
+**Bezug.** In der vollen Bohmschen Quantengravitation erfüllt die Bohmsche Metrik die Quanten-Einstein-Gleichungen; wegen $\nabla^{\mu}G_{\mu\nu}\equiv0$ gilt die Bilanz dort längs jeder Bohmschen Bahn von selbst [DuerrStruyve2020, Abschnitt 7]. Für ein Bohmsches Skalarfeld auf einem klassischen Hintergrund ist der Bohmsche Energie-Impuls-Tensor dagegen nicht erhalten [DuerrStruyve2020, Abschnitt 7, Gl. (81)–(83)]: Sein Quantenanteil (82) hat Energiedichte und isotropen Druck gleich der Quantenpotentialdichte, und er erfüllt im Gowdy-Träger weder die $\theta$- noch die $t$-Bilanz, wie unten explizit gezeigt.
 
-**Offen bleibt.** Die Frage, ob und unter welcher Bedingung die Blätterungswahl in der vollen Theorie Eichfreiheit ist, ist hier nicht entschieden; Satz 8 gibt nur das endliche Kriterium an der Hand. Für das Gowdy-Modell wird das in Abschnitt 5 dieses Kapitels konkret geprüft.
+**B1 — Bilanzen aus der Metrik.** Für
+$$
+\mathrm ds^{2}=e^{2\nu(t,\theta)}(-\,\mathrm dt^{2}+\mathrm d\theta^{2})+R(t,\theta)\,(e^{P(t,\theta)}\mathrm dx^{2}+e^{-P(t,\theta)}\mathrm dy^{2})
+$$
+mit $\sqrt{-g}=e^{2\nu}R$ und $\det g=-e^{4\nu}R^{2}$ sind die nichttrivialen Christoffel-Symbole aus $g_{\mu\nu}$ berechnet und liefern die beiden Bianchi-Komponenten als Definitionen
+$$
+\begin{aligned}
+\nabla^{\mu}T_{\mu t}&=-\rho_{,t}-\nu_{,t}(\rho+p_{\theta})-\frac{R_{,t}}{R}(\rho+p_{\perp})-\frac{P_{,t}}{2}(p_{x}-p_{y})-m_{,\theta}-m\Bigl(\frac{R_{,\theta}}{R}+2\nu_{,\theta}\Bigr),\\
+\nabla^{\mu}T_{\mu\theta}&=p_{\theta,\theta}+\nu_{,\theta}(\rho+p_{\theta})+\frac{R_{,\theta}}{R}(p_{\theta}-p_{\perp})-\frac{P_{,\theta}}{2}(p_{x}-p_{y})+m_{,t}+m\Bigl(\frac{R_{,t}}{R}+2\nu_{,t}\Bigr),
+\end{aligned}
+$$
+mit $\rho=T_{tt}e^{-2\nu}$, $p_{\theta}=T_{\theta\theta}e^{-2\nu}$, $p_{\perp}=T_{xx}e^{-P}/R=T_{yy}e^{P}/R$ und $m=T_{t\theta}e^{-2\nu}$. Die Herleitung nutzt nur $\Gamma^{\lambda}_{\mu\nu}=\tfrac12g^{\lambda\sigma}(\partial_{\mu}g_{\sigma\nu}+\partial_{\nu}g_{\sigma\mu}-\partial_{\sigma}g_{\mu\nu})$ und $\nabla^{\mu}T_{\mu\nu}=|g|^{-1/2}\partial_{\mu}(|g|^{1/2}T^{\mu}{}_{\nu})-\tfrac12T^{\alpha\beta}\partial_{\nu}g_{\alpha\beta}$.
+
+*Kontrollen.* Für ein Skalarfeld $T^{\Phi}_{\mu\nu}=\partial_{\mu}\Phi\partial_{\nu}\Phi-\tfrac12g_{\mu\nu}(\partial\Phi)^{2}-g_{\mu\nu}V(\Phi)$ gilt exakt $\nabla^{\mu}T^{\Phi}_{\mu\nu}=\Box\Phi\,\partial_{\nu}\Phi$ (B1.3, B1.4). Der Potentialanteil $T^{V}_{\mu\nu}=-g_{\mu\nu}V(\Phi)$ allein erfüllt $\nabla^{\mu}T^{V}_{\mu\nu}=-V'(\Phi)\,\partial_{\nu}\Phi$, also mit $\Box\Phi=V'(\Phi)$ ebenfalls die Bilanz (B1.5, B1.6). Beide Identitäten sind im Skript als Gegenproben geführt: Ohne den Kraftterm $\mathfrak f\,\partial_{\nu}\Phi$ ist $\nabla^{\mu}T^{\Phi}_{\mu\nu}=0$ falsch.
+
+**B2 — Flächenzeit und Tor als $\theta$-Bilanz.** In der Flächenblätterung $R=t$ ist $R_{,tt}-R_{,\theta\theta}=0$, also $R^{x}{}_{x}+R^{y}{}_{y}=e^{-2\nu}(R_{,tt}-R_{,\theta\theta})/R=0$ (B2.1). Aus $R_{\mu\nu}=\kappa(T_{\mu\nu}-\tfrac12g_{\mu\nu}T)$ folgt $R^{x}{}_{x}+R^{y}{}_{y}=\kappa(\rho-p_{\theta})$; die Einstein-Gleichungen erzwingen daher $\rho=p_{\theta}$ (B2.2). Für das Skalarfeld ist $\Box\Phi=e^{-2\nu}(-(\Phi_{,tt}+\Phi_{,t}/t)+\Phi_{,\theta\theta})$ (B2.3). Mit der Bohmschen Gowdy-Gleichung $t\Phi_{,tt}+\Phi_{,t}-t\Phi_{,\theta\theta}=-f$ ist also $\mathfrak f=\Box\Phi=e^{-2\nu}f/t$, und mit $\rho_{Q}=p^{Q}_{\theta}=e^{-2\nu}X/t$, $m_{Q}=0$ gilt
+$$
+t\,e^{2\nu}\nabla^{\mu}T_{\mu\theta}=f\,\Phi_{,\theta}+X_{,\theta},\qquad t\,e^{2\nu}\nabla^{\mu}T^{Q}_{\mu\theta}=X_{,\theta},\qquad t\,e^{2\nu}\nabla^{\mu}T^{\mathrm{cl}}_{\mu\theta}=f\,\Phi_{,\theta},
+$$
+(Prüfungen B2.4 und B2.5 in `phase30`). Die Gesamt-$\theta$-Bilanz ist daher $t\,e^{2\nu}\nabla^{\mu}T_{\mu\theta}=f\,\Phi_{,\theta}+X_{,\theta}$; mit $X=Q$ ist sie genau $\mathcal D=0$, also das Tor des Rückwirkungsabschnitts (B2.8). Die $t$-Bilanz lautet
+$$
+t\,\nabla^{\mu}T^{Q}_{\mu t}=-e^{-2\nu}X_{,t}-p^{Q}_{\perp},\qquad t\,\nabla^{\mu}T_{\mu t}=e^{-2\nu}(f\,\Phi_{,t}-X_{,t})-p^{Q}_{\perp},
+$$
+sie bestimmt nur $p^{Q}_{\perp}$ und enthält keine neue Integrabilitätsbedingung (B2.6, B2.7).
+
+*Tensor (82) verletzt beide Bilanzen.* Die Quantenpotentialdichte $Q$ ist auf $\mathrm d\theta$ bezogen, also $N\sqrt h\,\rho_{Q}=Q$; in dieser Normierung entspricht (82) dem Ansatz $\rho_{Q}=p^{Q}_{\theta}=p^{Q}_{\perp}=e^{-2\nu}Q/t$, $m_{Q}=0$. Damit ist
+$$
+t\,e^{2\nu}\nabla^{\mu}T_{\mu\theta}=f\,\Phi_{,\theta}+Q_{,\theta},\qquad t\,\nabla^{\mu}T_{\mu t}=e^{-2\nu}\bigl(f\,\Phi_{,t}-Q_{,t}-Q/t\bigr),
+$$
+und beide Ausdrücke verschwinden im Allgemeinen nicht (B2.9, B2.10; aus der Metrik nachgerechnet in `work/phase46_nachpruefung_phase8.py`). Der Ansatz aus [DuerrStruyve2020] §7 ist daher im Gowdy-Träger nicht Bianchi-verträglich; seine $\theta$-Bilanz ist genau das Tor.
+
+*Die Zuordnungen des Rückwirkungsabschnitts in Bilanzsprache.* (1) Ausgezeichnete Flächenzeit: Die $\theta$-Bilanz ist verletzt, ihr Rest $\mathcal D\neq0$ erscheint als Rest $M$ im Impulsconstraint. (2) Nichtlokale Energiedichte: $X=\tilde Q$ mit $\tilde Q_{,\theta}=-f\,\Phi_{,\theta}$, also $\rho_{Q}=p^{Q}_{\theta}=e^{-2\nu}\tilde Q/t$, schließt die $\theta$-Bilanz; $p^{Q}_{\perp}$ folgt aus der $t$-Bilanz. Das ist der Einfeld-Fall der Lokalisierung von Satz 11 (§23.4). Beide Zuordnungen sind im Block §22.9 als gewählt ausgewiesen.
+
+**Bilanzform des Tors.** Das Tor ist keine zusätzliche Gleichung neben den Bianchi-Identitäten, sondern ihre $\theta$-Komponente. In der Flächenzeit lautet es
+$$
+\mathcal D=\partial_{t}\nu_{,\theta}-\partial_{\theta}\nu_{,t}=-\kappa\,t\,e^{2\nu}\nabla^{\mu}T_{\mu\theta}=-\kappa\,(f\,\Phi_{,\theta}+Q_{,\theta}),
+$$
+und verschwindet genau dann, wenn die $\theta$-Bilanz erfüllt ist. Die $t$-Bilanz legt dagegen $p^{Q}_{\perp}$ fest und ist nach Wahl von $\rho_{Q}$ und $p^{Q}_{\theta}$ immer erfüllbar. Bei dynamischem $R$ mit $R_{,t}\neq0$ führt die Elimination von $p^{Q}_{\perp}$ aus der $t$-Bilanz auf $p^{Q}_{\theta,\theta}+\alpha\,p^{Q}_{\theta}-\beta=0$ mit $\alpha=\nu_{,\theta}+R_{,\theta}/R+\nu_{,t}R_{,\theta}/R_{,t}$ (B1.7, B2.11).
+
+**Prüfung und formaler Beleg.** `work/phase30_bianchi_bilanz.py` prüft B1 aus den Christoffel-Symbolen, die Kontrollen $\nabla^{\mu}T^{\Phi}_{\mu\nu}=\Box\Phi\,\partial_{\nu}\Phi$ und den Potentialfall, sowie B2 in der Flächenzeit mit $R=t$: $19$ Prüfungen, $4$ erkannte Gegenproben (falsches Vorzeichen $2\nu_{,\theta}$, $p_{\theta}=-\rho$, weggelassener Kraftterm, weggelassenes $X$), `all_pass`, Laufzeit rund $2{,}7\,\mathrm s$. `work/phase46_nachpruefung_phase8.py` leitet die Bilanzen unabhängig aus der Metrik her und bestätigt die Vorzeichen von $f$ und $\mathcal D$, die Spurgleichung $R^{x}{}_{x}+R^{y}{}_{y}=\kappa(\rho-p_{\theta})$, Tensor (82) in Gowdy-Normierung und die zweite Aussage von Satz 9 (Gruppe N1). *Formaler Beleg:* `work/lean/Funktional/Synthese/BianchiVertraeglichkeit.lean` (`satz9_notwendig`: notwendige Richtung für einen linearen Divergenzoperator mit $\operatorname{div}G=0$ und $\operatorname{div}T^{\mathrm{cl}}=-F$ als Hypothesen; `satz9_hinreichend`: aus beiden Bilanzen folgt $\operatorname{div}\bigl(\kappa(T^{\mathrm{cl}}+T^{Q})\bigr)=0$) und `work/lean/Funktional/Gowdy/GowdyBianchiBilanz.lean` (Potentialfall `potential_bilanz`; Skalarbilanz in konformer Flächenzeit `skalar_bilanz_flaechenzeit`; `tor_ist_theta_bilanz` und `t_bilanz_bestimmt_pperp`: für Skalarfeld plus Quantenspannung mit $\rho_{Q}=p^{Q}_{\theta}=e^{-2\nu}X/t$, $m_{Q}=0$ sind unter der Bohmschen Gleichung $t\,e^{2\nu}\nabla^{\mu}T_{\mu\theta}=f\,\Phi_{,\theta}+X_{,\theta}$ und $t\,\nabla^{\mu}T_{\mu t}=e^{-2\nu}(f\,\Phi_{,t}-X_{,t})-p^{Q}_{\perp}$; Elimination `elimination_konform`). Die Bilanzformeln B1 gehen dort als Definitionen ein; ihre Herleitung aus der Metrik prüfen `phase30` und `phase46`. Beide Module bestehen die Kernprüfung (`KernelAccepted`) mit bestandenem Axiomenaudit und hängen ausschließlich von `propext`, `Classical.choice` und `Quot.sound` ab.
+
+## 23. Einzeit-Formulierung: Bohmsche Quantengeometrie mit ausgezeichneter Zeit
+
+Dieses Kapitel vollzieht einen Wechsel in der Herangehensweise. Die Kapitel 19 bis 22 haben das verallgemeinerte Bohmsche Gleichungssystem schrittweise auf Felder und Geometrie ausgedehnt und dabei zwei Hindernisse freigelegt: Die Rückwirkung Bohmscher Materie auf eine klassisch rekonstruierte Geometrie ist in der Flächenzeit nicht integrabel (Abschnitt „Rückwirkung auf die Gowdy-Geometrie und das Integrabilitätstor“), und die Führung mit vielen Zeiten ist für verschränkte Feldzustände nicht wegunabhängig (Satz 8, §22.13). Statt beide Hindernisse Modell für Modell mit zusätzlichen Zuordnungen zu umgehen, stellt dieses Kapitel ein Prinzip an den Anfang und prüft es: *Eine ausgezeichnete Zeit, alle physikalischen Freiheitsgrade quantenmechanisch, die übrige Geometrie aus den Constraints abgeleitet, kein klassischer Sektor, der von Bohmschen Bahnen gespeist wird.* Abschnitt 23.2 zeigt, warum die letzte Bedingung nötig ist; die Abschnitte 23.3 und 23.4 zeigen, dass das Prinzip im Gowdy-Träger eine exakt widerspruchsfreie Bohmsche Raumzeit liefert; die Abschnitte 23.5 bis 23.8 untersuchen, was an der Wahl der Zeit hängt, wie weit sich die Konstruktion aus einer quantisierten Geometrie herleiten lässt, wie die Wellen auf den Hintergrund zurückwirken und was nahe der Singularität geschieht.
+
+**Kurz gesagt.** Eine klassische Geometrie, die von den verborgenen Bohmschen Teilchen- oder Feldorten gespeist wird, erlaubt Signale schneller als das Licht; sie kann daher höchstens eine Näherung sein. Behandelt man dagegen alle echten Freiheitsgrade quantenmechanisch und rekonstruiert die übrige Geometrie auf den Schnitten einer ausgezeichneten Zeit, so erhält man im Gowdy-Modell eine Bohmsche Raumzeit, die alle Einstein-Gleichungen mit einer Quantenspannung exakt erfüllt, keine Signale zulässt und im Kontinuumslimes geglättet endlich bleibt. Der Preis ist die ausgezeichnete Zeit; sie ist geometrisch definiert, aber gewählt.
+
+### 23.1 Ausgangslage und Grund des Wechsels
+
+In der vollen Bohmschen Quantengeometrodynamik, in der auch die Metrik eine Bohmsche Variable ist, folgt die Erhaltung des gesamten Energie-Impuls-Tensors aus der Bianchi-Identität: Die Quanten-Einstein-Gleichungen implizieren entlang jeder Bohmschen Bahn $\nabla_\mu(T^{\mu\nu}+T_Q^{\mu\nu})=0$ [DuerrStruyve2020, Abschnitt 7; MaesMeertsStruyve2021, Abschnitt 5]. Die Dynamik hängt dort aber von der Wahl der Blätterung ab [MaesMeertsStruyve2021, Abschnitt 3]. Wird die Geometrie dagegen klassisch behandelt und von Bohmscher Materie gespeist, so ist der Bohmsche Energie-Impuls-Tensor im Allgemeinen nicht erhalten, und die Einstein-Gleichungen sind mit ihm als Quelle nicht verträglich [Struyve2020semicl, Abschnitte 6.1–6.2; DuerrStruyve2020, Abschnitt 7]. Genau das ist das Integrabilitätstor des Gowdy-Trägers: Satz 9 (§22.14) zeigt, dass der Defekt $\mathcal D$ die $\theta$-Komponente der Bianchi-Bilanz ist. Valentini folgert aus der Nichtlokalität eines nichtverschwindenden Quantenpotentials, dass die entstehende Raumzeit in effektiv eine ausgezeichnete Blätterung trägt, und hält diesen Punkt ausdrücklich für noch nicht vollständig verstanden [Valentini2021qg, Abschnitt 3.3.1].
+
+Damit stehen zwei Wege zu einer widerspruchsfreien Rückwirkung offen. Der *hybride Weg* hält die Geometrie klassisch und gleicht die Bilanz durch eine gewählte Quantenspannung aus, bei Bedarf mit einer Lapse, die von den Bohmschen Bahnen abhängt und auf die Zustandsgleichung zurückwirkt; im Gowdy-Träger schließt dieser Weg die Bilanz in erster Ordnung, scheitert aber bei $O(\kappa^2)$ an der globalen Impulsbedingung (Abschnitt „Flächenblätterung mit dynamischer Lapse und Bianchi-Schließung im Gowdy-Träger“). Der *Einzeit-Weg* quantisiert alle physikalischen Freiheitsgrade auf den Schnitten einer ausgezeichneten Zeit und rekonstruiert die übrige Geometrie als abgeleitete Größe. Abschnitt 23.2 schließt den hybriden Weg als fundamentale Theorie aus; der Rest des Kapitels baut den Einzeit-Weg aus.
+
+### 23.2 Signal-Satz: Eine klassische Geometrie aus Bohmschen Bahnen erlaubt Signale
+
+**Aufbau.** Zwei Teilsysteme ohne Wechselwirkung, Alice ($x_A$) und Bob ($x_B$), haben die Hamiltonfunktion $H=H_A+H_B$; die Wellenfunktion $\psi(x_A,x_B,t)$ entwickelt sich linear, die Konfiguration folgt der Führung $\dot x=\operatorname{Im}(\nabla\psi/\psi)$ ($\hbar=m=1$), und sie ist zu jeder Zeit nach $|\psi|^2$ verteilt (Satz 3). Bobs Randverteilung zu einer Zeit hängt dann nicht davon ab, was Alice lokal tut: Eine lokale unitäre Operation $U_A$ lässt $\sum_{x_A}|(U_A\psi)(x_A,x_B)|^2=\sum_{x_A}|\psi(x_A,x_B)|^2$ unverändert, weil $U_A$ für jedes feste $x_B$ die Norm des Vektors $\psi(\cdot,x_B)$ erhält. Das ist das Signalverbot der Quantenmechanik, und Bohmsche Mechanik im Gleichgewicht erbt es.
+
+Nun werde eine *klassische* Größe $g$ eingeführt, die von Bobs tatsächlichem Bohmschen Ort gespeist wird, $\dot g=\varepsilon\,F(x_B(t))$, etwa ein Krümmungsanteil, der auf Bobs Materie reagiert. Gegebenenfalls wirkt $g$ zurück, indem es Bobs Hamiltonfunktion verändert.
+
+**Satz (Signal-Satz).** *Unter den genannten Voraussetzungen gilt:*
+1. *Der Mittelwert $\mathrm E[g(T)]=\varepsilon\int_0^T\langle F(\hat x_B)\rangle_t\,\mathrm dt$ hängt nicht von Alices lokaler Wahl ab.*
+2. *Die Streuung von $g(T)$ hängt von der gemeinsamen Verteilung von Bobs Bohmschen Orten zu zwei Zeiten ab, und diese hängt für verschränkte Zustände von Alices lokaler Wahl ab. Eine klassische Größe, die Bohmsche Bahnen aufzeichnet, erlaubt daher Signale, und ihre Statistik weicht von der eines quantenmechanischen Aufzeichners ab.*
+3. *Wirkt $g$ auf Bobs Hamiltonfunktion zurück, so hängt schon Bobs Ortsstatistik zu einer Zeit in erster Ordnung in $\varepsilon$ von Alices Wahl ab.*
+
+*Herleitung.* (1) Der Mittelwert ist ein Zeitintegral über Erwartungswerte zu einzelnen Zeiten, und diese sind nach Satz 3 quantenmechanische Erwartungswerte von Bobs Teilsystem. (2) Die Varianz ist das Doppelintegral $\varepsilon^2\iint\operatorname{Cov}(F(x_B(s)),F(x_B(s')))\,\mathrm ds\,\mathrm ds'$ und enthält die Zweizeitverteilung der Bohmschen Bahn. Dass diese von Alice abhängt, zeigt ein exakt rechenbarer Kern: Für den verschränkten Gaußzustand $\psi=\exp(-\tfrac12x^{\mathsf T}Ax)$ mit $A=X+iY$ zweier Oszillatoren gleicher Frequenz $\omega$ gilt die Riccati-Gleichung $iA'=A^2-\Omega$, also reell $X'=XY+YX$ und $Y'=\Omega-X^2+Y^2$, und der Bohmsche Fluss ist linear, $x(t)=L(t)x(0)$ mit $L'=-YL$, $L(0)=1$. Alice gebe zur Zeit $0$ einen lokalen Phasenstoß, $Y(0)=\operatorname{diag}(\kappa_A,0)$, bei $X(0)=\begin{pmatrix}a&c\\c&b\end{pmatrix}$; $c\ne0$ misst die Verschränkung. Aus der Taylor-Rekursion der beiden Gleichungen folgt für Bobs Zweizeitkorrelation $\mathrm E[x_B(0)x_B(t)]=(L(t)C_0)_{BB}$ mit der Born-Kovarianz $C_0=\tfrac12X(0)^{-1}$: Die Taylorkoeffizienten der Ordnungen $0$ bis $4$ hängen nicht von $\kappa_A$ ab, der fünfte ist
+$$
+\frac{\mathrm d^5}{\mathrm dt^5}\,\mathrm E[x_B(0)\,x_B(t)]\Big|_{t=0}=-10\,c^2\kappa_A\,(a+b).
+$$
+Er verschwindet genau dann für alle $\kappa_A$, wenn $c=0$ ist. Quantenmechanisch hängt die symmetrisierte Zweizeitkorrelation $\tfrac12\langle\{\hat x_B(0),\hat x_B(t)\}\rangle$ dagegen nur von Bobs reduziertem Zustand ab, dessen Momente $\langle x_B^2\rangle=(C_0)_{BB}$ und $\operatorname{Re}\langle x_Bp_B\rangle=-(Y(0)C_0)_{BB}=0$ der Stoß nicht verändert. (3) Mit Rückwirkung entwickelt sich die Wellenfunktion jedes Ensemblemitglieds mit einer Hamiltonfunktion, die von seiner eigenen Bahn abhängt; die Endverteilung ist dann kein Born-Mittel einer linearen Entwicklung mehr, und die Abhängigkeit von Alice tritt in erster Ordnung auf. $\square$
+
+**Zahlen.** Für den Zustand mit Quetschparameter $r=\tfrac12$ ($a=b=\cosh1$, $c=-\sinh1$), $\omega_B=1$ und $T=3$ ist die Streuung des Aufzeichners $g=\int_0^Tx_B^2\,\mathrm dt$ gleich $9{,}159$, wenn Alices Oszillator die Frequenz $\omega_A=1$ hat, und $10{,}184$ bei $\omega_A=3$; ein quantenmechanischer Aufzeichner hätte in beiden Fällen $3{,}124$. Mit Rückwirkung $\omega_B^2\to\omega_B^2(1+g)$ hängt Bobs viertes Moment $\mathrm E[x_B^4(T)]$ in linearer Ordnung mit $\Delta/\varepsilon\to2{,}23$ von $\omega_A$ ab. Ohne Verschränkung verschwinden alle diese Unterschiede. Der antisymmetrische Anteil von $\mathrm E[x_B(0)x_B(t)]$ unter $\kappa_A\to-\kappa_A$ bestätigt den Taylorkoeffizienten numerisch auf $10^{-4}$.
+
+**Einordnung.** Der Satz ist mit dem Signal-Lokalitätssatz verwandt, nach dem deterministische Theorien verborgener Variablen genau außerhalb des Quantengleichgewichts Signale auf statistischer Ebene zulassen [Valentini2002signal]: Ein klassischer Aufzeichner der Bahnen macht mehr über die Bahnen zugänglich, als die Born-Verteilung preisgibt. Adlam formuliert für Gravitation, die aus Bohmschen Positionen gespeist wird, die Forderung, dass die zugängliche Information genau der Born-Verteilung entsprechen müsse, und nennt mögliche Auswege wie eine unscharfe Kopplung [Adlam2022, Abschnitt 3.2]; der hier gerechnete Fall ist ein Beispiel für zu viel Information. Oppenheim zeigt, dass eine konsistente Kopplung klassischer Gravitation an Quantenmaterie fundamental stochastisch sein muss [Oppenheim2023]. Die deterministische Bohmsche Kopplung umgeht diese Aussage nur, weil sie an die verborgene Variable statt an den Zustand koppelt, und erkauft das mit den Signalen dieses Satzes. *Folgerung für dieses Kapitel:* Eine klassische Geometrie, die von Bohmschen Bahnen gespeist wird und zurückwirkt, ist als fundamentale Theorie ausgeschlossen; das betrifft jede Rückwirkung, bei der eine aus den Bahnen bestimmte Lapse in die Zustandsgleichung eingeht.
+
+**Prüfung.** `work/phase40_signal_hybrid.py`: 12 Prüfungen, 4 erkannte Gegenproben, `all_pass`. *Formaler Beleg:* `work/lean/Funktional/Einzeit/SignalHybrid.lean` (`koeffizient_fuenf`, `korrelation_fuenf`: der fünfte Koeffizient aus der Taylor-Rekursion bis zur fünften Ordnung; `koeffizienten_kappafrei`: die Ordnungen 0 bis 4; `signal_genau_bei_verschraenkung`; `bob_momente_qm`: Bobs quantenmechanische Momente sind $\kappa_A$-frei; `rekursion_erfuellbar`: die Voraussetzungen sind erfüllbar) und `work/lean/Funktional/Einzeit/EinzeitBorn.lean` (`kein_signal`: Invarianz der Born-Randverteilung unter lokalen unitären Operationen). Die Taylor-Rekursion geht dort als Voraussetzung ein; ihre Herleitung aus Riccati-Gleichung und Bohmschem Fluss, die Gaußintegrale für $C_0$, die numerischen Streuungen und die Rückwirkungsrechnung sind symbolisch beziehungsweise numerisch geprüft, nicht formal.
+
+### 23.3 Das Einzeit-Prinzip und Satz 10
+
+**Prinzip.** Die verallgemeinerte Gleichung wird in fünf Festlegungen gefasst:
+
+| | Festlegung |
+|---|---|
+| P1 | Es gibt eine ausgezeichnete, geometrisch definierte Zeit $\tau$; im Gowdy-Träger die Flächenzeit $R=t$. |
+| P2 | Alle physikalischen Freiheitsgrade $q$ (Materie und Gravitationswellen) sind quantisiert; ihre Wellenfunktion gehorcht einer linearen Gleichung in $\tau$, mit der Halbdichte-Wahl aus §22.12. |
+| P3 | Für sie gilt die Bohmsche Führung mit der Konfigurationsmetrik der reduzierten Hamiltonfunktion. |
+| P4 | Die übrige Geometrie (Lapse, konformer Faktor, Shift) wird auf jedem Schnitt aus den Constraints rekonstruiert, mit den Bohmschen Impulsen $P_A=\partial_AS$; die Quantenenergiedichte wird so lokalisiert, dass die Bianchi-Bilanz gilt. |
+| P5 | Es gibt keinen klassischen Sektor, der von den Bohmschen Bahnen gespeist wird und auf die Zustandsgleichung zurückwirkt. |
+
+**Das Gleichungssystem in Einzeit-Form.** Mit der reduzierten Hamiltonfunktion $H_{\rm red}(q,p,\tau)=\tfrac12G^{AB}(\tau)p_Ap_B+U(q,\tau)$ lautet die verallgemeinerte Gleichung
+$$
+\begin{aligned}
+&\text{Zustand:} && i\hbar\,\partial_\tau\Psi=\widehat H_{\rm red}(\tau)\Psi-\tfrac{i\hbar}2(\partial_\tau\ln\mu)\Psi,\\
+&\text{Führung:} && \dot q^A=G^{AB}(\tau)\,\partial_BS,\qquad \rho=\mu|\Psi|^2\ \text{equivariant},\\
+&\text{Rekonstruktion:} && \text{Lapse, konformer Faktor, Shift aus den Constraints mit }p_A=\partial_AS,\\
+&\text{Quantenspannung:} && G_{\mu\nu}=\kappa\bigl(T^{\rm cl}_{\mu\nu}+T^Q_{\mu\nu}\bigr),\qquad \nabla^\mu T^Q_{\mu\nu}=-\mathfrak f\,\partial_\nu q\quad\text{(Satz 9)},\\
+&\text{Lokalisierung:} && \text{Energiedichte von }T^Q\text{ durch die Bilanz festgelegt, ihr Integral ist }\mathcal Q=\textstyle\int Q.
+\end{aligned}
+$$
+
+**Satz 10 (Einzeit-Rekonstruktion).** *Unter P1 bis P5 gilt:*
+1. *Für alle physikalischen Freiheitsgrade gilt die Born-Regel zu jeder Zeit $\tau$ (Satz 3 mit Halbdichte, §22.12), und Bobs Born-Randverteilung ist invariant unter jeder lokalen unitären Operation eines getrennten Teilsystems. Es gibt keine Signale im Quantengleichgewicht.*
+2. *Die rekonstruierte Raumzeit erfüllt die Einstein-Gleichungen mit einer Quantenspannung $T^Q$, die die Bilanz von Satz 9 erfüllt; im Gowdy-Träger gilt das exakt (Satz 11).*
+3. *Das Born-Mittel der Bohmschen Energie einschließlich Quantenpotential ist der quantenmechanische Erwartungswert der Energie; die mittlere Rückwirkung ist daher die semiklassische (Abschnitt 23.7).*
+4. *$T^Q$ verschwindet im klassischen Grenzfall, wenn Quantenkräfte und Quantenpotential verschwinden.*
+
+*Beweis.* (1) Die Zustandsgleichung ist linear und hängt nicht von der Konfiguration ab (P2, P5); Satz 3 gibt die Equivarianz, und die Invarianz der Randverteilung ist die Normerhaltung von $U_A$ für jede feste Konfiguration des anderen Teilsystems. Weil nach P5 kein klassischer Aufzeichner der Bahnen auf die Dynamik wirkt, ist die Voraussetzung des Signal-Satzes nicht erfüllt. (2) Die Geometrie ist auf jedem Schnitt aus den Constraints konstruiert; die Bianchi-Identität $\nabla^\mu G_{\mu\nu}\equiv0$ legt dann fest, welche Spannungen $T^Q$ tragen muss, und P4 wählt die Lokalisierung der Energiedichte so, dass alle Komponenten zugleich gelten. Für den Gowdy-Träger wird das in Abschnitt 23.4 explizit und exakt gezeigt; allgemein ist es eine Konstruktionsvorschrift, deren Lösbarkeit für jede Symmetrie zu prüfen ist. (3) Für $\Psi=Re^{iS/\hbar}$ und $H=\tfrac{p^2}{2m}+V$ ist $\int R^2\bigl(\tfrac{(\partial S)^2}{2m}+V+Q\bigr)=\langle\widehat H\rangle$, weil $\int R^2Q=\tfrac{\hbar^2}{2m}\int(\partial R)^2$ und $\langle\hat p^2\rangle=\int(\hbar^2(\partial R)^2+R^2(\partial S)^2)$. (4) folgt aus der expliziten Form von $T^Q$ in Satz 11. $\square$
+
+**Was gewählt und was hergeleitet ist.** Gewählt sind die ausgezeichnete Zeit (P1) und die Lokalisierung der Quantenenergiedichte (P4). Hergeleitet sind die Born-Regel, das Signalverbot, die Konsistenz der rekonstruierten Raumzeit im Gowdy-Träger, der Mittelwertsatz und der klassische Grenzfall. Die Wahl der Zeit hat einen Preis: Die Bohmschen Bahnen, und damit die rekonstruierte Geometrie einer einzelnen Welt, hängen von ihr ab (Abschnitt 23.5). Die statistischen Vorhersagen der Quantentheorie auf den Schnitten der gewählten Zeit tun das nicht.
+
+**Prüfung.** `work/phase43_einzeit_rueckwirkung.py` prüft den Mittelwertsatz exakt für Gauß-Moden und numerisch für einen nicht-gaußischen Zustand. *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitBorn.lean` (`kein_signal`: Invarianz der Born-Randverteilung unter lokalen unitären Operationen in endlicher Dimension; `mittelwert_gauss` und `mittelwert_Q`: Mittelwertsatz für eine Gauß-Mode; `mittelwert_ohne_Q_falsch`: ohne Quantenpotential fehlt genau $\hbar^2a/(4t)$; `fluktuation_mode`: Streuung der Modenenergie), mit den Gauß-Momenten als Voraussetzungen; die Equivarianz selbst ist Satz 3 (`work/lean/Funktional/Synthese/KovarianteAequivarianz.lean`).
+
+### 23.4 Die Gowdy-Instanz ist exakt widerspruchsfrei
+
+**Gleichungen.** Im Gowdy-Träger $g=e^{2\nu}(-dt^2+d\theta^2)+t\,(e^Pdx^2+e^{-P}dy^2)$ mit masselosem Skalarfeld $\Phi$ sind die physikalischen Freiheitsgrade die Gravitationswelle $P$ und das Feld $\Phi$. Ihre Bohmschen Feldgleichungen lauten mit den Quantenkräften $F_P$ und $f_\Phi$
+$$
+tP_{,tt}+P_{,t}-tP_{,\theta\theta}=-F_P,\qquad t\Phi_{,tt}+\Phi_{,t}-t\Phi_{,\theta\theta}=-f_\Phi .
+$$
+Die Einzeit-Rekonstruktion setzt für die übrige Geometrie
+$$
+\nu_{,t}=-\frac1{4t}+\frac t4\bigl(P_{,t}^2+P_{,\theta}^2\bigr)+\frac{\kappa t}2\bigl(\Phi_{,t}^2+\Phi_{,\theta}^2\bigr)+Z,\qquad \nu_{,\theta}=\frac t2P_{,t}P_{,\theta}+\kappa t\,\Phi_{,t}\Phi_{,\theta},
+$$
+mit der *bilanz-lokalisierten Quantenenergie* $Z$, festgelegt durch
+$$
+\partial_\theta Z=-\Bigl(\tfrac12F_PP_{,\theta}+\kappa f_\Phi\Phi_{,\theta}\Bigr),\qquad \oint Z\,\mathrm d\theta=\oint\bigl(Q_P+\kappa Q_\Phi\bigr)\mathrm d\theta ,
+$$
+wobei $Q_P,Q_\Phi$ die lokalen Quantenpotentialdichten in geometrischer Normierung sind. In der Sprache des Rückwirkungsabschnitts ist $Z$ die nichtlokale Dichte $\tilde Q$ der dortigen zweiten Zuordnung; Kapitel 23 erhebt diese Zuordnung zum Prinzip. Die Quantenspannung hat die gemischten Komponenten
+$$
+\rho_Q=p^Q_\theta=\frac{e^{-2\nu}Z}{\kappa t},\qquad T^Q{}^t{}_\theta=0,\qquad p^Q_x-p^Q_y=-\frac{e^{-2\nu}F_P}{\kappa t},
+$$
+und $p^Q_\perp=\tfrac12(p^Q_x+p^Q_y)$ ist durch die $t$-Bilanz bestimmt.
+
+**Satz 11 (Gowdy-Instanz).** *Mit diesen Festlegungen gelten alle Einstein-Gleichungen $G^\mu{}_\nu=\kappa(T^\Phi+T^Q)^\mu{}_\nu$ exakt, in jeder Ordnung von $\kappa$. Insbesondere sind die beiden Gleichungen für $\nu$ integrabel, die Flächenzeit $R=t$ bleibt zulässig, $\nu$ ist periodisch, die gesamte Spannung erfüllt beide Bilanzen, und ohne Quantenkräfte und Quantenpotential verschwindet $T^Q$.*
+
+*Herleitung.* (i) *Integrabilität.* Leitet man $\nu_{,\theta}$ nach $t$ und $\nu_{,t}$ nach $\theta$ ab und setzt die Bohmschen Feldgleichungen ein, so bleibt nach der Impulsbilanz des Rückwirkungsabschnitts
+$$
+\partial_t\nu_{,\theta}-\partial_\theta\nu_{,t}=-\Bigl(\tfrac12F_PP_{,\theta}+\kappa f_\Phi\Phi_{,\theta}\Bigr)-\partial_\theta Z=0 .
+$$
+Mit der lokalen Dichte $\partial_\theta Z=\partial_\theta(Q_P+\kappa Q_\Phi)$ bliebe genau der Defekt $\mathcal D$ von Kapitel 19 stehen. (ii) *Flächenzeit.* Für $R=t$ ist $R^x{}_x+R^y{}_y=e^{-2\nu}(R_{,tt}-R_{,\theta\theta})/R=0$, und die Einstein-Gleichung verlangt $\kappa(\rho-p_\theta)=0$; das gilt für das Skalarfeld und wegen $\rho_Q=p^Q_\theta$ auch für den Quantenanteil. (iii) *$tt$-, $t\theta$- und $\theta\theta$-Komponenten.* Sie sind erster Ordnung in $\nu$ und gelten nach Konstruktion von $\nu_{,t}$ und $\nu_{,\theta}$ mit $\rho_Q=p^Q_\theta$. (iv) *Transversale Komponenten.* Die Differenz $G^x{}_x-G^y{}_y$ ist die Wellengleichung von $P$; mit der Bohmschen Gleichung bleibt $-e^{-2\nu}F_P/t$ stehen, das die anisotrope Spannung trägt. Die Summe enthält $\nu_{,tt}-\nu_{,\theta\theta}$ und legt $p^Q_\perp$ fest; dass dieses $p^Q_\perp$ dieselbe $t$-Bilanz erfüllt, ist die Bianchi-Kontrolle. (v) *Periodizität.* Für translationsinvariante Zustände verschwindet $\oint(\tfrac12F_PP_{,\theta}+\kappa f_\Phi\Phi_{,\theta})\mathrm d\theta$, weil $\mathcal Q$ unter der Drehung der Modenpaare invariant ist; außerdem ist $\oint\nu_{,\theta}\mathrm d\theta=\kappa\sum_f\sum_k k\,(p_{x,k}y_k-p_{y,k}x_k)_f$ mit den Bohmschen Impulsen der normierten Moden, und das ist bis aufs Vorzeichen die Ableitung der Phase $S$ längs der gemeinsamen Drehung aller Modenpaare; sie verschwindet für jeden Zustand mit $\widehat K\Psi=0$ an jeder Konfiguration. Im Bohmschen Vakuum sieht man das auch direkt: Beide Moden eines Paares werden mit demselben Faktor $|w_k(t)|/|w_k(t_0)|$ skaliert. Damit sind $Z$ und $\nu$ periodisch. (vi) *Exaktheit.* Die Feldgleichungen von $P$ und $\Phi$ enthalten $\nu$ nicht; die Rekonstruktion wirkt nicht auf die Felder zurück, und es gibt keine höhere Ordnung in $\kappa$, in der ein Rest entstehen könnte. $\square$
+
+**Ein Bohmsches Gowdy-Universum.** Für eine nach $|\Psi|^2$ gezogene Anfangskonfiguration des Hankel-Vakuums beider Felder mit zwölf Modenpaaren wird $\nu(t,\theta)$ auf einem Gitter von 512 Punkten konstruiert. Die Integrabilitätsbedingung ist zu den Zeiten $t=1{,}3$, $2{,}0$ und $2{,}7$ bis auf relative Reste von $5\cdot10^{-9}$, $2\cdot10^{-9}$ und $1\cdot10^{-9}$ erfüllt (Rundungs- und Differenzenfehler); mit der lokalen Dichte $Q$ ist der Rest dagegen um zwei bis drei Größenordnungen größer als die Terme der Integrabilitätsbedingung selbst. Das Mittel von $\nu_{,\theta}$ verschwindet zu allen Zeiten auf $10^{-17}$.
+
+**UV-Verhalten.** Punktweise wachsen die Bohmschen Dichten mit der Modenzahl $K$ (die Energiedichte etwa wie $K^2$, der Defekt wie $K^3$), wie es für Feldkonfigurationen typischer Vakuumzustände zu erwarten ist. Geglättet mit einer Testfunktion $g$ werden sie endlich. Für ein Feld $q=\sum_k(x_k\cos k\theta+y_k\sin k\theta)/\sqrt\pi$ mit Born-Varianz $1/(2a_k)$ und Bohmschem Impuls $p=-\hbar b_kx$, $A_k=a_k+ib_k=-\tfrac{it}{\hbar}\dot w_k/w_k$, ist $\int gE_B\,\mathrm d\theta$ mit $E_B=\pi_B^2/(2t)+tq'^2/2+Q$ eine quadratische Form, deren Einträge aus zwei Bausteinen bestehen:
+$$
+D_{kl}=\frac{\hbar^2}{2t}(b_kb_l-a_ka_l)+\frac t2kl\ \ \text{vor}\ \hat g(k-l),\qquad S_{kl}=\frac{\hbar^2}{2t}(b_kb_l-a_ka_l)-\frac t2kl\ \ \text{vor}\ \hat g(k+l).
+$$
+Die Hankel-Asymptotik $H^{(1)}_0$, $H^{(1)}_1$ ergibt $a_k=\tfrac{tk}\hbar+\tfrac1{8\hbar kt}+O(k^{-3})$ und $b_k=\tfrac1{2\hbar}-\tfrac1{8\hbar k^2t^2}+O(k^{-4})$. Setzt man diese Entwicklungen ein, so heben sich in $D_{kl}$ die Terme der Ordnung $kl$ und $1$ weg, und es bleibt
+$$
+D_{kl}=-\frac{(k-l)^2}{16\,t\,kl}+O\Bigl(\frac1{kl}\Bigr)
+$$
+(mit den führenden Termen allein exakt $-\tfrac{(k-l)^2}{16tkl}-\tfrac1{128klt^3}$; der Rest der Ordnung $1/(kl)$ hängt von den nächsten Gliedern der Asymptotik ab, auf der Diagonale ist er $D_{kk}=\tfrac1{8k^2t^3}+\dots$), während ohne Quantenpotential $D^{(0)}_{kl}=\tfrac1{8t}+\tfrac{tkl}2$ bliebe. Das Quantenpotential hebt also die Differenzfrequenzen, die bei glatter Glättung allein divergieren würden, bis auf einen Rest der Ordnung $(k-l)^2/(kl)$ auf; die Summenfrequenzen tragen $\sum_n n^3|\hat g_n|^2$ bei. Die Streuung der geglätteten Energiedichte ist daher endlich, sobald $\sum_nn^3|\hat g_n|^2<\infty$ ist, und ohne Quantenpotential divergiert sie wie $K^3$, weil der Diagonalbeitrag $\sum_kk^2$ mit $\hat g(0)=1$ eingeht. Für den Defekt ist die Schwelle $\sum_nn^5|\hat g_n|^2<\infty$. Numerisch konvergieren mit einer $C^3$-Testfunktion die geglättete Bohmsche Energiedichte (Streuung $0{,}40669$), die Einzeit-Energiedichte $\mathcal H_B+\tilde Q$ ($\approx0{,}069$), die Impulsdichte als Quelle von $\nu_{,\theta}$ ($\approx0{,}192$) und der Defekt ($1{,}8618$); ohne Quantenpotential wächst die Streuung um den Faktor $2^{3/2}$ je Verdopplung von $K$, und mit einer nur $C^1$-glatten Testfunktion wächst der geglättete Defekt logarithmisch. Die rekonstruierte Geometrie einer einzelnen Bohmschen Welt ist demnach im Kontinuum nur geglättet definiert, wie Feldkonfigurationen in der Quantenfeldtheorie überhaupt.
+
+**Prüfung.** `work/phase41_einzeit_gowdy.py` berechnet Ricci- und Einstein-Tensor aus der Metrik und prüft alle Komponenten, die Integrabilität, beide Bilanzen, die $R$-Gleichung und den klassischen Grenzfall symbolisch sowie das numerische Universum: 13 Prüfungen, 5 erkannte Gegenproben, `all_pass`. `work/phase42_einzeit_uv.py` prüft die Asymptotik der Breiten, die Kürzung, die geschlossene Paarformel gegen direkte Quadratur, Konvergenz und Schwellen: 13 Prüfungen, 5 erkannte Gegenproben. *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitGowdy.lean` (`integrabel_einzeit`: Integrabilität mit Bilanz-Lokalisierung; `defekt_lokal`: Defekt mit lokaler Dichte; `einzeit_bilanz`: die zugrunde liegende Identität ohne Voraussetzungen; `nut_ableitung`, `nuth_ableitung`, `spannung_ableitung`: die Jets sind wirkliche Ableitungen; `bilanz_theta_einzeit`: $\theta$-Bilanz der Gesamtspannung; `anisotropie_klassisch`) und `work/lean/Funktional/Einzeit/EinzeitGlaettung.lean` (`produkt_cos_cos`, `produkt_sin_sin`, `produkt_cos_sin`; `differenz_koeffizient` und `differenz_koeffizient_ohne_Q`: Kürzung mit und ohne Quantenpotential; `schwelle_energie`, `schwelle_defekt`: Summierbarkeitsschwellen; `quadratsumme`: Wachstum des Diagonalbeitrags). Die Herkunft der Quantenkräfte aus einem Zustand, die Hankel-Asymptotik und die Varianzformel sind nicht formalisiert, sondern symbolisch und numerisch geprüft.
+
+### 23.5 Uhrenwahl: Was an der ausgezeichneten Zeit hängt
+
+**Umbenennen der Zeit ändert nichts.** Wird dieselbe Blätterung mit einer anderen Zeitkoordinate $T=F(\tau)$, $F'>0$, durchlaufen, so wird die Zustandsgleichung zu $i\hbar\,\partial_T\Psi=\widehat H_{\rm red}/F'\,\Psi$ und die Bohmsche Geschwindigkeit zu $\mathrm dq/\mathrm dT=(\mathrm dq/\mathrm d\tau)/F'$. Die Bahnen sind als Kurven dieselben; nur ihre Parametrisierung ändert sich.
+
+**Eine andere Blätterung ist eine andere Theorie.** Anders ist es, wenn die Schnitte selbst wechseln. Die naheliegende Alternative zur Flächenzeit ist die York-Zeit, deren Schnitte konstante mittlere Krümmung haben [RoserValentini2014; Roser2016]. Für die Flächenschnitte des Gowdy-Trägers ist die mittlere Krümmung $K=\nabla_\mu n^\mu=e^{-\nu}(\nu_{,t}+1/t)$. Im Hintergrund ohne Rückwirkung ist $\nu$ homogen, die Flächenschnitte sind dann Schnitte konstanter mittlerer Krümmung, und beide Zeiten stimmen überein. Mit Rückwirkung wird $\nu$ inhomogen; im Bohmschen Universum von Abschnitt 23.4 beträgt die relative Schwankung von $K$ längs eines Flächenschnitts zur Zeit $t=2$ für $\kappa=0{,}05$, $0{,}1$ und $0{,}2$ jeweils $0{,}0099$, $0{,}0200$ und $0{,}0403$, wächst also linear in $\kappa$. *Die Mehrdeutigkeit der ausgezeichneten Zeit ist demnach selbst ein Rückwirkungseffekt der Ordnung $\kappa$*: Flächen- und York-Zeit definieren verschiedene Einzeit-Theorien, deren Bohmsche Geometrien sich in erster Ordnung von $\kappa$ unterscheiden.
+
+**Innere Uhren.** In der Quantenkosmologie hängt die Quantendynamik von der Wahl der inneren Zeit ab [MalkiewiczPeterVitenti2020], und für de-Broglie-Bohm-Bahnen ist diese Abhängigkeit besonders ausgeprägt, während Erwartungswert-Bahnen sie nicht zeigen [MalkiewiczPeterVitenti2022, Abschnitte 5–6]. Das stimmt mit der Lage hier überein: Die ausgezeichnete Zeit ist Teil der Theorie. Die Flächenzeit des Gowdy-Trägers ist geometrisch ausgezeichnet, weil $R$ der Flächeninhalt der Symmetriebahnen und damit ein Skalar ist; eine Begründung, die eine Zeit für jede Raumzeit festlegt, fehlt.
+
+**Prüfung.** `work/phase45_einzeit_uhr.py`, Gruppe Z3 (mittlere Krümmung aus der Metrik, lineares Wachstum in $\kappa$). *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitUhr.lean` (`reparametrisierung`: Kettenregel; `bahn_als_menge`: Bild der Bahn unter monotoner Umparametrisierung unverändert).
+
+### 23.6 Herleitung aus der Quantengeometrie: der Nullmoden-Sektor
+
+**Fragestellung.** Abschnitt 23.4 behandelt die Flächenzeit $R=t$ klassisch. Lässt sich die Einzeit-Theorie aus einer Theorie herleiten, in der auch die Geometrie quantisiert ist? Für die homogenen Freiheitsgrade, die Nullmoden, ist das exakt möglich.
+
+**Homogener Sektor aus der Einstein–Hilbert-Wirkung.** Für die homogene Metrik $e^{2\nu}(-N^2dt^2+d\theta^2)+R(e^Pdx^2+e^{-P}dy^2)$ mit homogenem Skalarfeld ist die Einstein–Hilbert-Dichte linear in den zweiten Ableitungen; nach partieller Integration bleibt die Lagrangefunktion erster Ordnung
+$$
+L_1=-\frac{\dot R\dot\nu}{\kappa N}-\frac{\dot R^2}{4\kappa NR}+\frac{R\dot P^2}{4\kappa N}+\frac{R\dot\Phi^2}{2N}.
+$$
+Mit $p_\nu=-\dot R/(\kappa N)$, $p_R=-\dot\nu/(\kappa N)-\dot R/(2\kappa NR)$, $p_P=R\dot P/(2\kappa N)$, $p_\Phi=R\dot\Phi/N$ ist die Hamiltonfunktion $N\,C$ mit der Bedingung
+$$
+C=-\kappa\,p_Rp_\nu+\frac{\kappa\,p_\nu^2}{4R}+\frac{\kappa\,p_P^2}R+\frac{p_\Phi^2}{2R}=0 .
+$$
+Der gemischte Term $p_Rp_\nu$ ist typisch für dimensionsreduzierte Gravitation: Die DeWitt-Metrik der Geometrie ist indefinit, und $\nu$ und $R$ sind zueinander konjugierte Richtungen.
+
+**Dirac-Quantisierung.** Quantisiert man $\widehat C\Psi=0$ mit $\hat p=-i\hbar\partial$ und sucht Eigenzustände von $\hat p_\nu$, $\Psi=e^{i\varepsilon\nu/\hbar}\psi(R,P,\Phi)$, so wird die Bedingung *exakt* zur Schrödinger-Gleichung in der Flächenzeit $R$:
+$$
+i\hbar\,\partial_R\psi=h\,\psi,\qquad h=-\frac{\kappa\varepsilon^2/4+\kappa\,\hat p_P^2+\hat p_\Phi^2/2}{\kappa\,\varepsilon\,R}.
+$$
+Klassisch gehört dazu $\dot R=-\kappa Np_\nu$; die konforme Flächenzeit ($N=1$, $R=t$) ist der Eigenwert $\varepsilon=-1/\kappa$, und dann reproduziert $\dot\nu=\partial C/\partial p_\nu$ mit $C=0$ genau die homogene Gowdy-Gleichung $\dot\nu=-\tfrac1{4t}+\tfrac t4\dot P^2+\tfrac{\kappa t}2\dot\Phi^2$. Der Term $\kappa p_\nu^2/(4R)$ ist im Eigenzustand eine Konstante und liefert den Summanden $-1/(4t)$.
+
+**Folgerung.** Die Einzeit-Theorie ist der exakte Sektor scharfer Nullmoden-Impulse $p_\nu$ einer Dirac-Quantisierung, in der die homogene Geometrie ($R$, $\nu_0$) quantisiert ist. Superpositionen verschiedener $\varepsilon$ ergeben eine lineare Verallgemeinerung, in der die Lapse von der Konfiguration abhängt. Strom und Kontinuität gelten dort nach Satz 1 auch mit der indefiniten Konfigurationsmetrik; die Positivität der Dichte auf den Schnitten $R=\text{const}$ ist aber wie beim Klein-Gordon-Strom nicht automatisch und für Superpositionen gesondert zu prüfen. Der Unterschied zum hybriden Weg bleibt grundsätzlich: Dort wirkt eine aus den Bahnen gespeiste klassische Größe auf die Zustandsgleichung, hier steckt jede Abhängigkeit in einer linearen Wellenfunktion. Für die inhomogenen Freiheitsgrade wäre eine Dirac-Quantisierung der lokalen Constraints nötig; sie ist nicht ausgeführt, und die Lokalisierung der Quantenenergiedichte (P4) bleibt daher *gewählt*. Die Born–Oppenheimer-Fassung dieses Gedankens, in der eine quasiklassische Geometrie die Zeit liefert und die bedingte Wellenfunktion der Materie einer effektiven Schrödinger-Gleichung gehorcht, ist bekannt [Kim1997; Struyve2024time, Abschnitte 3–4]; der Nullmoden-Sektor ist ihr exakter Spezialfall.
+
+**Prüfung.** `work/phase45_einzeit_uhr.py`, Gruppen Z1 und Z2: Herleitung von $L_1$ aus dem Ricci-Skalar, Legendre-Transformation, Deparametrisierung, Dirac-Bedingung für $p_\nu$-Eigenzustände, homogene Gowdy-Gleichung; 9 Prüfungen, 3 erkannte Gegenproben. *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitUhr.lean` (`impulse_kanonisch` und `nullmoden_legendre`: Impulse und Legendre-Transformation; `hamilton_gleichungen`; `phasen_jets` und `dirac_sektor`: Dirac-Bedingung im $p_\nu$-Eigenzustand genau dann, wenn die Schrödinger-Gleichung in $R$ gilt; `flaechenzeit_eigenwert`). Die partielle Integration der Einstein–Hilbert-Dichte, die Operatorordnung von $\widehat C$ und die Lösungstheorie sind symbolisch beziehungsweise nicht geprüft.
+
+### 23.7 Rückwirkung der Wellen auf den Hintergrund
+
+**Die Nullmode.** Mittelt man die Rekonstruktion über den Kreis, so wird die homogene Geometriefunktion $\nu_0=\tfrac1{2\pi}\oint\nu\,\mathrm d\theta$ durch
+$$
+\dot\nu_0=-\frac1{4t}+\frac\kappa{2\pi}\sum_fE_f(t),\qquad E_f=\oint\bigl(\mathcal H_{B,f}+Q_f\bigr)\mathrm d\theta
+$$
+bestimmt, mit der totalen Bohmschen Energie $E_f$ des Feldes $f$ (wegen $\oint\tilde Q=\oint Q$ hängt sie nicht von der Lokalisierung ab). Das ist die Rückwirkung der Gravitationswellen und des Skalarfeldes auf die Expansion des homogenen Hintergrundes, berechnet in einer einzelnen Bohmschen Welt. In den bisherigen Bohmschen Rechnungen zu kosmologischen Störungen entwickelt sich der Hintergrund dagegen unabhängig von den Störungen; die Rückwirkung wird als möglicherweise prüfbare Korrektur nur in Aussicht gestellt [PintoNetoStruyve2019, Abschnitte 7.1 und 8].
+
+**Mittelwert gleich semiklassisch.** Nach Satz 10 (3) ist das Born-Mittel von $E_f$ der Erwartungswert $\langle\widehat H_f\rangle$. Je Mode und Feld ist $\langle\widehat H_k\rangle=\tfrac{\hbar^2(a_k^2+b_k^2)}{4a_kt}+\tfrac{tk^2}{4a_k}$, und die Hankel-Asymptotik ergibt
+$$
+\langle\widehat H_k\rangle=\frac\hbar2\sqrt{k^2+\frac1{4t^2}}-\frac{\hbar}{32\,k^3t^4}+O(k^{-5}) .
+$$
+Der erste Term ist die Nullpunktsenergie der effektiven Frequenz der Modengleichung in der Form $\ddot u+(k^2+1/(4t^2))u=0$ für $u=\sqrt t\,x$; zieht man ihn ab (adiabatische Renormierung bis zur zweiten Ordnung), so konvergiert die Summe. Für $\hbar=1$, $t=1$ ist der renormierte Mittelwert je Feld $-0{,}02946$. Im Mittel ist die Bohmsche Rückwirkung also die der semiklassischen Gravitation.
+
+**Fluktuation endlich.** Die totale Bohmsche Energie ist eine quadratische Form der Modenamplituden,
+$$
+E_f=\sum_k D_{kk}\,(x_k^2+y_k^2)+\sum_k\frac{\hbar^2a_k}t,\qquad D_{kk}=\frac{\hbar^2}{2t}(b_k^2-a_k^2)+\frac{tk^2}2=\frac1{8k^2t^3}+\dots,
+$$
+also ist ihre Streuung $\sum_kD_{kk}^2/a_k^2$ und konvergiert wie $\sum k^{-6}$; ohne Quantenpotential wäre $D_{kk}\approx tk^2/2$, und die Streuung divergierte. Für $\hbar=\kappa=1$ ist die Streuung des Beitrags eines Feldes zur Rückwirkung auf $\nu_0$, über $t\in[1,3]$ integriert, $(1{,}97\cdot10^{-3})^2$; sie hängt von $K$ nicht mehr ab. Jede Bohmsche Welt hat damit ihre eigene, endliche Abweichung von der semiklassischen Expansionsgeschichte. Diese Streuung ist eine Vorhersage der Einzeit-Theorie über die semiklassische Gravitation hinaus; sie ist für realistische Kopplungen klein und derzeit nicht beobachtbar.
+
+**York-Zeit für kosmologische Störungen.** Die Übertragung auf Störungen einer homogenen Kosmologie in York-Zeit [RoserValentini2014; Roser2016] ist nicht ausgeführt. Löst man dort die Hamilton-Bedingung nach dem Volumen auf, so ist die reduzierte Hamiltonfunktion nicht quadratisch in den Impulsen des Hintergrundes, und die Bohmsche Führung ist dann nicht mehr allein durch eine Konfigurationsmetrik festgelegt; das verlangt eine eigene Untersuchung. Der Gowdy-Träger liefert die Rückwirkung dagegen exakt; er bleibt deshalb das tragende Beispiel dieses Kapitels.
+
+**Prüfung.** `work/phase43_einzeit_rueckwirkung.py`: Mittelwertsatz exakt und numerisch, Zerlegung der totalen Energie, Asymptotik von $D_{kk}$ und $\langle\widehat H_k\rangle$ mit 40 Stellen Genauigkeit, Konvergenz von Streuung und renormiertem Mittelwert, Streuung der Rückwirkung auf $\nu_0$; 10 Prüfungen, 3 erkannte Gegenproben. *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitBorn.lean` (`mittelwert_gauss`, `mittelwert_Q`, `fluktuation_mode`: Mittelwertsatz und Streuung je Gauß-Mode); Asymptotik und Summen sind numerisch geprüft.
+
+### 23.8 Nähe der Singularität: Das Quantenpotential wird ultralokal
+
+Für $t\to0$ liegen die Moden außerhalb des Horizonts, $kt\ll1$. Die Wronski-Darstellung der Breite, $a_k=\tfrac{2/\pi}{\hbar|H^{(1)}_0(kt)|^2}$, und die Entwicklung $|H^{(1)}_0(z)|^2=1+\tfrac4{\pi^2}(\ln\tfrac z2+\gamma)^2+O(z^2\ln z)$ ergeben
+$$
+a_k\simeq\frac{\pi}{2\hbar L_k^2},\qquad L_k=\ln\frac{kt}2+\gamma,\qquad \frac{a_K}{a_1}=\Bigl(\frac{|L_1|}{|L_1|-\ln K}\Bigr)^2\to1 .
+$$
+Die Breiten werden also von $k$ unabhängig, die Funktion $F=\sum_ka_kx_ke_k$ wird zu $\bar a\,q$, und die Quantenpotentialdichte hängt nur noch vom Feldwert am selben Ort ab. Der nichtlokale Anteil des Defekts fällt dabei nur logarithmisch: Für $K=16$ ist er bei $t=10^{-8}$, $10^{-16}$, $10^{-32}$ und $10^{-64}$ gleich $0{,}135$, $0{,}066$, $0{,}033$ und $0{,}016$, sein Produkt mit $|\ln t|$ liegt zwischen $2{,}40$ und $2{,}49$. Nahe der Singularität wird die Bohmsche Gowdy-Dynamik auf Skalen jenseits des Horizonts demnach ultralokal: Die Führung mit vielen Zeiten wird asymptotisch wegunabhängig, denn die ultralokale quadratische Dichte, gegen die $Q$ strebt, ist nach §22.13 anomaliefrei; die Quantenspannung, die die Bilanz erfüllt, wird lokal. Das ist eine asymptotische Aussage mit langsamer Konvergenz; für Moden innerhalb des Horizonts bleibt die Nichtlokalität bestehen.
+
+**Prüfung.** `work/phase44_einzeit_singularitaet.py`: Wronski-Darstellung, Kleinargument-Entwicklung, Verhältnis der Breiten, $1/|\ln t|$-Gesetz; 4 Prüfungen, 2 erkannte Gegenproben. *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitSingularitaet.lean` (`breite_wronski`: Wronski-Darstellung der Breite; `breite_kleines_argument`: $a_k<\pi/(2\hbar L_k^2)$; `breiten_verhaeltnis`: $0\le(u/(u-L))^2-1\le8L/u$ für $u\ge2L$; `breiten_grenzwert`: Grenzwert $1$). Dass $w_k$ eine Hankel-Lösung mit Wronski-Konstante $2/\pi$ ist und die Kleinargument-Entwicklung gilt, geht als Voraussetzung ein.
+
+### 23.9 Status und offene Punkte
+
+| Baustein | Status | Prüfskript (Gegenproben) | Lean-Kern |
+|---|---|---|---|
+| Signal-Satz für hybride Kopplung | hergeleitet (Modell exakt, Numerik) | `phase40` (4) | `SignalHybrid`, `EinzeitBorn` |
+| Einzeit-Prinzip P1–P5 | gewählt | — | — |
+| Satz 10: Born-Regel, Signalverbot, Mittelwertsatz | hergeleitet | `phase43` (3) | `EinzeitBorn`, `KovarianteAequivarianz` |
+| Satz 11: Gowdy-Instanz, alle Einstein-Gleichungen | hergeleitet, exakt in $\kappa$ | `phase41` (5) | `EinzeitGowdy` |
+| Bilanz-Lokalisierung der Quantenenergie | gewählt, eindeutig bis auf die Nullmode | `phase41` (5) | `EinzeitGowdy` |
+| UV: geglättete Größen endlich | hergeleitet (Asymptotik numerisch) | `phase42` (5) | `EinzeitGlaettung` |
+| Uhrenwahl, Abweichung Fläche/York | gewählt; Abweichung von Ordnung $\kappa$ | `phase45` (3) | `EinzeitUhr` |
+| Nullmoden-Dirac-Sektor | hergeleitet | `phase45` (3) | `EinzeitUhr` |
+| Rückwirkung auf den Hintergrund | hergeleitet; Mittel semiklassisch, Streuung endlich | `phase43` (3) | `EinzeitBorn` |
+| Ultralokalität nahe der Singularität | hergeleitet (asymptotisch, logarithmisch langsam) | `phase44` (2) | `EinzeitSingularitaet` |
+| York-Zeit für kosmologische Störungen | offen | — | — |
+
+**Offen bleiben:** eine Begründung der ausgezeichneten Zeit, die über symmetrische Modelle hinausreicht; die Herleitung der Lokalisierung aus einer Dirac-Quantisierung der lokalen Constraints; die volle $3{+}1$-Theorie ohne Symmetrie; die York-Zeit-Fassung für kosmologische Störungen; die globale Existenz der Bahnen; und eine empirisch prüfbare Abweichung von der Quantentheorie, die nach heutigem Stand nur außerhalb des Quantengleichgewichts zu erwarten ist [Valentini2002signal].
+
+**Einordnung.** Das verallgemeinerte Bohmsche Gleichungssystem ist in der Einzeit-Form für den Gowdy-Träger widerspruchsfrei, signalfrei und im Kontinuum geglättet endlich, und seine mittlere Rückwirkung ist die semiklassische. Es vereinigt Quantenmechanik und Gravitation in diesem Modell in dem Sinn, dass alle Gleichungen zugleich gelten und die Geometrie aus der Quantendynamik folgt. Relativistisch invariant ist es auf der Ebene der einzelnen Bahnen nicht: Es braucht eine ausgezeichnete Zeit, und die Relativität gilt für die statistischen Vorhersagen. Das ist der Stand jeder bekannten Bohmschen Feldtheorie und keine Besonderheit dieses Modells.
+
+## 24. Bohmsche Dynamik der Einzeit-Theorie: Bahnen, Uhr, Singularität und Gleichgewicht
+
+Kapitel 23 hat gezeigt, dass die Einzeit-Fassung im Gowdy-Träger eine exakt widerspruchsfreie Bohmsche Raumzeit liefert, und hat dabei eine Reihe von Fragen ausdrücklich offen gelassen: wie sich die einzelnen Bahnen nahe der Singularität verhalten, ob sie für alle Zeiten existieren, ob die Flächenzeit auch für Superpositionen der Nullmode eine Uhr bleibt, ob ein anfängliches Quanten-Nichtgleichgewicht relaxiert und ob sich die Lokalisierung der Quantenenergie aus den lokalen Constraints herleiten lässt. Dieses Kapitel beantwortet die ersten vier Fragen und grenzt die fünfte mit einer berechneten Obstruktion ein.
+
+**Kurz gesagt.** Nahe der Singularität verhalten sich die Bohmschen Bahnen geschwindigkeitsdominiert: Jede Mode wächst logarithmisch in der Flächenzeit, und die Varianz des Geschwindigkeitskoeffizienten ist von der Modenzahl unabhängig. Das Feld dieser Koeffizienten ist weißes Rauschen; es ist punktweise divergent und erst geglättet eine Funktion. Die Bahnen existieren für endliche Fock-Superpositionen global, weil die Dynamik in einer Oszillatorzeit abläuft, die zur Singularität hin nur ein endliches Intervall durchläuft. Für Superpositionen der Nullmode bleibt die Flächenzeit keine monotone Uhr, und ein anfängliches Nichtgleichgewicht relaxiert außerhalb des Horizonts nicht, weil dort keine Oszillatorzeit zur Verfügung steht.
+
+### 24.1 Bahnen nahe der Singularität: geschwindigkeitsdominiertes Verhalten und weißes Rauschen
+
+**Fragestellung.** §23.8 hat gezeigt, dass die Breiten der Moden für $kt\ll1$ von der Modenzahl unabhängig werden und das Quantenpotential ultralokal wird. Über die Bahnen selbst sagt dieser Befund nichts: Er betrifft die Form des Quantenpotentials, nicht die Orte. Klassisch zeigen polarisierte Gowdy-Raumzeiten nahe der Singularität *geschwindigkeitsdominiertes* Verhalten (englisch asymptotically velocity term dominated, kurz AVTD): Die Gravitationswelle verhält sich wie $P(t,\theta)\approx v(\theta)\ln t+\phi(\theta)$, die Geschwindigkeit $v$ wird von der räumlichen Position bestimmt, und der Gradiententerm der Feldgleichung ist unterdrückt. Ob die Bohmschen Bahnen dasselbe tun, welche Verteilung die Koeffizienten haben und was das für die klassische AVTD-Bedingung bedeutet, war in §23.9 als offen geführt. Dieser Abschnitt beantwortet es.
+
+**Kurz gesagt.** Die Bohmschen Bahnen einer Gauß-Mode sind zeitunabhängige Vielfache der Breite, $x_k(t)=\xi_k\sigma_k(t)$. Für $kt\ll1$ wächst die Breite wie $|L_k|$ mit $L_k=\ln(kt/2)+\gamma$, also logarithmisch in $t$. Jede Mode zeigt daher AVTD-Verhalten mit einem Geschwindigkeitskoeffizienten $c_k=-\xi_k\sqrt{\hbar/\pi}$, dessen Varianz $\hbar/\pi$ nicht von $k$ abhängt. Das aus allen Moden gebildete Feld $v(\theta)$ ist weißes Rauschen: Seine punktweise Varianz wächst linear mit der Modenzahl $K$. Die klassische AVTD-Bedingung verlangt eine Funktion $v(\theta)$; in einer einzelnen Bohmschen Welt ist $v$ nur als Verteilung definiert und erst nach Glättung mit einer Testfunktion eine Funktion.
+
+**Voraussetzungen und Bezeichnungen.** Es gelten die Konventionen aus Kapitel 23: $\kappa=8\pi G_N$, Signatur $(-,+,+,+)$, $\hbar$ wird sichtbar geführt. Der Träger ist der polarisierte Gowdy-$T^3$-Träger mit der Metrik
+$$g=e^{2\nu}(-\,\mathrm dt^2+\mathrm d\theta^2)+t\,\bigl(e^P\mathrm dx^2+e^{-P}\mathrm dy^2\bigr)$$
+und der Flächenzeit $R=t$; $P$ ist die Gravitationswelle, $\Phi$ das masselose Skalarfeld, $q=\sum_{k=1}^K(x_k\cos k\theta+y_k\sin k\theta)/\sqrt\pi$ das normierte Feld einer der beiden Komponenten. Je Mode gilt die Hamiltonfunktion
+$$H_k=\frac{p^2}{2t}+\frac{tk^2x^2}{2},$$
+also die Modengleichung $\ddot x+\dot x/t+k^2x=0$. Die Breite einer Gauß-Lösung ist $\sigma=(2a)^{-1/2}$, ihr Chirp $b$, und $A=a+ib$. $L_k(t):=\ln(kt/2)+\gamma$ mit der Euler–Mascheroni-Konstante $\gamma$ ist für $kt<2e^{-\gamma}\approx1{,}12$ negativ. $\xi_k$ bezeichnet den auf eins normierten Anfangswert der Mode.
+
+**Herleitung in zehn Schritten.**
+
+*Schritt 1: Der Gauß-Ansatz und seine Phase.* Für die Moden-Schrödinger-Gleichung
+$$i\hbar\,\partial_t\psi_k=\Bigl(-\frac{\hbar^2}{2t}\partial_x^2+\frac{tk^2}{2}x^2\Bigr)\psi_k$$
+wird
+$$\psi_k(x,t)=c(t)\,\Bigl(\frac a\pi\Bigr)^{1/4}\exp\Bigl(-\frac{A x^2}{2}\Bigr),\qquad A=a+ib,$$
+angesetzt. Die logarithmische Ableitung ist nach der Kettenregel
+$$\frac{\partial_t\psi_k}{\psi_k}=\frac{\dot c}{c}+\frac{\dot a}{4a}-\frac{\dot A x^2}{2}.$$
+Der erste und der dritte Term sind neu gegenüber einer reinen Breitenänderung: $\dot c/c$ ist die Gesamtphase, $\dot A x^2/2$ der Chirp.
+
+*Schritt 2: Koeffizientenvergleich und Riccati-Gleichung.* Mit $\partial_x^2\psi_k=(-A+A^2x^2)\psi_k$ wird die Schrödinger-Gleichung nach Kürzen von $\psi_k$ zu einer Identität in $x$:
+$$i\hbar\Bigl(\frac{\dot c}{c}+\frac{\dot a}{4a}-\frac{\dot A x^2}{2}\Bigr)=\frac{\hbar^2A}{2t}+\Bigl(-\frac{\hbar^2A^2}{2t}+\frac{tk^2}{2}\Bigr)x^2 .$$
+Der Vergleich der Koeffizienten von $x^0$ und $x^2$ gibt zwei Gleichungen. Der $x^0$-Koeffizient liefert mit $\dot a=2\hbar ab/t$ die Phasengleichung
+$$\frac{\dot c}{c}=-\frac{i\hbar a}{2t};$$
+der $x^2$-Koeffizient liefert
+$$\dot A=-\frac{i\hbar}{t}A^2+\frac{itk^2}{\hbar},\qquad\text{also}\qquad \dot a=\frac{2\hbar ab}{t},\quad \dot b=\frac{\hbar^2(b^2-a^2)+k^2t^2}{\hbar t}.$$
+Der Phasenfaktor ist für die Bahn folgenlos, weil er nicht von $x$ abhängt. Ohne ihn ist der $x^0$-Koeffizient nicht erfüllbar: Der Realteil $\hbar^2a/(2t)$ bliebe stehen, während die linke Seite rein imaginär wäre. Der übliche Ansatz ohne Phase ist daher unvollständig; die numerische Prüfung führt beide Fassungen getrennt.
+
+*Schritt 3: Führung und Breite.* Mit $\Psi=|\Psi|e^{iS/\hbar}$ und $S=-\hbar bx^2/2$ ist $\partial_xS=-\hbar bx$, und die Führung aus §23.3 gibt
+$$\dot x_k=\frac{\partial_xS}{t}=-\frac{\hbar b}{t}x_k .$$
+Für die Breite $\sigma=(2a)^{-1/2}$ folgt mit der Kettenregel
+$$\frac{\dot\sigma}{\sigma}=-\frac{\dot a}{2a}=-\frac{\hbar b}{t}.$$
+Führungsgeschwindigkeit und Breitenwachstum haben damit denselben Koeffizienten.
+
+*Schritt 4: Quotientenregel.* Nach der Quotientenregel ist
+$$\frac{\mathrm d}{\mathrm dt}\Bigl(\frac{x_k}{\sigma_k}\Bigr)=\frac{\dot x_k\sigma_k-x_k\dot\sigma_k}{\sigma_k^2}=\frac{x_k}{\sigma_k}\Bigl(\frac{\dot x_k}{x_k}-\frac{\dot\sigma_k}{\sigma_k}\Bigr).$$
+Beide Klammerterme sind $-\hbar b/t$, die Differenz verschwindet. Also ist
+$$\frac{x_k(t)}{\sigma_k(t)}=\xi_k$$
+zeitunabhängig. Unter der Born-Regel ist $\xi_k$ standardnormalverteilt, weil $|\psi_k|^2$ die Dichte $\sqrt{a/\pi}\,e^{-ax^2}$ hat und $x=\xi\sigma$ die Dichte $\frac1{\sqrt{2\pi}}e^{-\xi^2/2}$ ergibt.
+
+*Schritt 5: Zweiter Weg über die Kontinuitätsgleichung.* Dieselbe Aussage folgt ohne Quotientenregel aus der Quantilerhaltung. Mit $\rho=|\psi_k|^2=\sqrt{a/\pi}\,e^{-ax^2}$ und $v=-\hbar bx/t$ ist
+$$\partial_t\rho+\partial_x(\rho v)=\rho\Bigl(\frac{\dot a}{2a}-ax^2\Bigr)+\rho\Bigl(-\frac{\hbar b}{t}+\frac{\hbar b}{t}ax^2\Bigr)=0,$$
+wobei $\dot a=2\hbar ab/t$ beide Klammern zum Verschwinden bringt. Die Wahrscheinlichkeitsmasse zwischen zwei Bahnen bleibt also erhalten, und die Quantile der Verteilung bewegen sich mit demselben Faktor wie die Breite. Das ist die Äquivarianz aus Satz 3 in einer Dimension; beide Wege zeigen dieselbe Konstanz.
+
+*Schritt 6: Hankel-Lösung und Kleinargument-Entwicklung.* Die Modengleichung wird von $w_k=H_0^{(1)}(kt)$ gelöst, und die Wronski-Relation legt die Breite fest:
+$$a_k=\frac{2/\pi}{\hbar\,|H_0^{(1)}(kt)|^2},\qquad \sigma_k=\frac{\sqrt{\pi\hbar}}{2}\,\bigl|H_0^{(1)}(kt)\bigr| .$$
+Für kleine Argumente ist
+$$\bigl|H_0^{(1)}(z)\bigr|^2=1+\frac{4}{\pi^2}\Bigl(\ln\frac z2+\gamma\Bigr)^2+O(z^2\ln z),$$
+also
+$$\sigma_k=\sqrt{\frac{\hbar}{\pi}}\,|L_k|\Bigl(1+\frac{\pi^2}{8L_k^2}-\frac{\pi^4}{128L_k^4}+\dots\Bigr).$$
+Der Vorfaktor folgt nicht aus der Riccati-Gleichung, die in $a$ linear und daher unter Skalierung von $a$ invariant ist, sondern aus der Wronski-Relation $W[J_0,Y_0](z)=2/(\pi z)$.
+
+*Schritt 7: AVTD-Form der Bahn.* Mit $L_k<0$, also $|L_k|=-L_k$, und $x_k=\xi_k\sigma_k$ folgt
+$$x_k(t)=-\xi_k\sqrt{\frac{\hbar}{\pi}}\,L_k+O\Bigl(\frac1{|L_k|}\Bigr)=c_k\ln t+\phi_k+O\Bigl(\frac1{|L_k|}\Bigr),$$
+mit
+$$c_k=-\xi_k\sqrt{\frac{\hbar}{\pi}},\qquad \phi_k=c_k\Bigl(\ln\frac k2+\gamma\Bigr).$$
+Das Residuum mal $|L_k|$ strebt gegen $\sqrt{\hbar/\pi}\,\pi^2/8$, der nächste Term ist $-\pi^4/(128\sqrt{\pi}L_k^2)$.
+
+*Schritt 8: Feld und weißes Rauschen.* Das Feld der Geschwindigkeitskoeffizienten ist
+$$v(\theta)=\sum_{k=1}^K\frac{c^x_k\cos k\theta+c^y_k\sin k\theta}{\sqrt\pi}.$$
+Mit $\operatorname{Var}(c_k)=\hbar/\pi$ und $\sum_k(\cos^2k\theta+\sin^2k\theta)=K$ ist die punktweise Varianz
+$$\operatorname{Var}v(\theta)=\frac{K\hbar}{\pi^2}.$$
+Sie wächst linear mit der Modenzahl; $v$ ist weißes Rauschen. Für eine Testfunktion $g\in L^2$ ist $\int g\,v\,\mathrm d\theta$ nach Parseval eine Summe unabhängiger Gaußvariablen mit endlicher Varianz $\frac{\hbar}{\pi^2}\sum_k|\hat g_k|^2$.
+
+*Schritt 9: Rekonstruktion von $\nu$.* Nach §23.4 ist
+$$\nu_{,t}=-\frac1{4t}+\frac t4\bigl(P_{,t}^2+P_{,\theta}^2\bigr)+\frac{\kappa t}{2}\bigl(\Phi_{,t}^2+\Phi_{,\theta}^2\bigr)+Z .$$
+Mit $P\approx v_P\ln t$ und $\Phi\approx v_\Phi\ln t$ ist $P_{,t}=v_P/t$ und $\Phi_{,t}=v_\Phi/t$, also
+$$\nu_{,t}\approx\frac{1}{4t}\bigl(v_P^2+2\kappa v_\Phi^2-1\bigr),\qquad \nu\approx\frac14\bigl(v_P^2+2\kappa v_\Phi^2-1\bigr)\ln t .$$
+Das ist eine Kasner-artige Form: Der Vorfaktor ist die gewichtete Summe der Geschwindigkeitsquadrate.
+
+*Schritt 10: Subdominanz der Zusatzterme.* Der Gradiententerm verhält sich zum Zeitableitungsterm wie
+$$\frac{tP_{,\theta}^2}{tP_{,t}^2}=\Bigl(\frac{P_{,\theta}}{P_{,t}}\Bigr)^2\sim t^2\ln^2t\,K^2\longrightarrow0 .$$
+Der Beitrag der Quantenspannung ist integrabel: Mit $\hbar^2a_k/t\sim1/(tL_k^2)$ ist
+$$\int_{t_0}^{t}\frac{\mathrm ds}{sL_k^2}=\frac1{|L_k(t)|}-\frac1{|L_k(t_0)|},$$
+also endlich. Beide Zusatzterme tragen zu $\nu$ nur $o(\ln t)$ bei.
+
+**Satz 12 (AVTD-Asymptotik der Bohmschen Bahnen).** *Sei $k\ge1$, $\hbar>0$, $\psi_k$ die Gauß-Lösung der Moden-Schrödinger-Gleichung mit Breite $\sigma_k=(2a_k)^{-1/2}$ und Chirp $b_k$, und $x_k$ die zugehörige Bohmsche Bahn. Dann gilt:*
+1. *$x_k(t)=\xi_k\sigma_k(t)$ mit einem zeitunabhängigen $\xi_k$, das unter der Born-Regel standardnormalverteilt ist.*
+2. *Für $t\to0^+$ gilt $x_k(t)=c_k\ln t+\phi_k+O(1/|L_k|)$ mit $c_k=-\xi_k\sqrt{\hbar/\pi}$ und $\phi_k=c_k(\ln(k/2)+\gamma)$.*
+3. *Die Varianz von $c_k$ ist $\hbar/\pi$ und hängt nicht von $k$ ab; das Feld $v(\theta)=\sum_k(c^x_k\cos k\theta+c^y_k\sin k\theta)/\sqrt\pi$ hat die punktweise Varianz $K\hbar/\pi^2$.*
+4. *Die rekonstruierte Geometriefunktion erfüllt $\nu=\tfrac14(v_P^2+2\kappa v_\Phi^2-1)\ln t+o(\ln t)$.*
+
+*Beweis.* (1) ist Schritt 4 mit der Quotientenregel; Schritt 5 gibt denselben Befund aus der Kontinuitätsgleichung. (2) ist Schritt 6 und Schritt 7: Die Breite ist bis auf Terme der Ordnung $1/|L_k|$ gleich $\sqrt{\hbar/\pi}|L_k|$, und $|L_k|=-L_k$ liefert die logarithmische Form. (3) folgt aus $\operatorname{Var}(c_k)=(\hbar/\pi)\operatorname{Var}(\xi_k)=\hbar/\pi$ und der Orthogonalität der Moden in Schritt 8. (4) ist Schritt 9 mit der Subdominanz aus Schritt 10. $\square$
+
+**Beispiel mit Zahlen.** Für $\hbar=1$ ist $\sqrt{\hbar/\pi}=0{,}5642$, also hat jede AVTD-Geschwindigkeit die Standardabweichung $0{,}5642$ und die Varianz $0{,}3183$, unabhängig von $k$. Bei $K=16$ Modenpaaren je Feld ist die punktweise Standardabweichung von $v$ gleich $4/\pi=1{,}273$, bei $K=100$ gleich $10/\pi=3{,}183$. Für $k=1$ und $t=10^{-24}$ ist $L_1=-55{,}4$; das Residuum der AVTD-Form mal $|L_1|$ weicht vom Grenzwert $0{,}696$ um weniger als $10^{-3}$ ab. Der Faktor zwischen den Breiten von $k=16$ und $k=1$ ist bei $t=10^{-30}$ gleich $(L_{16}/L_1)^2=1{,}077$, also bereits nahe eins: Die Breiten sind praktisch modenunabhängig.
+
+**Physikalische Deutung.** Die Bohmschen Bahnen zeigen im Einzeit-Gowdy-Träger dasselbe geschwindigkeitsdominierte Verhalten wie klassische Lösungen: Jede Mode wächst logarithmisch, und der Koeffizient ist der Bohmsche Impuls am Anfang. Der Unterschied zur klassischen AVTD-Aussage liegt in der Natur von $v$. Klassisch ist $v(\theta)$ eine glatte Funktion der räumlichen Position, die von den Anfangsdaten bestimmt wird, und die AVTD-Bedingung verlangt $0<v<1$ mit möglichen Spitzen (englisch spikes). Hier ist $v$ ein Gaußsches Rauschfeld mit modenunabhängiger Varianz je Mode: Es hat keine räumliche Struktur außer der durch den Modenschnitt $K$ vorgegebenen, seine punktweise Varianz divergiert mit $K$, und die Bedingung $0<v<1$ ist für ein Rauschfeld nirgends sinnvoll. In jeder einzelnen Bohmschen Welt ist $v$ daher nur als Verteilung definiert; erst die Glättung mit einer Testfunktion macht daraus eine Zufallsvariable mit endlicher Varianz. Das ist dieselbe Struktur, die §23.4 für die Energiedichte gefunden hat: Punktweise Divergenz, geglättete Endlichkeit. Die Ultralokalität des Quantenpotentials aus §23.8 und die Modenunabhängigkeit der Bahnvarianz sind zwei Seiten desselben Befunds; sie treffen sich in der Aussage, dass nahe der Singularität jede Mode dieselbe logarithmische Skala sieht.
+
+**Reichweite.** Hergeleitet sind die Bahnform, die AVTD-Asymptotik und die Verteilung der Geschwindigkeiten für eine Gauß-Mode unter der Born-Regel. Die Aussage über das Feld $v$ ist eine Verteilungsaussage, keine Aussage über eine glatte Funktion in einer einzelnen Welt. Die Rekonstruktion von $\nu$ gilt bis auf die genannten $o(\ln t)$-Terme und ist wegen der Divergenz von $v$ nur geglättet definiert. Nicht hergeleitet ist, ob die klassische AVTD-Bedingung an $v$ in irgendeiner Form eine Einschränkung an die Bohmschen Anfangswerte darstellt; dafür müsste man die Spitzenstruktur endlicher Modenschnitte untersuchen. Offen bleibt außerdem die Frage, ob die logarithmische Form von einer endlichen Fock-Superposition übernommen wird; sie ist Gegenstand des nächsten Abschnitts.
+
+**Prüfung.** `work/phase47_einzeit_avtd.py` prüft die Riccati-Gleichung aus dem Koeffizientenvergleich, die Phasengleichung und ihre Notwendigkeit, die Hankel-Lösung der Riccati-Gleichung, die Führung aus der Phase, die Quotientenregel, die Kontinuitätsgleichung, die Wronski-Relation, die Kleinargument-Entwicklung mit ihren beiden ersten Korrekturen, die AVTD-Form über dreiundzwanzig Dekaden in $t$ für $k=1,4,16$, die Varianz und ihre Modenunabhängigkeit, die Feldvarianz, die Rekonstruktion von $\nu$, die Subdominanz der Gradienten- und Quantenspannungsterme und die Integralidentität: $31$ Prüfungen, $11$ erkannte Gegenproben, `all_pass`, Laufzeit $1{,}2\,\mathrm s$. Die numerischen Teile laufen mit $40$ Dezimalstellen. Die Gegenproben ändern den $k^2$-Term der Chirp-Gleichung, entfernen die Modengleichung, drehen den Breitenexponenten, setzen den Breitenterm der Kontinuitätsgleichung null, ersetzen die Wronski-Konstante, verschieben den Entwicklungskoeffizienten der Breite, lassen den Verschiebungsterm $\phi_k$ weg, verdoppeln die Varianz, entfernen die Modennormierung, streichen den Faktor $\kappa$ im Skalarfeldterm und ändern die Ableitung von $L_k$. *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitAsymptotik.lean` (`quotient_konstant`, `grenzwert_skaliert`, `konstante_phase_ortsfrei`). Die Gegenprobe über das Prüfwerkzeug fiel ohne Befund aus: Das Original besteht, alle gebildeten Varianten scheitern. Variante A, also die Verschiebung des Schlusses, wird nur für die beiden Gleichungssätze gebildet, weil der Schluss des Grenzwertsatzes eine Filteraussage und keine Gleichung ist; der dritte Satz besitzt keine Hypothese und wird daher allein mit Variante A geprüft. Nicht formalisiert sind die Hankel-Lösung, die Kleinargument-Entwicklung, die Verteilung von $\xi_k$ und alle Summenaussagen über das Feld.
+
+### 24.2 Globale Existenz der Bahnen über die Oszillatorzeit
+
+**Fragestellung.** §24.1 hat die AVTD-Form der Bohmschen Bahnen für eine Gauß-Mode hergeleitet und dabei eine Lücke aus §23.9 offen gelassen: Existieren die Bahnen für alle Flächenzeiten $t\in(0,t_0]$, oder erreichen sie bei $t\to0$ einen Rand, an dem die Führung versagt? Die Modengleichung $\ddot x+\dot x/t+k^2x=0$ ist bei $t=0$ singulär, und die Führungsgeschwindigkeit $-\hbar bx/t$ enthält den Faktor $1/t$; beides macht die Existenz auf der gesamten Flächenzeit nicht selbstverständlich. Allgemeine Existenzsätze für Bohmsche Bahnen [Berndl1995; TeufelTumulka2005] verlangen Regularität und Wachstumsschranken der Führung und sind auf die singuläre Flächenzeit nicht unmittelbar anwendbar. Dieser Abschnitt zeigt, dass die Modendynamik stattdessen eine andere Zeit besitzt, in der sie regulär ist und nur ein endliches Intervall durchläuft.
+
+**Kurz gesagt.** Die Moden-Schrödinger-Gleichung wird von den Lewis–Riesenfeld-Fock-Zuständen gelöst, deren Phase die Oszillatorzeit $\vartheta$ mit $\dot\vartheta=\hbar a/t$ ist. In der reduzierten Variablen $X=\sqrt a\,x$ kürzt sich der Chirp-Term, und die Bahn folgt dem Standard-Oszillator in $\vartheta$. Die Oszillatorzeit wächst streng monoton, und die gesamte Flächenzeit $(0,t_0]$ wird auf ein endliches Oszillatorzeitintervall abgebildet: Das verfügbare Intervall ist $\vartheta(0^+)-\vartheta(t)=\frac\pi2-\arctan\frac{2|L(t)|}{\pi}$ und strebt für $t\to0$ gegen null, bleibt aber für jedes $t>0$ endlich und kleiner als $2\pi$. Damit ist die Bahn für endliche Fock-Superpositionen auf der gesamten Flächenzeit definiert und endlich; ihre AVTD-Form folgt aus $x=X/\sqrt a$ mit dem Grenzwert $X(0^+)$.
+
+**Voraussetzungen und Bezeichnungen.** Es gelten die Konventionen aus §24.1: Gowdy-$T^3$-Träger mit Flächenzeit $t$, Modenindex $k>0$, sichtbares $\hbar>0$, Moden-Hamiltonoperator
+$$
+H_k(t)=-\frac{\hbar^2}{2t}\partial_x^2+\frac{tk^2}{2}x^2 .
+$$
+Die Breite $a$ und der Chirp $b$ lösen die Riccati-Gleichungen aus §24.1,
+$$
+\dot a=\frac{2\hbar ab}{t},\qquad \dot b=\frac{\hbar^2(b^2-a^2)+k^2t^2}{\hbar t},
+$$
+und die Hankel-Lösung legt $a=(2/\pi)/(\hbar|H_0^{(1)}(kt)|^2)$ fest. Die Oszillatorzeit ist durch
+$$
+\dot\vartheta=\frac{\hbar a}{t}=\frac{2/\pi}{t\,|H_0^{(1)}(kt)|^2}
+$$
+definiert; $L(t)=\ln(kt/2)+\gamma$ ist wie in §24.1 die logarithmische Variable. Die reduzierte Variable ist $X=\sqrt a\,x$, und $\varphi_n(X)=H_n(X)e^{-X^2/2}/\sqrt{2^n n!\sqrt\pi}$ sind die Hermite-Funktionen des Standardoszillators. Eine endliche Fock-Superposition ist $\psi=\sum_{n=0}^N c_n\psi_n$ mit $\sum_n|c_n|^2=1$ und festem endlichem $N$.
+
+**Herleitung in acht Schritten.**
+
+*Schritt 1: Lewis–Riesenfeld-Fock-Zustände.* Für den zeitabhängigen Oszillator $H_k(t)$ wird
+$$
+\psi_n(x,t)=\Bigl(\frac a\pi\Bigr)^{1/4}\frac{1}{\sqrt{2^n n!}}\,H_n(\sqrt a\,x)\,
+e^{-(a+ib)x^2/2}\,e^{-i(n+\frac12)\vartheta(t)}
+$$
+angesetzt. Einsetzen in $i\hbar\partial_t\psi_n=H_k\psi_n$ und Koeffizientenvergleich in $x$ zeigt: Der Ansatz löst die Gleichung genau dann, wenn die Riccati-Gleichungen für $a$ und $b$ gelten und die Phase die Ableitung $\dot\vartheta=\hbar a/t$ hat. Die Phase ist die Lewis–Riesenfeld-Phase der zeitabhängigen Invariante; sie ist für die Bahn nicht folgenlos, weil sie die relative Phase der Fock-Komponenten festlegt.
+
+*Schritt 2: Führung in der $x$-Darstellung.* Mit $\Psi=|\Psi|e^{iS/\hbar}$ und $S=-\hbar bx^2/2$ ist $\partial_xS=-\hbar bx$, also nach §24.1
+$$
+\dot x=-\frac{\hbar b}{t}\,x .
+$$
+
+*Schritt 3: Chirp-Kürzung.* Mit $X=\sqrt a\,x$ und der Kettenregel ist
+$$
+\dot X=\sqrt a\,\dot x+\frac{\dot a}{2\sqrt a}\,x
+=\sqrt a\Bigl(-\frac{\hbar b}{t}x\Bigr)+\frac{\hbar ab}{t\sqrt a}\,x .
+$$
+Beide Terme heben sich weg, und mit $\partial_XF=\frac{1}{\sqrt a}\partial_x\psi\,e^{\dots}$ bleibt
+$$
+\dot X=\frac{\hbar a}{t}\,\operatorname{Im}\frac{\partial_XF}{F}.
+$$
+Der Chirp-Term der Führung und der Breitenterm der Variablentransformation sind also dieselbe Größe mit entgegengesetztem Vorzeichen; das ist die exakte Fassung der Beobachtung aus §24.1, dass Führungsgeschwindigkeit und Breitenwachstum denselben Koeffizienten haben.
+
+*Schritt 4: Standardoszillator in der Oszillatorzeit.* Mit $\frac{\mathrm d}{\mathrm d\vartheta}=\frac{t}{\hbar a}\frac{\mathrm d}{\mathrm dt}$ wird aus der Moden-Schrödinger-Gleichung für $F(X,\vartheta)$
+$$
+i\partial_\vartheta F=\frac12\bigl(-\partial_X^2+X^2\bigr)F .
+$$
+Die Hermite-Funktionen sind seine Eigenfunktionen zum Eigenwert $n+\frac12$, und die Fock-Zustände aus Schritt 1 sind bis auf die Phase genau diese Eigenfunktionen. Die Modendynamik ist damit in der Oszillatorzeit ein zeitunabhängiger Oszillator; die gesamte Zeitabhängigkeit steckt in der Abbildung $t\mapsto\vartheta(t)$ und in der Skalierung $x=X/\sqrt a$.
+
+*Schritt 5: Monotonie der Oszillatorzeit.* Wegen $a>0$, $\hbar>0$ und $t>0$ ist
+$$
+\dot\vartheta=\frac{\hbar a}{t}>0 .
+$$
+Die Oszillatorzeit ist auf $(0,\infty)$ streng monoton wachsend und damit umkehrbar. Das ist der einzige Schritt, der eine Ordnungsaussage über $\vartheta$ braucht; er ist im Lean-Modul als eigener Satz formalisiert.
+
+*Schritt 6: Integral und endliches $\vartheta(0^+)$.* Mit der Kleinargument-Form $|H_0^{(1)}(z)|^2=1+\frac{4}{\pi^2}L^2+O(z^2\ln z)$ und der Substitution $s=\frac{2}{k}e^{L-\gamma}$, also $\mathrm ds/s=\mathrm dL$, wird
+$$
+\vartheta(t)-\vartheta(0^+)=\int_0^t\frac{2/\pi}{s\,|H_0^{(1)}(ks)|^2}\,\mathrm ds
+=\frac\pi2-\arctan\frac{2|L(t)|}{\pi}+O\Bigl(\frac1{|L|^3}\Bigr).
+$$
+Für $t\to0$ wächst $|L|\to\infty$, der Arkustangens strebt gegen $\pi/2$, und die verfügbare Oszillatorzeit strebt gegen null. Für jedes feste $t>0$ ist sie positiv und kleiner als $\pi$, also erst recht kleiner als $2\pi$. Die Flächenzeit $(0,t_0]$ wird damit auf das endliche Intervall $[\vartheta(t_0),\vartheta(0^+)]$ abgebildet.
+
+*Schritt 7: Existenz und Beschränktheit der Oszillatorbahn.* Auf dem kompakten Intervall $[\vartheta(t_0),\vartheta(0^+)]$ ist der Standardoszillator eine glatte gewöhnliche Differentialgleichung mit quadratischem Potential. Seine Lösungen existieren dort für alle Zeiten, sind stetig und auf dem Kompaktum beschränkt; die Führungsgeschwindigkeit $\operatorname{Im}(\partial_XF/F)$ ist längs der Bahn endlich, solange $F$ nicht verschwindet. Für eine endliche Fock-Superposition ist $F$ eine endliche Linearkombination von Hermite-Funktionen; ihre Nullstellen sind isoliert, und die Bahn kann eine Nullstelle nur erreichen, wenn sie dort mit unendlicher Geschwindigkeit ankommt. Das ist bei endlichem $N$ und auf kompaktem $\vartheta$-Intervall ausgeschlossen. Damit ist $X(\vartheta)$ auf dem gesamten Intervall definiert und beschränkt, und $x(t)=X(\vartheta(t))/\sqrt{a(t)}$ ist für jedes $t\in(0,t_0]$ endlich.
+
+*Schritt 8: AVTD-Form der Superposition.* Für $t\to0$ ist $a\simeq\frac{\pi}{2\hbar L^2}$, also $\sqrt a\simeq\sqrt{\pi/(2\hbar)}/|L|$. Mit $|L|=-L$ folgt
+$$
+x(t)=\frac{X(\vartheta(t))}{\sqrt{a(t)}}\simeq -X(0^+)\sqrt{\frac{2\hbar}{\pi}}\,L(t)+O\Bigl(\frac1{|L|}\Bigr)
+=c\ln t+\phi+O\Bigl(\frac1{|L|}\Bigr),
+$$
+mit $c=-X(0^+)\sqrt{2\hbar/\pi}$ und $\phi=c(\ln(k/2)+\gamma)$. Das ist dieselbe AVTD-Form wie in §24.1, jetzt aber mit dem Koeffizienten $X(0^+)$ der reduzierten Bahn statt mit dem Anfangswert $\xi_k$ der Gauß-Mode. Der Unterschied ist wesentlich: $\xi_k$ ist der zeitunabhängige Quotient $x/\sigma$ einer einzelnen Gauß-Mode; $X(0^+)$ ist der Endpunkt der Oszillatorbahn im reduzierten Koordinatensystem und hängt von der gesamten Superposition ab.
+
+**Satz 13 (Globale Existenz über die Oszillatorzeit).** *Sei $k>0$, $\hbar>0$, und sei $\psi_n$ der Lewis–Riesenfeld-Fock-Zustand zur Mode mit Breite $a$ und Chirp $b$, die die Riccati-Gleichungen aus §24.1 lösen; $\vartheta$ sei die Oszillatorzeit mit $\dot\vartheta=\hbar a/t$. Dann gilt:*
+1. *$\psi_n$ löst die Moden-Schrödinger-Gleichung für jedes $n\ge0$.*
+2. *Für eine endliche Superposition $\psi=\sum_{n=0}^N c_n\psi_n$ ist $X(t)=\sqrt{a(t)}\,x(t)$ längs der Bohmschen Bahn eine Lösung des Standardoszillators $i\partial_\vartheta F=\frac12(-\partial_X^2+X^2)F$; die Bahn $x(t)$ ist für jedes $t\in(0,t_0]$ endlich und auf jedem kompakten Teilintervall von $(0,t_0]$ beschränkt.*
+3. *$\vartheta$ ist auf $(0,\infty)$ streng monoton wachsend, und es gilt $\vartheta(0^+)-\vartheta(t)=\frac\pi2-\arctan\frac{2|L(t)|}{\pi}+O(1/|L|^3)\to0$ für $t\to0^+$; das verfügbare Oszillatorzeitintervall ist endlich und kleiner als $2\pi$.*
+4. *Für $t\to0^+$ hat die Bahn die AVTD-Form $x(t)=-X(0^+)\sqrt{2\hbar/\pi}\,L(t)+O(1/|L(t)|)$.*
+
+*Beweis.* (1) ist Schritt 1: Einsetzen des Ansatzes und Koeffizientenvergleich in $x$ liefern die Riccati-Gleichungen und die Phasengleichung; die Rechnung ist für $n=0,1,2$ symbolisch ausgeführt. (2) ist Schritt 3 und Schritt 4: Die Chirp-Kürzung ist eine algebraische Identität, und die transformierte Gleichung ist der Standardoszillator. Die Existenz und Beschränktheit auf dem kompakten $\vartheta$-Intervall folgt aus der glatten Differentialgleichung mit quadratischem Potential; die Endlichkeit von $x$ für $t>0$ folgt aus $a(t)>0$. (3) ist Schritt 5 und Schritt 6: Die Positivität von $\dot\vartheta$ gibt die strenge Monotonie, das Integral gibt die geschlossene Form und den Grenzwert. (4) ist Schritt 8 mit der Kleinargument-Asymptotik der Breite. $\square$
+
+**Beispiel mit Zahlen.** Für $\hbar=k=1$, $t_0=1$ und die Superposition $(\varphi_0+\varphi_1)/\sqrt2$ mit Startwert $X(0)=0$ bei $t=1$ läuft die Oszillatorbahn rückwärts bis $X(0^+)=-1{,}332961$; sie bleibt dabei beschränkt und erreicht keine Nullstelle. Die verfügbare Oszillatorzeit von $t=10^{-30}$ bis $t=0$ ist $0{,}0226976$, also kleiner als $2\pi=6{,}2832$; die führende Asymptotik $\pi/(2|L|)$ gibt $0{,}0227015$, die relative Abweichung liegt unter $10^{-3}$. Der AVTD-Koeffizient $x/(-L)$ bei $t=10^{-30}$ ist $-1{,}058649$, der Grenzwert $X(0^+)\sqrt{2/\pi}=-1{,}063549$; die relative Abweichung beträgt $0{,}46\,\%$. Bei $t=10^{-12}$ ist der Abstand zum Grenzwert $0{,}011471$, bei $t=10^{-30}$ nur $0{,}004900$: Die AVTD-Form konvergiert mit wachsendem $|L|$. Die beiden unabhängigen Rechenwege, einmal über die Oszillatorzeit und einmal direkt über die $x$-Dynamik, liefern bei $t=10^{-12}$ die Werte $-29{,}19196918$ und $-29{,}19196915$, also bis auf $10^{-8}$ dieselbe Bahn; die mitgeführte Oszillatorzeit trifft das Integral bis auf $10^{-6}$. Im Vakuumfall mit konstantem $X_0=0{,}5$ ist $x/(-L)=0{,}399045$ gegenüber $X_0\sqrt{2/\pi}=0{,}398942$, relative Abweichung $2{,}6\times10^{-4}$. Über zweihundert Oszillatorzeiten bleibt die Bahn mit $|X|<5$ beschränkt, und zwei Startwerte $-0{,}3$ und $0{,}3$ kreuzen sich nicht: nach fünfzig Oszillatorzeiten stehen sie bei $-0{,}554112$ und $0{,}274773$.
+
+**Physikalische Deutung.** Die Flächenzeit $t$ ist bei $t\to0$ in dem Sinn unendlich lang, dass jeder logarithmische Schritt in $t$ eine endliche Strecke in $L$ bedeutet; die Oszillatorzeit komprimiert diese unendliche Flächenzeit auf ein endliches Intervall. Die Quantendynamik hat daher nur endlich viele Oszillationen zur Verfügung, und die Bahn kann in $\vartheta$ nicht divergieren. Die AVTD-Form ist die Rückübersetzung dieser endlichen Bewegung in die Flächenzeit: $x$ wächst logarithmisch, weil die Breite der Mode wie $|L|$ wächst und die reduzierte Bahn $X$ endlich bleibt. Die Singularität ist damit kein Rand, an dem die Bahn festgelegt werden müsste; der Zustand legt über $X(0^+)$ den AVTD-Koeffizienten fest, und die Führung ist bis $t=0^+$ wohldefiniert. Das ist die präzise Fassung der Aussage aus §23.9, dass die globale Existenz der Bahnen offen war: Sie ist für endliche Fock-Superpositionen im Gauß-Moden-Sektor bejaht.
+
+**Reichweite.** Die Aussage gilt für endliche Fock-Superpositionen freier Gauß-Moden im Einzeit-Gowdy-Träger, also für den Modensektor, in dem die Riccati-Gleichungen und die Hankel-Lösung gelten. Sie gilt nicht für unendliche Superpositionen, für wechselwirkende Moden oder für die volle $3{+}1$-Theorie; bei unendlichen Superpositionen kann die reduzierte Bahn gegen den Rand des $\vartheta$-Intervalls laufen, und die Endlichkeit von $X(0^+)$ ist nicht automatisch. Die Hankel-Lösung, die Kleinargument-Entwicklung und die Riccati-Gleichungen gehen als Voraussetzungen ein. „Global“ bedeutet bis $t=0^+$, nicht über die Singularität hinaus; die Metrik selbst und die Rekonstruktion von $\nu$ sind nicht Gegenstand dieses Satzes. Die Existenz der Oszillatorlösung und die Asymptotik sind analytisch begründet, nicht formalisiert; das Lean-Modul deckt die Kettenregel, die Chirp-Kürzung und die Monotonie der Oszillatorzeit.
+
+**Prüfung.** `work/phase48_einzeit_existenz.py` prüft die Fock-Zustände $n=0,1,2$ gegen die Moden-Schrödinger-Gleichung, die Chirp-Kürzung, die Hermite-Eigenfunktionen und die Phasengleichung, die Zeitabbildung $\dot\vartheta=\hbar a/t$ mit ihrer Hankel-Form, die Monotonie, die Asymptotik für $kt\gg1$ und $kt\ll1$, das Integral und seine führende Form, die Endlichkeit der verfügbaren Oszillatorzeit, die Bahn über zwei unabhängige Rechenwege, die Beschränktheit über zweihundert Oszillatorzeiten, die Ordnungserhaltung, die AVTD-Form der Superposition und den Vakuumfall: $21$ Prüfungen, $6$ erkannte Gegenproben, `all_pass`, Laufzeit $246{,}42\,\mathrm s$. Die Gegenproben ändern den Phasenfaktor $(n+1)$ statt $(n+\frac12)$, lassen den Faktor zwei in $\dot a$ weg, ersetzen das Oszillatorpotential $X^2/2$ durch $X^2/4$, setzen $\dot\vartheta=\hbar a/t^2$, behaupten $\pi/|L|$ statt $\pi/(2|L|)$ und verwenden $\sqrt{1/\pi}$ statt $\sqrt{2/\pi}$; alle sechs werden erkannt. *Formaler Beleg:* `work/lean/Funktional/Einzeit/EinzeitExistenz.lean` (`oszillatorzeit_kettenregel`, `chirp_kuerzung`, `oszillatorzeit_streng_monoton`). Die Prüfung über den Dateipfad ergab `KernelAccepted` mit bestandenem Axiomenaudit und ohne unerwartete Axiome; die Gegenprobe über das Prüfwerkzeug ließ das Original bestehen und alle acht gebildeten Varianten scheitern, ohne Überlebenden. Variante A, also die Verschiebung des Schlusses, wird nur für die Gleichung `chirp_kuerzung` gebildet, weil die Kettenregel einen Ableitungsschluss und die Monotonie eine Ordnungsaussage besitzt; für diese beiden Sätze wird allein Variante B geprüft. Nicht formalisiert sind die Hankel-Lösung, die Kleinargument-Entwicklung, die Existenz der Oszillatorlösung auf dem kompakten Intervall und die Verteilung von $X(0^+)$.
 
 ## V. Vertiefungen und Nachweise
 
@@ -5381,10 +5970,13 @@ Aufgeführt ist die im Manuskript zitierte Literatur, alphabetisch nach Erstauto
 
 - **[ADM1962]** R. Arnowitt, S. Deser, C. W. Misner, *The Dynamics of General Relativity*, in: L. Witten (Hrsg.), *Gravitation: an Introduction to Current Research*, Wiley, 1962, S. 227–265; Wiederabdruck Gen. Relativ. Gravit. 40, 1997–2027 (2008), DOI 10.1007/s10714-008-0661-1, arXiv:gr-qc/0405109. Verwendete Stellen: Gl. (3.13)–(3.15).
 - **[AyalaOna2023]** R. I. Ayala Oña, D. P. Kislyakova, T. P. Shestakova, *On the appearance of time in the classical limit of quantum gravity*, Universe 9, 85 (2023). DOI 10.3390/universe9020085, arXiv:2302.12551.
+- **[Adlam2022]** E. Adlam, *Tabletop Experiments for Quantum Gravity Are Also Tests of the Interpretation of Quantum Mechanics*, Found. Phys. 52, 115 (2022). DOI 10.1007/s10701-022-00636-z, arXiv:2204.08064.
 - **[Berndl1995]** K. Berndl, D. Dürr, S. Goldstein, G. Peruzzi, N. Zanghì, *On the global existence of Bohmian mechanics*, Commun. Math. Phys. 173, 647–673 (1995). DOI 10.1007/BF02101660, arXiv:quant-ph/9503013. Gelesen: Abschn. 2 (Gl. (5)–(9), Äquivarianz), Satz 3.1 und Korollar 3.2 mit Voraussetzungen A1–A4.
 - **[Bodendorfer2016]** N. Bodendorfer, *An elementary introduction to loop quantum gravity*, arXiv:1607.05129 (2016).
 - **[Bohm1952a]** D. Bohm, *A Suggested Interpretation of the Quantum Theory in Terms of "Hidden" Variables. I*, Phys. Rev. 85, 166–179 (1952). DOI 10.1103/PhysRev.85.166.
 - **[Bohm1952b]** D. Bohm, *A Suggested Interpretation of the Quantum Theory in Terms of "Hidden" Variables. II*, Phys. Rev. 85, 180–193 (1952). DOI 10.1103/PhysRev.85.180.
+- **[CorichiCortezMenaMarugan2006a]** A. Corichi, J. Cortez, G. A. Mena Marugán, *Unitary evolution in Gowdy cosmology*, Phys. Rev. D 73, 041502 (2006). DOI 10.1103/PhysRevD.73.041502, arXiv:gr-qc/0510109.
+- **[CorichiCortezMenaMarugan2006b]** A. Corichi, J. Cortez, G. A. Mena Marugán, *Quantum Gowdy $T^3$ model: A unitary description*, Phys. Rev. D 73, 084020 (2006). DOI 10.1103/PhysRevD.73.084020, arXiv:gr-qc/0603006.
 - **[CHSH1969]** J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, *Proposed Experiment to Test Local Hidden-Variable Theories*, Phys. Rev. Lett. 23, 880–884 (1969). DOI 10.1103/PhysRevLett.23.880.
 - **[Dabrowski2009]** M. P. Dąbrowski, J. Garecki, D. B. Blaschke, *Conformal transformations and conformal invariance in gravitation*, Ann. Phys. (Berlin) 18, 13–32 (2009). DOI 10.1002/andp.200810331, arXiv:0806.2683. Gelesen: Gl. (II.12)–(II.15) (Skalarkrümmung und d'Alembert-Operator unter $\tilde g=\Omega^2g$ in $D$ Dimensionen) und (V.2), (V.6), (V.17) (konforme Kopplung $\xi=\tfrac14\tfrac{D-2}{D-1}$, Gewicht $\Omega^{(2-D)/2}$).
 - **[DemaerelStruyve2019]** T. Demaerel, W. Struyve, *Elimination of cosmological singularities in quantum cosmology by suitable operator orderings*, Phys. Rev. D 100, 046008 (2019). DOI 10.1103/PhysRevD.100.046008, arXiv:1904.09244.
@@ -5404,7 +5996,12 @@ Aufgeführt ist die im Manuskript zitierte Literatur, alphabetisch nach Erstauto
 - **[Halliwell1991]** J. J. Halliwell, *Introductory Lectures on Quantum Cosmology*, in: *Quantum Cosmology and Baby Universes*, World Scientific, 1991, S. 159–243; arXiv:0909.2566.
 - **[HojmanKucharTeitelboim1976]** S. A. Hojman, K. Kuchař, C. Teitelboim, *Geometrodynamics Regained*, Ann. Phys. 96, 88–135 (1976). DOI 10.1016/0003-4916(76)90112-3.
 - **[Jacobson2010]** T. Jacobson, *Extended Hořava gravity and Einstein-aether theory*, Phys. Rev. D 81, 101502 (2010); Erratum Phys. Rev. D 82, 129901 (2010). DOI 10.1103/PhysRevD.81.101502.
+- **[Kim1997]** S. P. Kim, *Problem of unitarity and quantum corrections in semiclassical quantum gravity*, Phys. Rev. D 55, 7511 (1997). DOI 10.1103/PhysRevD.55.7511, arXiv:gr-qc/9611040.
+- **[MaesMeertsStruyve2021]** C. Maes, K. Meerts, W. Struyve, *Wave mechanics for gravity with point-particles*, Class. Quantum Grav. 38, 175003 (2021). DOI 10.1088/1361-6382/ac12e3, arXiv:2012.09781.
+- **[MalkiewiczPeterVitenti2020]** P. Małkiewicz, P. Peter, S. D. P. Vitenti, *Quantum empty Bianchi I spacetime with internal time*, Phys. Rev. D 101, 046012 (2020). DOI 10.1103/PhysRevD.101.046012, arXiv:1911.09892.
+- **[MalkiewiczPeterVitenti2022]** P. Małkiewicz, P. Peter, S. D. P. Vitenti, *Clocks and Trajectories in Quantum Cosmology*, Universe 8, 71 (2022). DOI 10.3390/universe8020071, arXiv:2201.09138.
 - **[Moss1988]** I. Moss, *Quantum cosmology and the self observing universe*, Ann. Inst. Henri Poincaré A 49, 341–349 (1988), Numdam AIHPA_1988__49_3_341_0. Gelesen: konform gekoppelter Operator $\tfrac12(-\nabla^2+\tfrac14\tfrac{n-2}{n-1}R)$ aus der Lapse-Reskalierung.
+- **[Oppenheim2023]** J. Oppenheim, *A Postquantum Theory of Classical Gravity?*, Phys. Rev. X 13, 041040 (2023). DOI 10.1103/PhysRevX.13.041040, arXiv:1811.03116.
 - **[PintoNetoStruyve2019]** N. Pinto-Neto, W. Struyve, *Bohmian quantum gravity and cosmology*, arXiv:1801.03353 [gr-qc] (2019); Buchkapitel zur Bohmschen Quantengravitation und Quantenkosmologie. Verwendete Stellen: Wheeler–DeWitt-Gleichung, Bohmsches FLRW-Modell mit Materie- und Gravitationsquantenpotential (Gleichungen 36–40) und die Quellentrennung über die semiklassische Referenz [74] des Kapitels (vgl. §10); abgerufen 2026-10-31 über arxiv.org/pdf/1801.03353.
 - **[Roser2016]** P. Roser, *Quantum mechanics on York slices*, Class. Quant. Grav. 33, 065001 (2016). DOI 10.1088/0264-9381/33/6/065001.
 - **[RoserValentini2014]** P. Roser, A. Valentini, *Classical and quantum cosmology with York time*, Class. Quant. Grav. 31, 245001 (2014). DOI 10.1088/0264-9381/31/24/245001, arXiv:1406.2036.
@@ -5415,9 +6012,12 @@ Aufgeführt ist die im Manuskript zitierte Literatur, alphabetisch nach Erstauto
 - **[Struyve2011]** W. Struyve, *Pilot-wave approaches to quantum field theory*, J. Phys. Conf. Ser. 306, 012047 (2011). DOI 10.1088/1742-6596/306/1/012047.
 - **[Struyve2019]** W. Struyve, *Towards a novel approach to semi-classical gravity*, in: *The Philosophy of Cosmology*, Cambridge University Press (2017), 356–374; arXiv:1902.02188.
 - **[Struyve2020semicl]** W. Struyve, *Semi-classical approximations based on Bohmian mechanics*, Int. J. Mod. Phys. A 35, 2050070 (2020). DOI 10.1142/S0217751X20500700, arXiv:1507.04771. Verwendete Stelle: die Unterscheidung der semiklassischen Bohmschen Näherung (Kopplung über tatsächliche Konfigurationen) von der Erwartungswertkopplung (vgl. §10.4).
+- **[Struyve2024time]** W. Struyve, *The Bohmian solution to the problem of time*, Fundam. Theor. Phys. 215, 203 (2024); arXiv:2307.07858.
 - **[StruyveValentini2009]** W. Struyve, A. Valentini, *De Broglie-Bohm guidance equations for arbitrary Hamiltonians*, J. Phys. A 42, 035301 (2009). DOI 10.1088/1751-8113/42/3/035301, arXiv:0808.0290.
 - **[TeufelTumulka2005]** S. Teufel, R. Tumulka, *Simple Proof for Global Existence of Bohmian Trajectories*, Commun. Math. Phys. 258, 349–365 (2005). DOI 10.1007/s00220-005-1302-0, arXiv:math-ph/0406030. Gelesen: Satz 1 mit den Integralbedingungen (15)–(17) und Satz 3 (Spin, Vektorpotential).
 - **[Thiemann2006master]** T. Thiemann, *The Phoenix Project: Master Constraint Programme for Loop Quantum Gravity*, Class. Quant. Grav. 23, 2211–2248 (2006). DOI 10.1088/0264-9381/23/7/002, arXiv:gr-qc/0305080.
+- **[Valentini2002signal]** A. Valentini, *Signal-Locality in Hidden-Variables Theories*, Phys. Lett. A 297, 273 (2002). DOI 10.1016/S0375-9601(02)00438-3, arXiv:quant-ph/0106098.
+- **[Valentini2021qg]** A. Valentini, *Quantum gravity and quantum probability*, arXiv:2104.07966 (2021), Preprint.
 - **[Valentini2024pilot]** A. Valentini, *Pilot-wave theory and the search for new physics*, Ann. Fond. Louis de Broglie 48, 329 (2024); arXiv:2411.10782. Verwendete Stellen: Pilot-Wellen-Quantengravitation mit Wheeler–DeWitt-Gleichung (Gleichung 25) und Constraint (27) sowie die Trennung von Quantengleichgewicht und regulierter Pilot-Wellen-Theorie; abgerufen 2026-10-31 über arxiv.org/pdf/2411.10782.
 - **[Wiltshire1996]** D. L. Wiltshire, *An introduction to quantum cosmology*, in: B. Robson, N. Visvanathan, W. S. Woolcock (Hrsg.), *Cosmology: The Physics of the Universe*, World Scientific 1996, S. 473–531, arXiv:gr-qc/0101003. Gelesen: Gl. (3.27)–(3.29) (Laplace-Beltrami- und konform gekoppelte Ordnung mit $+\tfrac{n-2}{8(n-1)}\mathcal R$).
 - **[York1971]** J. W. York, *Gravitational Degrees of Freedom and the Initial-Value Problem*, Phys. Rev. Lett. 26, 1656 (1971). DOI 10.1103/PhysRevLett.26.1656.
@@ -5501,7 +6101,7 @@ Alle Läufe: Lean 4.30.0, Mathlib-Revision `c5ea00351c28e24afc9f0f84379aa41082b1
 
 #### Belegverzeichnis nach Kapiteln
 
-Vollständiges Verzeichnis aller 209 Lean-Module des Beweisnetzes, geordnet nach dem Kapitel im Kopfblock der Datei (V = Teil V, Vertiefungen und Nachweise). Alle Module wurden in einem gemeinsamen Durchlauf geprüft: jedes ist `KernelAccepted`, und jedes Axiomenaudit enthält ausschließlich `propext`, `Classical.choice` und `Quot.sound`. „Beweise“ zählt die vom Prüfwerkzeug auditierten Deklarationen der Datei. Wie weit ein Modul die jeweilige Aussage trägt und was nicht formal geprüft ist, steht beim zugehörigen *Formalen Beleg* im Text.
+Vollständiges Verzeichnis aller 226 Lean-Module des Beweisnetzes, geordnet nach dem Kapitel im Kopfblock der Datei (V = Teil V, Vertiefungen und Nachweise; diese Module tragen im Kopfblock die Kapitelnummer 23, die neuen Module des Zweigs `Funktional/Einzeit/` gehören zu Kapitel 23). Alle Module wurden am 8. Dezember 2026 in einem gemeinsamen Durchlauf geprüft, die danach berichtigten Module `GowdyBianchiBilanz`, `GowdyBianchiSchliessung`, `GowdyGlaettung` und `GowdyGlobaleImpulsbedingung` anschließend einzeln erneut: jedes ist `KernelAccepted`, und jedes Axiomenaudit enthält ausschließlich `propext`, `Classical.choice` und `Quot.sound`. „Beweise“ zählt die vom Prüfwerkzeug auditierten Deklarationen der Datei. Wie weit ein Modul die jeweilige Aussage trägt und was nicht formal geprüft ist, steht beim zugehörigen *Formalen Beleg* im Text.
 
 | Kapitel | Modul | Beweise | Gegenstand |
 |---|---|---|---|
@@ -5653,7 +6253,14 @@ Vollständiges Verzeichnis aller 209 Lean-Module des Beweisnetzes, geordnet nach
 | 18 | `work/lean/Konsistenz/Perioden/WirbelPerioden.lean` | 49 | Wirbelmodell, Flussform-Potential und Phasenperiode |
 | 19 | `work/lean/Funktional/Geometriefuehrung/SupermetrikReduktion.lean` | 14 | DeWitt-Spurprojektion, Kettenregel der eingeschränkten Phase und reduzierte Legendre-Relation |
 | 19 | `work/lean/Funktional/Gowdy/GowdyAlgebra.lean` | 29 | Polarisiertes Gowdy-T3-Modell: Bianchi-Reduktion, Rückanschluss, Diffeomorphismenalgebra, Dichtegewichte und Klammerstruktur |
+| 19 | `work/lean/Funktional/Gowdy/GowdyBianchiBilanz.lean` | 6 | Gowdy-Bianchi-Bilanz und Tor als theta-Komponente |
+| 19 | `work/lean/Funktional/Gowdy/GowdyBianchiSchliessung.lean` | 7 | Gowdy-Bianchi-Schliessung erster Ordnung: Defekt mit Lapse-Störung, Schließungsäquivalenz, Translations-Nullmode, periodische Nullmode und Potential-Schließung |
 | 19 | `work/lean/Funktional/Gowdy/GowdyEichung.lean` | 57 | Gowdy-Modell: Flächenzeit-Eichung, Lapse aus Eicherhaltung, Modengleichung und Killing-Erhalt der Modenabschneidung |
+| 19 | `work/lean/Funktional/Gowdy/GowdyFlaechenLapse.lean` | 20 | Gowdy-Flaechenblaetterung mit dynamischem Lapse: Lapse-Gleichung, konforme Einschraenkung, Legendre-Transformation, Fuehrung, Impulsbilanz und theta-Reparametrisierung |
+| 19 | `work/lean/Funktional/Gowdy/GowdyGaussBreite.lean` | 52 | Gowdy-Mode: Gaußbreite, Linearisierung der Breitengleichung, Bahnskalierung, Abel-Erhaltung, Ermakov-Polarform und Quantenkraft |
+| 19 | `work/lean/Funktional/Gowdy/GowdyGlaettung.lean` | 64 | Gowdy-Glaettung, Summenfrequenz-Kuerzung adiabatischer Breiten und Summierbarkeit geglaetteter UV-Groessen |
+| 19 | `work/lean/Funktional/Gowdy/GowdyGlobaleImpulsbedingung.lean` | 4 | Gowdy-globale Impulsbedingung: Totalableitung über eine Periode, partielle Integration mit Lapse und der K-dot-Kern |
+| 19 | `work/lean/Funktional/Gowdy/GowdyIntegrabilitaet.lean` | 10 | Gowdy-Modell: Impulsbilanz, Integrabilität der Quadratur für nu und Defekt durch die Quantenkraft |
 | 19 | `work/lean/Funktional/Konform/ImpulsconstraintFortpflanzung.lean` | 13 | Fortpflanzung der punktweisen Impulsconstraint im periodischen konformen Ausgangssystem bei konstanter Lapse |
 | 19 | `work/lean/Funktional/Konform/KonformeAufloesbarkeit.lean` | 16 | Lokale Auflösbarkeit der konformen Impulsconstraint auf dem Kreis |
 | 19 | `work/lean/Funktional/Konform/KonformeImpulsconstraint.lean` | 21 | Christoffelsymbole, Ricci-Skalar und Impulsconstraint des konform flachen Ansatzes |
@@ -5694,6 +6301,7 @@ Vollständiges Verzeichnis aller 209 Lean-Module des Beweisnetzes, geordnet nach
 | 21 | `work/lean/GeometrieFeld/Quelle/ZustandsquelleModen.lean` | 44 | Zustandsquelle der Moden, exakte ħ^2-Korrektur und renormierte Modenkraft |
 | 21 | `work/lean/Konsistenz/Lokal/MasterKlammerGrenze.lean` | 8 | Die Master-Klammer {M,M} = 0 ist kein Schließungsnachweis |
 | 21 | `work/lean/Relativistisch/Kausalitaet/KausalitaetUniversalitaet.lean` | 13 | Universalität des Kausalitätslemmas, Dirac-Intervall und Konventionswechsel |
+| 22 | `work/lean/Funktional/Synthese/BianchiVertraeglichkeit.lean` | 4 | Bianchi-Vertraeglichkeit fuer die verallgemeinerte Bohmsche Rueckwirkung |
 | 22 | `work/lean/Funktional/Synthese/GeneralizedBohmCore.lean` | 21 | Algebraischer Kern des verallgemeinerten Bohmschen Gleichungssystems |
 | 22 | `work/lean/Funktional/Synthese/KillingConstraints.lean` | 18 | Lineare Constraints aus Killing-Feldern im verallgemeinerten Bohmschen Gleichungssystem (Satz 7) |
 | 22 | `work/lean/Funktional/Synthese/KonformeOperatorordnung.lean` | 57 | Konforme Reskalierung des eichkovarianten Operators und Lapse-Invarianz der Bohmschen Bahnen (Satz 6) |
@@ -5701,7 +6309,16 @@ Vollständiges Verzeichnis aller 209 Lean-Module des Beweisnetzes, geordnet nach
 | 22 | `work/lean/Funktional/Synthese/KovarianteBewegung.lean` | 14 | Kovariante Bewegungsgleichung zweiter Ordnung, Energie- und Constraintbilanz (Sätze 4 und 5) |
 | 22 | `work/lean/Funktional/Synthese/KovariantePolarzerlegung.lean` | 31 | Polarzerlegung des eichkovarianten Operators mit Krümmungskopplung (Satz 2) |
 | 22 | `work/lean/Funktional/Synthese/KovarianteStromidentitaet.lean` | 27 | Kovariante Stromidentität mit Eichpotential und Krümmungskopplung (Satz 1) |
+| 22 | `work/lean/Funktional/Synthese/MehrzeitenIntegrabilitaet.lean` | 19 | Mehrzeiten-Integrabilität zweier quadratischer Constraints: Klammer auf dem Graphen und Kommutator der Führungsfelder (Satz 8) |
+| 22 | `work/lean/Funktional/Synthese/QuadratischeConstraintsBlaetterung.lean` | 21 | Zeitabhaengige Konfigurationsmetrik (Gewichtsumrechnung) und mehrere quadratische Constraints (Satz 8) |
 | 22 | `work/lean/Funktional/Synthese/UniversalEquation.lean` | 5 | Endliches Schema der universellen Gleichung |
+| 22 | `work/lean/Funktional/Synthese/ZeitabhaengigeMetrik.lean` | 19 | Zeitabhängige Konfigurationsmetrik: Gowdy-Kontrolle des Terms (d_s G) P, Produktregel der Führung und Kontinuität der Halbdichte |
+| 23 | `work/lean/Funktional/Einzeit/EinzeitBorn.lean` | 13 | Einzeit-Born-Statistik: keine Signalübertragung durch lokale unitäre Operationen, Born-Mittel der Bohmschen Modenenergie mit Quantenpotential und ihre Fluktuation |
+| 23 | `work/lean/Funktional/Einzeit/EinzeitGlaettung.lean` | 25 | Einzeit-Glättung: Produktformeln, Differenzfrequenz-Koeffizient bei adiabatischer Breite, Summierbarkeitsschwellen und Quadratsumme |
+| 23 | `work/lean/Funktional/Einzeit/EinzeitGowdy.lean` | 10 | Einzeit-Gowdy: Integrabilität der Einzeit-Rekonstruktion von nu, lokaler Defekt und theta-Bilanz der Gesamtspannung in konformer Flächenzeit |
+| 23 | `work/lean/Funktional/Einzeit/EinzeitSingularitaet.lean` | 12 | Einzeit-Singularität: Wronski-Normierung der Gaußbreite, superhorizontale Breitenschranke und logarithmische Ultralokalität |
+| 23 | `work/lean/Funktional/Einzeit/EinzeitUhr.lean` | 11 | Einzeit-Uhr: Reparametrisierung der Bohmschen Bahn, Legendre-Transformation der Nullmoden, Dirac-Bedingung im p_nu-Eigenzustand und Flächenzeit |
+| 23 | `work/lean/Funktional/Einzeit/SignalHybrid.lean` | 45 | Signal im Hybrid aus Bohmscher Zweizeitkorrelation und Bornscher Gleichzeitstatistik: Taylor-Jets zweier verschränkter Oszillatoren nach einem lokalen Phasenstoß |
 | V | `work/lean/Basis/Polar/KnotenBetragsamplitude.lean` | 11 | Die Betragsamplitude der angeregten Mode ist am Knoten nicht differenzierbar |
 | V | `work/lean/Bounce/Minisuperspace/StrahlungsGauss.lean` | 38 | Gaußlösung des Strahlungs-Minisuperspace und ihre Führung |
 | V | `work/lean/Bounce/Minisuperspace/StrahlungsKruemmung.lean` | 54 | Krümmungsinvarianten und Krümmungsschwanz des Strahlungs-Minisuperspace-Bounce |

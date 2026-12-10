@@ -2,7 +2,7 @@
 Beweis: Gowdy-Modell: Flächenzeit-Eichung, Lapse aus Eicherhaltung, Modengleichung und Killing-Erhalt der Modenabschneidung
 Kapitel: 19
 Baut auf: Funktional/Gowdy/GowdyAlgebra
-Aussage: Aus e^{b+c} = t für t > 0 folgt b' + c' = 1/t; mit den aus der gedruckten Dichte folgenden Hamilton-Gleichungen b' = N kappa e^{-a} P_b/4, c' = N kappa e^{-a} P_c/4 ist die Eicherhaltung genau dann erfüllt, wenn P_b + P_c ungleich 0 und N = 4 e^a/(kappa t (P_b+P_c)), so dass die Eichung P_b + P_c = 0 mit ihr unverträglich ist und N = e^a/P_a sie nur unter kappa t (P_b+P_c) = 4 P_a erhält; die Hamilton-Gleichungen der Mode H_k = (p^2 + t^2 k^2 q^2)/(2t) ergeben q'' + q'/t + k^2 q = 0, die für eine Lösung Z der Bessel-Gleichung nullter Ordnung durch q(t) = Z(k t) gelöst wird, während die gedruckte Gleichung q'' + q'/t + k^2 q/t^2 = 0 die Euler-Lösung cos(k ln t) hat und mit der richtigen Gleichung bei t ungleich 1 nur q = 0 gemeinsam erfüllt; die Translation theta -> theta + xi dreht jedes reelle Modenpaar um k xi, kommutiert mit der Abschneidung |k| <= K und erhält die abgeschnittene DeWitt-Form und die Gradientenenergie exakt; der Randterm -P_a' integriert periodisch zu 0, der Term P_a a' im Integral der Impulsconstraint aber nicht allgemein.
+Aussage: Aus e^{b+c} = t für t > 0 folgt b' + c' = 1/t; mit den aus der früheren Fassung der Dichte folgenden Hamilton-Gleichungen b' = N kappa e^{-a} P_b/4, c' = N kappa e^{-a} P_c/4 ist die Eicherhaltung genau dann erfüllt, wenn P_b + P_c ungleich 0 und N = 4 e^a/(kappa t (P_b+P_c)), so dass die früher angegebene Eichung P_b + P_c = 0 mit ihr unverträglich ist und die früher angegebene Lapse N = e^a/P_a sie nur unter kappa t (P_b+P_c) = 4 P_a erhält; die Hamilton-Gleichungen der Mode H_k = (p^2 + t^2 k^2 q^2)/(2t) ergeben q'' + q'/t + k^2 q = 0, die für eine Lösung Z der Bessel-Gleichung nullter Ordnung durch q(t) = Z(k t) gelöst wird, während die früher angegebene Gleichung q'' + q'/t + k^2 q/t^2 = 0 die Euler-Lösung cos(k ln t) hat und mit der richtigen Gleichung bei t ungleich 1 und k ungleich 0 nur q = 0 gemeinsam erfüllt; die Translation theta -> theta + xi dreht jedes reelle Paar aus Kosinus- und Sinuskoeffizient der Mode k um k xi, kommutiert mit der Abschneidung k <= K und erhält bei homogenem a = a_0 die abgeschnittene DeWitt-Form sowie jede gewichtete Modensumme, also auch die Gradientenenergie, exakt; der Randterm -P_a' integriert periodisch zu 0, der Term P_a a' im Integral der Impulsconstraint aber nicht allgemein (für a = sin theta, P_a = cos theta ist sein Integral pi).
 -/
 
 import Mathlib
@@ -10,7 +10,7 @@ import Mathlib
 /-!
 Foliation, Eichung und Regularisierung im polarisierten Gowdy-Modell
 (Kapitel 19, unnummerierter Abschnitt). Die Hamilton-Gleichungen
-b' = N dH/dP_b der gedruckten Dichte aus `GowdyAlgebra` werden als Hypothesen
+b' = N dH/dP_b der früheren Fassung der Dichte (`hamDichte` in `GowdyAlgebra`) werden
 eingesetzt. Eine Besselfunktion gibt es in der Bibliothek nicht; ihre
 Differentialgleichung z^2 Z'' + z Z' + z^2 Z = 0 geht als Hypothese ein.
 -/
@@ -34,8 +34,8 @@ theorem flaechenzeit (b c : ℝ → ℝ) (b1 c1 t : ℝ) (ht : 0 < t)
   have h2 : HasDerivAt log t⁻¹ t := hasDerivAt_log ht.ne'
   rw [h1.unique h2, one_div]
 
-/-- Lapse aus der Eicherhaltung: mit b' = N kappa e^{-a} P_b/4, c' = N kappa e^{-a} P_c/4
-ist b' + c' = 1/t genau dann erfüllt, wenn P_b + P_c ungleich 0 und
+/-- Lapse aus der Eicherhaltung: mit den Hamilton-Gleichungen der früheren Fassung,
+b' = N kappa e^{-a} P_b/4, c' = N kappa e^{-a} P_c/4, ist b' + c' = 1/t genau dann erfüllt, wenn P_b + P_c ungleich 0 und
 N = 4 e^a/(kappa t (P_b + P_c)). -/
 theorem lapse_aus_eicherhaltung (N κ a Pb Pc t : ℝ) (hκ : 0 < κ) (ht : 0 < t) :
     N * κ * exp (-a) * Pb / 4 + N * κ * exp (-a) * Pc / 4 = 1 / t
@@ -60,7 +60,8 @@ theorem lapse_aus_eicherhaltung (N κ a Pb Pc t : ℝ) (hκ : 0 < κ) (ht : 0 < 
     field_simp
     linear_combination hE
 
-/-- Die gedruckte Eichung P_b + P_c = 0 ist mit der Eicherhaltung unverträglich:
+/-- Die früher angegebene Eichung P_b + P_c = 0 ist mit der Eicherhaltung
+(Hamilton-Gleichungen der früheren Fassung) unverträglich:
 dann ist b' + c' = 0, nicht 1/t. -/
 theorem eichung_widerspruch (N κ a Pb Pc t : ℝ) (ht : 0 < t) (h0 : Pb + Pc = 0) :
     N * κ * exp (-a) * Pb / 4 + N * κ * exp (-a) * Pc / 4 = 0
@@ -72,7 +73,8 @@ theorem eichung_widerspruch (N κ a Pb Pc t : ℝ) (ht : 0 < t) (h0 : Pb + Pc = 
   have : 0 < 1 / t := by positivity
   intro h1; linarith
 
-/-- Die gedruckte Lapse N = e^a/P_a gibt b' + c' = kappa (P_b + P_c)/(4 P_a) und
+/-- Die früher angegebene Lapse N = e^a/P_a gibt mit den Hamilton-Gleichungen der
+früheren Fassung b' + c' = kappa (P_b + P_c)/(4 P_a) und
 erhält die Eichung genau dann, wenn kappa t (P_b + P_c) = 4 P_a. -/
 theorem gedruckte_lapse (κ a Pa Pb Pc t : ℝ) (hPa : Pa ≠ 0) (ht : 0 < t) :
     (exp a / Pa * κ * exp (-a) * Pb / 4 + exp a / Pa * κ * exp (-a) * Pc / 4
@@ -148,7 +150,7 @@ theorem bessel_loesung (Z Z1 Z2 : ℝ → ℝ) (k t : ℝ) (ht : 0 < t)
     · exact h
     · exact absurd h ht2
 
-/-- Die gedruckte Gleichung q'' + q'/t + k^2 q/t^2 = 0 ist eine Euler-Gleichung:
+/-- Die früher angegebene Gleichung q'' + q'/t + k^2 q/t^2 = 0 ist eine Euler-Gleichung:
 q(t) = cos(k ln t) löst sie (mit q' = -k sin(k ln t)/t). -/
 theorem euler_loesung (k t : ℝ) (ht : 0 < t) :
     HasDerivAt (fun s => cos (k * log s)) (-k * sin (k * log t) / t) t
@@ -168,9 +170,9 @@ theorem euler_loesung (k t : ℝ) (ht : 0 < t) :
   · field_simp; ring
 
 /-- Erfüllt ein Jet (q, q', q'') bei t > 0, t ungleich 1, k ungleich 0 sowohl die
-richtige Gleichung q'' + q'/t + k^2 q = 0 als auch die gedruckte
-q'' + q'/t + k^2 q/t^2 = 0, so ist q = 0. Die Besselfunktionen lösen die gedruckte
-Gleichung daher nicht. -/
+richtige Gleichung q'' + q'/t + k^2 q = 0 als auch die früher angegebene
+q'' + q'/t + k^2 q/t^2 = 0, so ist q = 0. Die Besselfunktionen lösen die früher
+angegebene Gleichung daher nicht. -/
 theorem gleichungen_unvertraeglich (q0 q1 q2 k t : ℝ) (ht : 0 < t) (ht1 : t ≠ 1)
     (hk : k ≠ 0) (hr : q2 + q1 / t + k ^ 2 * q0 = 0)
     (hg : q2 + q1 / t + k ^ 2 * q0 / t ^ 2 = 0) : q0 = 0 := by
@@ -280,7 +282,7 @@ theorem randterm_periodisch (P P1 : ℝ → ℝ) (hP : ∀ x, HasDerivAt P (P1 x
     (hc.intervalIntegrable _ _), hper, sub_self]
 
 /-- Der Term P_a a' trägt zum Integral der Impulsconstraint bei: für a = sin theta,
-P_a = cos theta ist das Integral von P_a a' über den Kreis gleich pi. Die gedruckte
+P_a = cos theta ist das Integral von P_a a' über den Kreis gleich pi. Die
 Modensumme ohne a-Sektor ist daher nur für verschwindendes Integral von P_a a'
 (etwa homogenes a) vollständig. -/
 theorem pa_a_beitrag : ∫ θ in (0 : ℝ)..(2 * π), cos θ * deriv sin θ = π := by

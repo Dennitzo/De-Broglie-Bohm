@@ -92,6 +92,8 @@ work/**/*_accept.py
 work/**/*_diag.py
 work/fix_adm_escaping.py
 work/**/*integrate*publication*.py
+# Kurzlebige Sonden (Namen mit führendem Unterstrich)
+work/**/_*.py
 
 # Lean-Beweise; generierte Pruefhelfer und Build-Artefakte bleiben ausgeschlossen.
 !work/lean/
@@ -100,6 +102,8 @@ work/lean/Proof*.lean
 work/lean/MissumAudit*.lean
 work/lean/Probe.lean
 work/lean/**/*.py
+# Prüfquittungen, Axiomenaudits und Entwürfe der Lean-Prüfung (werden bei jeder Prüfung neu erzeugt)
+work/lean/.missum/
 
 # Plots
 !figures/
@@ -110,3 +114,28 @@ work/lean/**/*.py
 # Forschungsquellen und Belege duerfen nicht mitgegeben werden.
 Quellen/
 inputs/
+
+# Von der Publikation als Beleg zitierte Prüfskripte und eingebundene Abbildungen
+# (Ausnahmen von den Namensregeln oben, damit die Publikation aus dem Repository nachvollziehbar ist)
+!work/classical_validation_symbolic.py
+!work/found_gaussian_independent.py
+!work/gamma_n_check.py
+!work/knotenfrei_kern_metrics.py
+!work/massive_compare.py
+!work/massive_independent.py
+!work/nonsing_compare.py
+!work/nonsing_independent.py
+!work/phase10_plot.py
+!work/phase11_diag.py
+!work/phase4_C3_closed_check.py
+!work/phase4_Hbar_check.py
+!work/phase4_dirac_v3_diag.py
+!work/phase4_mode_truncation_check.py
+!work/phase5_kette_check.py
+!work/phase5_plot.py
+!work/phase9_plot.py
+!work/verify_quantum_field_research.py
+!work/phase10_gefuehrt.png
+!work/phase15_loesung_konvergenz.png
+!work/phase5_kondition.png
+!work/phase9_zweig.png

@@ -2,7 +2,7 @@
 Beweis: Polarisiertes Gowdy-T3-Modell: Bianchi-Reduktion, Rückanschluss, Diffeomorphismenalgebra, Dichtegewichte und Klammerstruktur
 Kapitel: 19
 Baut auf: Funktional/Konform/KonformeImpulsconstraint; GeometrieFeld/FLRW/PotentialConstraint
-Aussage: Für die gedruckten Dichten H und H_theta des polarisierten Gowdy-Modells gilt: homogene Felder löschen alle Gradiententerme und die Impulsconstraint, bei a=b=c ist H_theta genau dann -P'/3 + P alpha' + p phi', wenn P_a' = P'/3, H|_{a=b=c} ist keine Funktion von P allein und hat bei isotroper Aufteilung den kinetischen Term +kappa e^{-alpha} P^2/72 statt -beta e^{-3 alpha} P^2/2 aus Paragraph 7, die DeWitt-Form e^a diag(-1,1,1,kappa) ist nur für kappa=1/4 zur kinetischen Matrix von H proportional-invers; die von H_theta erzeugten Transformationen (delta a = xi a' + xi', delta b = xi b') schließen mit dem Kommutator eta xi' - xi eta', Kinetik e^{-a}P^2 und Potential e^a V(Phi) sind Dichten vom Gewicht 1, ein Gradiententerm e^{sigma a} b'^2 dagegen nur für sigma=-1 und e^{sigma a} a'^2 für kein sigma; jeder Sektor mit Kinetik (A/2) e^{sigma a} P^2 und Gradient (B/2) e^{upsilon a} q'^2 liefert in {H[N],H[M]} den Beitrag A B e^{(sigma+upsilon) a}(N M' - N' M) P q', so dass die gedruckten Koeffizienten keine Strukturfunktion e^{-2a} ergeben, die Gewichte sigma = upsilon = -1 mit A B = 1 dagegen genau e^{-2a}(N M' - N' M)(P_b b' + P_c c' + p_Phi Phi').
+Aussage: Für die frühere Fassung der Hamilton-Dichte H des polarisierten Gowdy-Modells (Kinetik kappa/2 e^{-a}(-P_a^2/4 + P_b^2/4 + P_c^2/4 + p_Phi^2), Gradiententerme e^a/(2 kappa)(b'^2 + c'^2 + Phi'^2 + a'^2), Potential e^a V(Phi)) und die Impulsconstraint-Dichte H_theta = -P_a' + P_a a' + P_b b' + P_c c' + p_Phi Phi' gilt: homogene Felder löschen alle Gradiententerme und die Impulsconstraint, bei a=b=c ist H_theta genau dann -P'/3 + P alpha' + p phi', wenn P_a' = P'/3, H|_{a=b=c} ist für kappa ungleich 0 keine Funktion von P allein und hat bei isotroper Aufteilung und p = 0 den kinetischen Term +kappa e^{-alpha} P^2/72 statt -beta e^{-3 alpha} P^2/2 aus Paragraph 7, die DeWitt-Form e^a diag(-1,1,1,kappa) ist nur für kappa=1/4 zur kinetischen Matrix der früheren Fassung proportional-invers; für f' > 0 gilt die Dichtekorrektur e^{2(a o f + ln f')} = e^{2 a o f} f'^2, die von H_theta erzeugten Transformationen (delta a = xi a' + xi', delta b = xi b') schließen mit dem Kommutator eta xi' - xi eta', Kinetik e^{-a}P^2 und Potential e^a V(Phi) sind Dichten vom Gewicht 1, ein Gradiententerm e^{sigma a} b'^2 hat den Defekt (sigma+1) xi' e^{sigma a} b'^2 und ist damit nur für sigma=-1 eine Dichte, e^{sigma a} a'^2 für kein sigma; jeder Sektor mit Kinetik (A/2) e^{sigma a} P^2 und Gradient (B/2) e^{upsilon a} q'^2 liefert über die Ableitungsanteile der Funktionalableitungen in {H[N],H[M]} den Beitrag A B e^{(sigma+upsilon) a}(N M' - N' M) P q', so dass die Koeffizienten der früheren Fassung keine Strukturfunktion e^{-2a} ergeben, die Gewichte sigma = upsilon = -1 mit A B = 1 dagegen genau e^{-2a}(N M' - N' M)(P_b b' + P_c c' + p_Phi Phi').
 -/
 
 import Mathlib
@@ -28,13 +28,14 @@ namespace GowdyAlgebra
 /-- Potential V(Phi) = m^2 Phi^2/2 + l Phi^4/24. -/
 def pot (m l Φ : ℝ) : ℝ := m ^ 2 * Φ ^ 2 / 2 + l * Φ ^ 4 / 24
 
-/-- Gedruckte Hamilton-Dichte; sie hängt nicht von b und c selbst ab. -/
+/-- Hamilton-Dichte in der früheren Fassung (Gradientengewicht e^a); sie hängt nicht von
+b und c selbst ab. -/
 def hamDichte (κ m l a Φ Pa Pb Pc pΦ a1 b1 c1 Φ1 : ℝ) : ℝ :=
   κ / 2 * exp (-a) * (-Pa ^ 2 / 4 + Pb ^ 2 / 4 + Pc ^ 2 / 4 + pΦ ^ 2)
     + exp a / (2 * κ) * (b1 ^ 2 + c1 ^ 2 + Φ1 ^ 2) + exp a * pot m l Φ
     + exp a / (2 * κ) * a1 ^ 2
 
-/-- Gedruckte Impulsconstraint-Dichte. -/
+/-- Impulsconstraint-Dichte H_theta = -P_a' + P_a a' + P_b b' + P_c c' + p_Phi Phi'. -/
 def impDichte (Pa Pb Pc pΦ a1 b1 c1 Φ1 Pa1 : ℝ) : ℝ :=
   -Pa1 + Pa * a1 + Pb * b1 + Pc * c1 + pΦ * Φ1
 
@@ -81,10 +82,10 @@ theorem ham_nicht_durch_P_bestimmt (κ m l α φ p : ℝ) (hκ : κ ≠ 0) :
 /-- Kinetischer Teil von Paragraph 7: (beta/2) e^{-3 alpha}(-p_alpha^2 + p_phi^2). -/
 def kin7 (β α pα pφ : ℝ) : ℝ := β / 2 * exp (-3 * α) * (-pα ^ 2 + pφ ^ 2)
 
-/-- Bei isotroper Aufteilung P_a=P_b=P_c=P/3 ist der kinetische Teil der gedruckten
-Dichte kappa/2 e^{-alpha}(P^2/36 + p^2): positiv in P, während Paragraph 7 den
-negativen Term -beta/2 e^{-3 alpha} P^2 hat. Für P ≠ 0, p = 0 stimmen die beiden
-für keine Wahl von kappa, beta > 0 überein. -/
+/-- Bei isotroper Aufteilung P_a=P_b=P_c=P/3 und p = 0 ist der kinetische Teil der
+früheren Fassung der Dichte kappa/2 e^{-alpha} P^2/36, für P ≠ 0 und kappa > 0 positiv,
+während der kinetische Teil -beta/2 e^{-3 alpha} P^2 aus Paragraph 7 für beta > 0
+negativ ist; die beiden stimmen also für keine Wahl von kappa, beta > 0 überein. -/
 theorem rueckanschluss_vorzeichen (κ β m l α φ P : ℝ) (hκ : 0 < κ) (hβ : 0 < β)
     (hP : P ≠ 0) :
     hamDichte κ m l α φ (P / 3) (P / 3) (P / 3) 0 0 0 0 0 - exp α * pot m l φ
@@ -103,7 +104,7 @@ theorem rueckanschluss_vorzeichen (κ β m l α φ P : ℝ) (hκ : 0 < κ) (hβ 
     nlinarith
 
 /-- Diagonale der DeWitt-Form e^a diag(-1,1,1,kappa) und der kinetischen Matrix
-K mit H_kin = (1/2) K^{AB} P_A P_B der gedruckten Dichte:
+K mit H_kin = (1/2) K^{AB} P_A P_B der früheren Fassung der Dichte:
 K = kappa e^{-a} diag(-1/4, 1/4, 1/4, 1). Die Produkte G_AA K^AA sind kappa/4 für
 a, b, c und kappa^2 für Phi; G ist also nie die Inverse von K, und proportional
 zur Inversen nur für kappa = 1/4. -/
@@ -162,8 +163,8 @@ theorem affin_kommutator (ξ η a : ℝ → ℝ) (θ : ℝ) (hξ : Differentiabl
 /-- Dichtegewicht eines Gradiententerms W = e^{sigma a} b'^2: die durch
 delta a = xi a' + xi', delta b = xi b' induzierte Variation weicht von der totalen
 Ableitung (xi W)' um (sigma+1) xi' e^{sigma a} b'^2 ab. Invariant (Dichte vom
-Gewicht 1) ist der Term also nur für sigma = -1; der gedruckte Term e^a b'^2 hat
-den Defekt 2 xi' e^a b'^2. -/
+Gewicht 1) ist der Term also nur für sigma = -1; der Term e^a b'^2 der früheren
+Fassung hat den Defekt 2 xi' e^a b'^2. -/
 theorem gradient_gewicht (ξ a b : ℝ → ℝ) (σ θ : ℝ) (hξ : DifferentiableAt ℝ ξ θ)
     (ha : DifferentiableAt ℝ a θ) (hb : DifferentiableAt ℝ (deriv b) θ) :
     σ * exp (σ * a θ) * (ξ θ * deriv a θ + deriv ξ θ) * deriv b θ ^ 2
@@ -250,7 +251,7 @@ theorem sektor_klammer (N M a P q : ℝ → ℝ) (A B σ υ θ : ℝ)
   rw [klammer_kern N M _ θ hN hM hg, add_mul, exp_add]
   ring
 
-/-- Gedruckte Koeffizienten: a-Sektor A = -kappa/4, b- und c-Sektor A = kappa/4,
+/-- Koeffizienten der früheren Fassung: a-Sektor A = -kappa/4, b- und c-Sektor A = kappa/4,
 Phi-Sektor A = kappa, alle mit sigma = -1, B = 1/kappa, upsilon = +1. Die
 Klammerfaktoren A B e^{(sigma+upsilon)a} sind -1/4, 1/4, 1/4, 1 und hängen nicht von
 a ab: es entsteht keine Strukturfunktion e^{-2a}. -/
@@ -262,7 +263,7 @@ theorem gedruckte_klammerfaktoren (κ a : ℝ) (hκ : κ ≠ 0) :
   rw [h0]
   refine ⟨?_, ?_, ?_⟩ <;> field_simp
 
-/-- Die aus den gedruckten Koeffizienten entstehende Kombination
+/-- Die aus den Koeffizienten der früheren Fassung entstehende Kombination
 -P_a a'/4 + P_b b'/4 + P_c c'/4 + p_Phi Phi' ist für keine Funktion f(a) gleich
 f(a) H_theta; insbesondere nicht e^{-2a} H_theta. -/
 theorem keine_strukturfunktion :

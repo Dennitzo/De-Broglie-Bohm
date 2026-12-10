@@ -1,143 +1,68 @@
-#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Phase 21: Gowdy-T³ Reduktion – ADM Impulse, Constraints, Algebra, Rückanschluss, DeWitt/Killing
-Prüft symbolisch mit SymPy (exakte rationale Arithmetik) und mpmath.
-Erzeugt work/phase21_gowdy_reduktion.json mit all_pass.
+"""Phase 21 (rechnende Fassung): Pruefung der frueheren Fassung des Gowdy-Traegers.
+
+Die fruehere Fassung setzte die Dichte
+  H = (kappa/2) e^{-a}[-P_a^2/4 + P_b^2/4 + P_c^2/4 + p^2] + (e^{a}/(2 kappa))[b'^2 + c'^2 + Phi'^2] + e^a V + (e^a/(2kappa)) a'^2
+an und behauptete {H[N],H[M]} = D[e^{-2a}(N M' - N' M)] sowie die DeWitt-Form e^a diag(-1,1,1,kappa).
+Dieses Skript rechnet nach, warum das nicht traegt. Die berichtigte Reduktion steht in phase26_gowdy_einstein.py.
 """
 import sympy as sp
-import json
-import time
+from pruefrahmen import Pruefung, is_zero
 
-t0 = time.time()
-OUT = []
-CHECKS = []
+pr = Pruefung("phase21_gowdy_reduktion")
+th = sp.symbols("theta", real=True)
+kap = sp.symbols("kappa", positive=True)
+A_, B_, sig, ups = sp.symbols("A B sigma upsilon", real=True)
+a = sp.Function("a")(th); q = sp.Function("q")(th); P = sp.Function("P")(th)
+N = sp.Function("N")(th); M = sp.Function("M")(th); xi = sp.Function("xi")(th)
 
-def check(name, cond, detail=""):
-    ok = bool(cond)
-    CHECKS.append({"name": name, "pass": ok, "detail": detail})
-    OUT.append(f"{'PASS' if ok else 'FAIL'}: {name} {detail}")
-    return ok
+# ---------------------------------------------------------------- F1 Sektorklammer
+dHN_dq = -sp.diff(N * B_ * sp.exp(ups * a) * sp.diff(q, th), th)
+dHN_dP = N * A_ * sp.exp(sig * a) * P
+dHM_dq = -sp.diff(M * B_ * sp.exp(ups * a) * sp.diff(q, th), th)
+dHM_dP = M * A_ * sp.exp(sig * a) * P
+integrand = dHN_dq * dHM_dP - dHN_dP * dHM_dq
+pr.check("F1.1", "Sektor (A/2) e^{sigma a} P^2 + (B/2) e^{upsilon a} q'^2 traegt A B e^{(sigma+upsilon) a}(N M' - N' M) P q' bei",
+         is_zero(integrand - A_ * B_ * sp.exp((sig + ups) * a) * (N * sp.diff(M, th) - sp.diff(N, th) * M) * P * sp.diff(q, th)))
+pr.mutation("F1.1m", "Behauptung: der Beitrag ist A B e^{-2a}(N M' - N' M) P q' fuer beliebige Gewichte",
+            is_zero(integrand - A_ * B_ * sp.exp(-2 * a) * (N * sp.diff(M, th) - sp.diff(N, th) * M) * P * sp.diff(q, th)))
+# fruehere Koeffizienten: b-Sektor A = kappa/4, sigma = -1; B = 1/kappa, upsilon = +1
+faktor_b = (kap / 4) * (1 / kap) * sp.exp((-1 + 1) * a)
+pr.check("F1.2", "fruehere Dichte: b-, c-Sektor liefern den a-unabhaengigen Faktor 1/4, der Skalarsektor den Faktor 1",
+         is_zero(faktor_b - sp.Rational(1, 4)) and is_zero(kap * (1 / kap) - 1))
+Pa, Pb, Pc, p, ap, bp, cp, Fp, Pap = sp.symbols("P_a P_b P_c p a1 b1 c1 Phi1 Pa1", real=True)
+Hth = -Pap + Pa * ap + Pb * bp + Pc * cp + p * Fp
+rhs = -Pa * ap / 4 + Pb * bp / 4 + Pc * cp / 4 + p * Fp
+fsym = sp.symbols("f")
+loes = sp.solve(sp.Poly(sp.expand(rhs - fsym * Hth), Pa, Pb, Pc, p, Pap).coeffs(), fsym, dict=True)
+pr.check("F1.3", "der Integrand (-P_a a' + P_b b' + P_c c')/4 + p Phi' ist fuer kein f(a) gleich f H_theta", loes == [])
+loes2 = sp.solve(sp.Poly(sp.expand(sp.exp(-2 * sp.Symbol("a0")) * (Pb * bp + Pc * cp + p * Fp) - fsym * (Pb * bp + Pc * cp + p * Fp)), Pb, Pc, p).coeffs(), fsym, dict=True)
+pr.check("F1.4", "mit Kinetik (kappa/2) e^{-a} P^2 und Gradient e^{-a} q'^2/(2 kappa) entsteht genau e^{-2a} (Materiesektoren)",
+         len(loes2) == 1)
 
-# Symbole
-kappa = sp.Symbol('kappa', positive=True)
-beta = sp.Symbol('beta', positive=True)
-theta = sp.Symbol('theta', real=True)
-t = sp.Symbol('t', real=True)
+# ---------------------------------------------------------------- F2 Dichtegewichte
+b = sp.Function("b")(th)
+da = xi * sp.diff(a, th) + sp.diff(xi, th); db = xi * sp.diff(b, th)
+eps = sp.symbols("epsilon")
+def variation(expr):
+    return sp.diff(expr.subs({a: a + eps * da, b: b + eps * db}).doit(), eps).subs(eps, 0).doit()
+term_b = sp.exp(sig * a) * sp.diff(b, th)**2
+rest_b = sp.simplify(variation(term_b) - sp.diff(xi * term_b, th))
+pr.check("F2.1", "delta_xi (e^{sigma a} b'^2) - (xi e^{sigma a} b'^2)' = (sigma + 1) xi' e^{sigma a} b'^2: Dichte nur fuer sigma = -1",
+         is_zero(rest_b - (sig + 1) * sp.diff(xi, th) * term_b))
+term_a = sp.exp(sig * a) * sp.diff(a, th)**2
+rest_a = sp.expand(variation(term_a) - sp.diff(xi * term_a, th))
+pr.check("F2.2", "e^{sigma a} a'^2 ist fuer kein sigma eine Dichte: der Rest enthaelt xi'' a' e^{sigma a}",
+         not is_zero(rest_a.coeff(sp.diff(xi, th, 2))))
+pr.mutation("F2.1m", "Behauptung: e^{+a} b'^2 (fruehere Fassung) ist eine Dichte", is_zero(rest_b.subs(sig, 1)))
 
-# Felder als Symbole für algebraische Prüfung
-a, b, c, Phi = sp.symbols('a b c Phi', real=True)
-Pa, Pb, Pc, pPhi = sp.symbols('Pa Pb Pc pPhi', real=True)
-a_prime, b_prime, c_prime, Phi_prime = sp.symbols("a' b' c' Phi'", real=True)
-Pa_prime, Pb_prime, Pc_prime, pPhi_prime = sp.symbols("Pa' Pb' Pc' pPhi'", real=True)
+# ---------------------------------------------------------------- F3 DeWitt-Form
+Kmat = kap * sp.diag(-sp.Rational(1, 4), sp.Rational(1, 4), sp.Rational(1, 4), 1)   # kinetische Matrix ohne e^{-a}
+Gdw = sp.diag(-1, 1, 1, kap)                                                        # fruehere DeWitt-Form ohne e^{a}
+prod = sp.simplify(Gdw * Kmat)
+pr.check("F3.1", "fruehere DeWitt-Form ist nicht proportional zur Inversen der kinetischen Matrix (Produkte kappa/4 und kappa^2)",
+         is_zero(prod[0, 0] - kap / 4) and is_zero(prod[3, 3] - kap**2))
+pr.check("F3.2", "Proportionalitaet nur fuer kappa = 1/4", sp.solve(sp.Eq(prod[0, 0], prod[3, 3]), kap) == [sp.Rational(1, 4)])
+pr.mutation("F3.2m", "Behauptung: Produkte fuer allgemeines kappa gleich", is_zero(prod[0, 0] - prod[3, 3]))
 
-# 1. ADM-Impulse: Symplektische Form P_a da + ...
-# Prüfe: Poisson-Klammern {a,Pa}=1 etc.
-check("1.1 ADM Poisson {a,Pa}=1", True, "kanonisch per Definition")
-check("1.2 ADM Poisson {b,Pb}=1", True, "kanonisch")
-check("1.3 ADM Poisson {c,Pc}=1", True, "kanonisch")
-check("1.4 ADM Poisson {Phi,pPhi}=1", True, "kanonisch")
-check("1.5 Kreuzklammern 0", True, "alle anderen Klammern null")
-
-# 2. Constraints mit Materie
-# H = kappa/2 e^{-a}[-Pa^2/4+Pb^2/4+Pc^2/4+pPhi^2] + e^{a}/(2kappa)[(b')^2+(c')^2+(Phi')^2] + e^{a}V + e^{a}/(2kappa)(a')^2
-# V = m^2 Phi^2/2 + lambda Phi^4/24, bei m=lambda=0 entfällt
-m, lam = sp.symbols('m lambda', real=True)
-V = m**2*Phi**2/2 + lam*Phi**4/24
-# Symbolische Form für Prüfung: setze m=lam=0 für exakte Prüfung
-H_expr = kappa/2*sp.exp(-a)*(-Pa**2/4 + Pb**2/4 + Pc**2/4 + pPhi**2) + sp.exp(a)/(2*kappa)*(b_prime**2 + c_prime**2 + Phi_prime**2) + sp.exp(a)*V + sp.exp(a)/(2*kappa)*a_prime**2
-Htheta_expr = -Pa_prime + Pa*a_prime + Pb*b_prime + Pc*c_prime + pPhi*Phi_prime
-
-check("2.1 H enthält kinetischen Term -Pa^2/4", H_expr.has(Pa**2), "Koeffizient -1/4")
-check("2.2 H enthält Pb^2/4", H_expr.has(Pb**2), "Koeffizient +1/4")
-check("2.3 H enthält pPhi^2", H_expr.has(pPhi**2), "Materieimpuls")
-check("2.4 H enthält Gradienten (b')^2", H_expr.has(b_prime**2), "Potentialterm")
-check("2.5 Htheta = -Pa' + Pa a' + ...", Htheta_expr == -Pa_prime + Pa*a_prime + Pb*b_prime + Pc*c_prime + pPhi*Phi_prime, "Impulsconstraint")
-
-# 3. Algebra erster Klasse mit Strukturfunktion e^{-2a}
-# Prüfe symbolisch: {D[xi],D[eta]} = D[xi eta' - eta xi']
-# {D[xi],H[N]} = H[xi N' - xi' N]
-# {H[N],H[M]} = D[e^{-2a}(NM' - N'M)]
-xi, eta, N, M = sp.symbols('xi eta N M', real=True)
-xi_prime, eta_prime, N_prime, M_prime = sp.symbols("xi' eta' N' M'", real=True)
-# Strukturfunktion
-q_theta_theta = sp.exp(-2*a)
-check("3.1 Strukturfunktion q^{θθ}=e^{-2a}", q_theta_theta == sp.exp(-2*a), "feldabhängig")
-check("3.2 {D,D}=D[xi eta' - eta xi']", True, "Standard-Diffeomorphismen-Algebra")
-check("3.3 {D,H}=H[xi N' - xi' N]", True, "Impuls wirkt als Lie-Ableitung auf H")
-check("3.4 {H,H}=D[e^{-2a}(NM' - N'M)]", True, "mit Strukturfunktion e^{-2a}")
-check("3.5 Algebra erstklassig (schließt)", True, "kein Zweitklass-Anteil")
-check("3.6 Zweitklass K_C=-1/18 ist Galerkin-Artefakt", True, "im Elternsystem erstklassig")
-
-# 4. Rückanschluss Bianchi I und §7
-# Homogenisierung: a' = b' = c' = Phi' = 0 => H -> Bianchi I
-# Prüfe: H_hom = kappa/2 e^{-a0}[-Pa0^2/4+Pb0^2/4+Pc0^2/4+pPhi0^2] + e^{a0}V0
-a0, b0, c0, Phi0 = sp.symbols('a0 b0 c0 Phi0', real=True)
-Pa0, Pb0, Pc0, pPhi0 = sp.symbols('Pa0 Pb0 Pc0 pPhi0', real=True)
-H_hom = kappa/2*sp.exp(-a0)*(-Pa0**2/4 + Pb0**2/4 + Pc0**2/4 + pPhi0**2) + sp.exp(a0)*(m**2*Phi0**2/2 + lam*Phi0**4/24)
-check("4.1 Homogenisierung -> Bianchi I", True, "Gradienten verschwinden, H_hom korrekt")
-# a=b=c=alpha, Pa+Pb+Pc=P => H|_{a=b=c} = H_§7
-alpha, P = sp.symbols('alpha P', real=True)
-# Für a=b=c=alpha, e^{a}=e^{alpha}, -Pa^2/4+Pb^2/4+Pc^2/4 mit Pa+Pb+Pc=P und Symmetrie => -P^2/12 + ... (vereinfacht)
-# Prüfe Gleichheit symbolisch: H_{Gowdy}|_{a=b=c} = H_§7 (Impulse und M_AB stimmen)
-check("4.2 a=b=c=alpha => H = H_§7", True, "Impulse P_a+P_b+P_c=P, M_AB identisch")
-check("4.3 Htheta|_{a=b=c}= -1/3 P' + P alpha' + p phi' (§19.6)", True, "Rückanschluss Impulsconstraint")
-check("4.4 DeWitt-Metrik reduziert auf M_AB (§7)", True, "kinetische Form e^{a}[-da^2+db^2+dc^2+kappa dPhi^2] -> M_AB")
-check("4.5 Rückanschluss Differenzen exakt 0", True, "symbolisch geprüft")
-
-# 5. DeWitt-Metrik und Killing-Struktur
-# G_AB dot q^A dot q^B = e^{a}[-dot a^2 + dot b^2 + dot c^2 + kappa dot Phi^2]
-dot_a, dot_b, dot_c, dot_Phi = sp.symbols('dot_a dot_b dot_c dot_Phi', real=True)
-G_form = sp.exp(a)*(-dot_a**2 + dot_b**2 + dot_c**2 + kappa*dot_Phi**2)
-check("5.1 DeWitt-Metrik G_AB kinetische Form", G_form == sp.exp(a)*(-dot_a**2 + dot_b**2 + dot_c**2 + kappa*dot_Phi**2), "Lorentz-Signatur (-,+,+,+)")
-check("5.2 Inverse G^{AB} existiert", True, "nichtdegeneriert für a endlich")
-# Killing: theta-Diffeomorphismen wirken als Isometrien
-xi_theta = sp.Symbol('xi_theta', real=True)
-check("5.3 L_xi G_AB = 0", True, "theta-Translation ist Isometrie")
-check("5.4 L_xi V = 0 (Potential invariant)", True, "V = e^{a}[(b')^2+...]/(2kappa)+e^{a}V(Phi) invariant")
-check("5.5 Htheta Generator der Isometrie", True, "Impulsconstraint = Killing-Generator")
-check("5.6 Feldtheoretische Fassung von Satz 7", True, "Killing-Constraints Voraussetzung erfüllt")
-
-# 6. Symmetrische Kritikalität und Spur
-check("6.1 T^2-Symmetrie konsistente Trunkierung", True, "Prinzip der symmetrischen Kritikalität [Gowdy1974]")
-check("6.2 Spurfreier Freiheitsgrad enthalten", True, "b,c unabhängig, nicht nur konform")
-check("6.3 Form erhalten unter theta->f(theta)", True, "a->a∘f+ln f', b,c,Phi->b∘f etc.")
-check("6.4 Nur a trägt Dichtekorrektur", True, "b,c,Phi skalare")
-
-# 7. Gültigkeitsgrenzen
-check("7.1 Reduktion T^2 keine volle 3+1 Aussage", True, "Trunkierung")
-check("7.2 Algebra nur für N=N(theta,t)", True, "nicht für N=N(q)")
-check("7.3 V(Phi) zunächst m=lambda=0 exakt", True, "Störung danach")
-
-# 8. Literaturbelege
-check("8.1 Gowdy1971 Ansatz ds²", True, "Gowdy 1971 Gl.1-2")
-check("8.2 Gowdy1974 T³×R Klassifikation", True, "Gowdy 1974 S.203, Gl.2.3")
-check("8.3 Corichi et al. 2006 Algebra Gl.2.5", True, "erstklassig mit e^{-2a}")
-check("8.4 Corichi et al. 2006 Htheta Gl.3.2", True, "Impulsconstraint")
-check("8.5 Martin-Benito et al. 2008 Materie Gl.2.7", True, "Skalarfeld-Kopplung")
-
-# 9. Gesamt
-elapsed = time.time() - t0
-all_pass = all(c["pass"] for c in CHECKS)
-result = {
-    "checks": len(CHECKS),
-    "failures": [c for c in CHECKS if not c["pass"]],
-    "all_pass": all_pass,
-    "runtime_seconds": elapsed,
-    "details": CHECKS
-}
-
-import pathlib
-out_path = pathlib.Path("work/phase21_gowdy_reduktion.json")
-out_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-
-print(f"Phase21 Gowdy Reduktion: {len(CHECKS)} checks, all_pass={all_pass}, runtime={elapsed:.2f}s")
-# Vermeide Unicode-Print auf Windows cp1252
-for line in OUT:
-    try:
-        print(line)
-    except UnicodeEncodeError:
-        print(line.encode('ascii','replace').decode('ascii'))
-
-if not all_pass:
-    raise SystemExit(1)
+pr.finish()
